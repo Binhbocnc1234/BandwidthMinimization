@@ -43,7 +43,9 @@ def sampleGroupPeakRssKiB(processGroup: int) -> int:
             continue
         try:
             # The command name in field 2 may contain spaces, so fields are counted after its closing parenthesis: state, parent pid, process group.
-            if int((entry / "stat").read_text(encoding="utf-8").rsplit(")", 1)[1].split()[2]) == processGroup:
+            fields: list[str] = (entry / "stat").read_text(encoding="utf-8").rsplit(")", 1)[1].split()
+            # A zombie (Z) or dead (X) process has already released its memory map, so its status has no VmHWM line; on 2026-11-14 the worker exited between poll() and this sample and crashed the campaign.
+            if int(fields[2]) == processGroup and fields[0] not in ("Z", "X"):
                 peakKiB = max(peakKiB, readPeakRssKiB(entry.name))
         except FileNotFoundError:
             # The process ended between the listing and the read.
