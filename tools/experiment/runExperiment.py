@@ -1,7 +1,7 @@
 """Run an experiment campaign under docs/ExperimentContract.md and write results/<experiment-id>/.
 
 Example, the smoke runs: python -m tools.experiment.runExperiment --experiment-id smoke-1 --instances ibm32 bcspwr01 bcsstk01 --repetitions 1 --time-limit 10
-Run it from the repository root. Each attempt runs in a fresh worker process, one at a time.
+Run it from the repository root. Each attempt runs in a fresh worker process, one at a time. An existing results/<experiment-id>/ is continued: every (instance, method, repetition) that already has a record is skipped.
 """
 
 import argparse
@@ -156,7 +156,6 @@ def parseArguments() -> argparse.Namespace:
     parser.add_argument("--time-limit", type=float, default=300.0, help="seconds of model construction plus search per attempt")
     parser.add_argument("--grace", type=float, default=60.0, help="seconds after the time limit before the runner kills a worker; covers process startup, imports and license checks, which the budget excludes")
     parser.add_argument("--results-dir", type=Path, default=REPOSITORY_ROOT / "results")
-    parser.add_argument("--resume", action="store_true", help="continue an experiment; skip every (instance, method, repetition) that already has a record")
     parser.add_argument("--allow-tracked-changes", action="store_true", help="run although tracked files differ from the commit; the results then match no commit")
     return parser.parse_args()
 
@@ -178,14 +177,20 @@ def main() -> None:
             sys.exit(f"instances not in {arguments.manifest}: {sorted(unknown)}")
         manifest = [instance for instance in manifest if instance.name in arguments.instances]
 
-    if arguments.resume:
+    if experimentDir.exists():
         config: dict = json.loads((experimentDir / "Config.json").read_text(encoding="utf-8"))
         if config["git_commit"] != gitCommit:
             sys.exit(f"the experiment ran at commit {config['git_commit']}, but HEAD is {gitCommit}")
+        # A continued run must keep the conditions its earlier records ran under, so a mistyped argument cannot mix two configurations in one Runs.jsonl.
+        requested: dict = {
+            "dataset_manifest_sha256": hashlib.sha256(arguments.manifest.read_bytes()).hexdigest(), "instances": [instance.name for instance in manifest],
+            "method_order": arguments.methods, "repetitions": arguments.repetitions, "time_limit_seconds": arguments.time_limit, "kill_grace_seconds": arguments.grace,
+        }
+        differing: list[str] = [key for key, value in requested.items() if config[key] != value]
+        if differing:
+            sys.exit(f"{experimentDir} ran with different settings {', '.join(f'{key}={config[key]!r}' for key in differing)}; repeat its arguments, or choose a new --experiment-id")
         inventory: dict[str, dict] = config["backend_inventory"]
     else:
-        if experimentDir.exists():
-            sys.exit(f"{experimentDir} exists; choose a new --experiment-id, or pass --resume")
         (experimentDir / "Solutions").mkdir(parents=True)
         (experimentDir / "Logs").mkdir()
         shutil.copyfile(arguments.manifest, experimentDir / "DatasetManifest.json")
