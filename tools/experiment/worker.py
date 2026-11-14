@@ -42,12 +42,23 @@ def writeJsonAtomically(path: Path, value: object) -> None:
     os.replace(temporaryPath, path)
 
 
-def readPeakRssKiB(pid: int | str) -> int:
-    """VmHWM, the peak resident set of the process's current memory map. Unlike ru_maxrss, it starts at zero at exec: on 2026-11-13, a 9.5 MB child of a 300 MB parent had ru_maxrss 311 MiB from wait4, because Linux carries the parent's size into ru_maxrss across exec."""
+def findPeakRssKiB(pid: int | str) -> int | None:
+    """VmHWM, the peak resident set of the process's current memory map. Unlike ru_maxrss, it starts at zero at exec: on 2026-11-13, a 9.5 MB child of a 300 MB parent had ru_maxrss 311 MiB from wait4, because Linux carries the parent's size into ru_maxrss across exec.
+
+    None when the process has no memory map: the kernel detaches it at the start of exit, while the process still shows as running, and it stays detached in the zombie state.
+    """
     for line in Path(f"/proc/{pid}/status").read_text(encoding="utf-8").splitlines():
         if line.startswith("VmHWM:"):
             return int(line.split()[1])
-    raise RuntimeError(f"/proc/{pid}/status has no VmHWM line")
+    return None
+
+
+def readPeakRssKiB(pid: int | str) -> int:
+    """VmHWM of a process that is known to be running, such as this one."""
+    peakKiB: int | None = findPeakRssKiB(pid)
+    if peakKiB is None:
+        raise RuntimeError(f"/proc/{pid}/status has no VmHWM line")
+    return peakKiB
 
 
 def runAttempt(spec: dict) -> None:

@@ -20,7 +20,7 @@ from scripts.shared.graphInput import ManifestInstance, loadManifestInstance, re
 from scripts.shared.labeling import checkLabeling, commonLowerBound
 from tools.experiment.environment import backendInventory, describeEnvironment, gitRevision
 from tools.experiment.methods import METHOD_IDS, REPOSITORY_ROOT, SAT_METHOD_IDS
-from tools.experiment.worker import attemptPaths, readPeakRssKiB, writeJsonAtomically
+from tools.experiment.worker import attemptPaths, findPeakRssKiB, writeJsonAtomically
 
 SCHEMA_VERSION: int = 1
 DEFAULT_MANIFEST: Path = REPOSITORY_ROOT / "data" / "HarwellBoeing" / "Manifest.json"
@@ -36,7 +36,7 @@ DEFAULT_GUROBI_LICENSE_FILE: Path = REPOSITORY_ROOT.parent / "Exercises" / "guro
 
 
 def sampleGroupPeakRssKiB(processGroup: int) -> int:
-    """The largest VmHWM among the live processes of a process group."""
+    """The largest VmHWM among the processes of a process group that still have a memory map."""
     peakKiB: int = 0
     for entry in Path("/proc").iterdir():
         if not entry.name.isdigit():
@@ -44,9 +44,12 @@ def sampleGroupPeakRssKiB(processGroup: int) -> int:
         try:
             # The command name in field 2 may contain spaces, so fields are counted after its closing parenthesis: state, parent pid, process group.
             fields: list[str] = (entry / "stat").read_text(encoding="utf-8").rsplit(")", 1)[1].split()
-            # A zombie (Z) or dead (X) process has already released its memory map, so its status has no VmHWM line; on 2026-11-14 the worker exited between poll() and this sample and crashed the campaign.
-            if int(fields[2]) == processGroup and fields[0] not in ("Z", "X"):
-                peakKiB = max(peakKiB, readPeakRssKiB(entry.name))
+            if int(fields[2]) != processGroup:
+                continue
+            # A process of the group can start exiting at any moment, and from then on it has no VmHWM; it holds no memory, so it adds nothing. A check of its state before this read cannot exclude it: on 2026-11-14 the campaign crashed twice on such a process, the second time after a state check.
+            processPeakKiB: int | None = findPeakRssKiB(entry.name)
+            if processPeakKiB is not None:
+                peakKiB = max(peakKiB, processPeakKiB)
         except FileNotFoundError:
             # The process ended between the listing and the read.
             continue
