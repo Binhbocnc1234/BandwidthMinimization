@@ -184,9 +184,7 @@ def main() -> None:
 
     if experimentDir.exists():
         config: dict = json.loads((experimentDir / "Config.json").read_text(encoding="utf-8"))
-        if config["git_commit"] != gitCommit:
-            sys.exit(f"the experiment ran at commit {config['git_commit']}, but HEAD is {gitCommit}")
-        # A continued run must keep the conditions its earlier records ran under, so a mistyped argument cannot mix two configurations in one Runs.jsonl.
+        # HEAD may have moved since the experiment started; each record keeps the commit it ran at in git_commit. A continued run must keep the conditions its earlier records ran under, so a mistyped argument cannot mix two configurations in one Runs.jsonl.
         requested: dict = {
             "dataset_manifest_sha256": hashlib.sha256(arguments.manifest.read_bytes()).hexdigest(), "instances": [instance.name for instance in manifest],
             "method_order": arguments.methods, "repetitions": arguments.repetitions, "time_limit_seconds": arguments.time_limit, "kill_grace_seconds": arguments.grace,
