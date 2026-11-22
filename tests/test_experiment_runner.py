@@ -69,12 +69,22 @@ def test_runner_solves_checks_and_records_every_attempt(tmp_path: Path) -> None:
     assert (experimentDir / "DatasetManifest.json").is_file() and json.loads((experimentDir / "Environment.json").read_text(encoding="utf-8"))["git_commit"]
 
 
-def test_runner_kills_a_worker_at_the_deadline_without_claiming_a_result(tmp_path: Path) -> None:
+def test_runner_kills_a_worker_at_the_deadline_without_claiming_a_result_and_reruns_a_named_attempt(tmp_path: Path) -> None:
     # A zero budget and no grace make the runner kill each worker at once, before it saves any labeling.
-    experimentDir: Path = _runRunner(tmp_path, "killed", "--repetitions", "1", "--time-limit", "0", "--grace", "0", "--instances", "cycle6")
+    settings: tuple[str, ...] = ("--repetitions", "1", "--time-limit", "0", "--grace", "0", "--instances", "cycle6")
+    experimentDir: Path = _runRunner(tmp_path, "killed", *settings)
 
     records: list[dict] = _records(experimentDir)
     assert len(records) == len(METHODS)
     for record in records:
         assert (record["status"], record["termination_reason"], record["bandwidth"], record["labeling_file"]) == ("UNKNOWN", "runner_kill", None, None), record
         assert record["worker_exit_code"] == -9
+
+    # A rerun appends the next attempt and keeps the disturbed record; repeating the command does not run it again.
+    disturbed: str = f"cycle6-{METHODS[2]}-r1-a1"
+    rerun: tuple[str, ...] = ("--rerun", disturbed, "--rerun-reason", "laptop slept")
+    _runRunner(tmp_path, "killed", *settings, *rerun)
+    _runRunner(tmp_path, "killed", *settings, *rerun)
+    afterRerun: list[dict] = _records(experimentDir)
+    assert afterRerun[:len(records)] == records
+    assert [(r["run_id"], r["attempt"], r["rerun_of"], r["rerun_reason"]) for r in afterRerun[len(records):]] == [(f"cycle6-{METHODS[2]}-r1-a2", 2, disturbed, "laptop slept")]

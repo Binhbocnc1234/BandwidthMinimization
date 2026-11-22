@@ -97,6 +97,7 @@ Each JSON Lines record in `Runs.jsonl` contains the following fields. Use JSON `
 | `elapsed_seconds`, `construction_seconds`, `search_seconds`, `validation_seconds` | Measured durations; construction plus search partition the elapsed budget |
 | `peak_rss_mib`, `variables`, `constraints`, `clauses` | Resource/model size measurements; SAT `clauses` is null for CP/ILP |
 | `labeling_file`, `trace_file`, `log_file`, `error` | Relative artifact paths and error details; no credentials or license contents |
+| `rerun_of`, `rerun_reason` | For a rerun of an interrupted attempt, the `run_id` of that attempt and why it is invalid; `null` otherwise. Records written before 2026-11-22 lack these fields |
 
 SAT traces record every attempted bound, start/end times, SAT/UNSAT/UNKNOWN outcome, and formula size. The size summary reports the largest number of active variables/clauses reached in that run; native CP/ILP counts identify whether presolve has been applied. `labeling_file` contains the labeling JSON array and is required for a feasible or optimal record.
 

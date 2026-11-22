@@ -1,7 +1,8 @@
 """Run an experiment campaign under docs/ExperimentContract.md and write results/<experiment-id>/.
 
 Example, the smoke runs: python -m tools.experiment.runExperiment --experiment-id smoke-1 --instances ibm32 bcspwr01 bcsstk01 --repetitions 1 --time-limit 10
-Run it from the repository root. Each attempt runs in a fresh worker process, one at a time. An existing results/<experiment-id>/ is continued: every (instance, method, repetition) that already has a record is skipped.
+Run it from the repository root. Each attempt runs in a fresh worker process, one at a time. An existing results/<experiment-id>/ is continued: every (instance, method, repetition) that already has a record is skipped, except a run that --rerun names.
+Rerun a disturbed attempt as the next attempt number, keeping its record: add --rerun ash85-ilp_gurobi-r3-a1 --rerun-reason "laptop slept; no network for the license" to the experiment's own arguments.
 """
 
 import argparse
@@ -113,6 +114,7 @@ def buildRecord(experimentDir: Path, spec: dict, graph: tuple[int, list], exitCo
         "log_file": paths["log"].relative_to(experimentDir).as_posix(), "error": result.get("error"),
         "deadline_overshoot_seconds": result.get("deadlineOvershootSeconds"), "native_status": result.get("nativeStatus"),
         "hint_submitted": result.get("hintSubmitted"), "hint_accepted": result.get("hintAccepted"), "worker_exit_code": exitCode,
+        "rerun_of": spec["rerunOf"], "rerun_reason": spec["rerunReason"],
     }
     if paths["solverLog"].is_file():
         record["solver_log_file"] = paths["solverLog"].relative_to(experimentDir).as_posix()
@@ -162,7 +164,12 @@ def parseArguments() -> argparse.Namespace:
     parser.add_argument("--grace", type=float, default=60.0, help="seconds after the time limit before the runner kills a worker; covers process startup, imports and license checks, which the budget excludes")
     parser.add_argument("--results-dir", type=Path, default=REPOSITORY_ROOT / "results")
     parser.add_argument("--allow-tracked-changes", action="store_true", help="run although tracked files differ from the commit; the results then match no commit")
-    return parser.parse_args()
+    parser.add_argument("--rerun", nargs="+", default=[], metavar="RUN_ID", help="run_id of a recorded attempt that a disturbance made invalid; it runs again as the next attempt, and its record stays")
+    parser.add_argument("--rerun-reason", help="why the --rerun attempts are invalid; stored in rerun_reason of each new record")
+    arguments: argparse.Namespace = parser.parse_args()
+    if bool(arguments.rerun) != bool(arguments.rerun_reason):
+        parser.error("--rerun and --rerun-reason go together")
+    return arguments
 
 
 def main() -> None:
@@ -214,6 +221,17 @@ def main() -> None:
 
     runsFile: Path = experimentDir / "Runs.jsonl"
     earlier: list[dict] = [json.loads(line) for line in runsFile.read_text(encoding="utf-8").splitlines()] if runsFile.is_file() else []
+    # (instance, method, repetition) -> the run_id to repeat. A run already repeated is not due again, so continuing an interrupted rerun runs each one once.
+    rerunDue: dict[tuple[str, str, int], str] = {}
+    for runId in arguments.rerun:
+        target: list[dict] = [r for r in earlier if r["run_id"] == runId]
+        if not target:
+            sys.exit(f"--rerun {runId}: no such record in {runsFile}")
+        key: tuple[str, str, int] = (target[0]["instance"], target[0]["method"], target[0]["repetition"])
+        if key in rerunDue:
+            sys.exit(f"--rerun names {rerunDue[key]} and {runId}, two attempts of one run")
+        if not any(r.get("rerun_of") == runId for r in earlier):
+            rerunDue[key] = runId
     for instance in manifest:
         graph: tuple[int, list] = loadManifestInstance(instance)
         for repetition in range(1, arguments.repetitions + 1):
@@ -224,10 +242,13 @@ def main() -> None:
                 if method in SAT_METHOD_IDS and instance.name in SAT_SKIPPED_INSTANCES:
                     continue
                 sameRun: list[dict] = [r for r in earlier if (r["instance"], r["method"], r["repetition"]) == (instance.name, method, repetition)]
-                if sameRun:
+                rerunOf: str | None = rerunDue.get((instance.name, method, repetition))
+                if sameRun and rerunOf is None:
                     continue
+                attempt: int = max((r["attempt"] for r in sameRun), default=0) + 1
                 spec: dict = {
-                    "experimentId": arguments.experiment_id, "experimentDir": str(experimentDir.resolve()), "runId": f"{instance.name}-{method}-r{repetition}-a1", "attempt": 1,
+                    "experimentId": arguments.experiment_id, "experimentDir": str(experimentDir.resolve()), "runId": f"{instance.name}-{method}-r{repetition}-a{attempt}", "attempt": attempt,
+                    "rerunOf": rerunOf, "rerunReason": arguments.rerun_reason if rerunOf else None,
                     "instance": instance.name, "graphPath": str(instance.graphPath), "graphSha256": instance.graphSha256, "numVertices": instance.numVertices, "numEdges": instance.numEdges,
                     "method": method, "repetition": repetition, "seed": repetition - 1, "timeLimitSeconds": arguments.time_limit, "cpoExecutable": cpoExecutable, "gitCommit": gitCommit,
                 }
