@@ -13,6 +13,8 @@
     "**/*.md",
     "docs/**",
     "report/**",
+    "results/**",
+    ".folder-child-limit.json",
     ".gitignore"
   ],
   "checks": [
