@@ -1,13 +1,13 @@
 % Owner: Member 3 (Nguyen Thanh Binh). Reviewers: Members 1 and 2 (Task.md, Report Ownership).
 % The rules described here are owned by docs/ExperimentContract.md and implemented by tools/experiment/; this section reports them for readers of the paper.
 % Formatting follows the SAT draft of 2026-11-14 (report/main.tex): Title Case headings, plain tabular tables with bold headers.
-% Text in \textbf{[...]} marks a value that exists only after the main campaign has run; replace it from results/<experiment-id>/ and never estimate it.
+% Campaign values come from results/<experiment-id>/Config.json, Environment.json and Runs.jsonl of the three experiments named in the Reproducibility subsection.
 
 \section{Experimental Setup}\label{sec:setup}
 
 \subsection{Instances}\label{sec:setup-instances}
 
-The experiments use 12 graphs from the Harwell--Boeing collection, listed in Table~\ref{tab:setup-instances}. % Member 2: add a \ref to the dataset provenance section here.
+The experiments use 12 graphs from the Harwell--Boeing collection, listed in Table~\ref{tab:setup-instances}; Section~\ref{sec:dataset} describes their source and their conversion to graphs.
 They are an initial subset of the 113 instances used in the reference paper, so the results do not support conclusions about the full collection. Every vertex is kept, including isolated vertices. Before each run, the input file is compared with the SHA-256 checksum recorded in the dataset manifest, and a mismatch stops the experiment.
 
 \begin{table}[h]
@@ -58,13 +58,13 @@ Table~\ref{tab:setup-methods} lists the six compared configurations: four model 
 
 \subsection{Machine and Run Conditions}\label{sec:setup-conditions}
 
-All runs of the main campaign execute on one laptop with an Intel Core i5-13450HX processor (10 physical and 16 logical cores) and 15{,}698~MiB of RAM, under Ubuntu 24.04.5 LTS with Linux 6.8.0. Only one run executes at a time, and every backend uses one thread.
+All runs of the main campaign execute on one laptop with an Intel Core i5-13450HX processor (10 physical and 16 logical cores) and 15{,}698~MiB of RAM, under Ubuntu 24.04.5 LTS with Linux 6.8.0 (kernel update 147 for the ILP runs and 149 for the CP and SAT runs). Only one run executes at a time, and every backend uses one thread.
 
 Each method runs three times on each instance, with repetition $r \in \{1, 2, 3\}$ using seed $r - 1$ on every backend that accepts a seed. CaDiCaL accepts no seed through PySAT, so its seed is recorded as unavailable. Instances run in manifest order and repetitions in ascending order, and the method order of repetition $r$ is the order of Table~\ref{tab:setup-methods} rotated left by $r - 1$, so no method always runs first.
 
-Every run has a budget of 300~seconds for model construction and optimization together. The timer starts after the input is loaded and its checksum verified, and it excludes process start-up, the final independent check, and writing the results. All SAT bound tests share the one budget, and each CP and ILP backend receives the time remaining after model construction. A run that has not ended 60~seconds after its deadline is killed; its last saved incumbent is kept and the kill is recorded as its termination reason. Each run executes in a new process, and peak memory is the largest resident set size of that process or of any process it started, including the memory of the native solver libraries.
+Every run has a budget of 300~seconds for model construction and optimization together. The timer starts after the input is loaded and its checksum verified, and it excludes process start-up, the final independent check, and writing the results. All SAT bound tests share the one budget, and each CP and ILP backend receives the time remaining after model construction. A run that has not ended 60~seconds after its deadline is killed; its last saved incumbent is kept and the kill is recorded as its termination reason. Each run executes in a new process. Its peak memory is the largest resident set size of that process or of any child process it waited for, such as the CP Optimizer program or the SAT search process; it includes the memory of the native solver libraries, and it is the largest single process, not a sum over processes.
 
-The SAT order encoding has $n \cdot n(n-1)/2$ clauses for the all-different constraint, so its memory grows with $n^3$. On bcspwr04 (274 vertices, 10.3 million clauses), the SAT search reached a peak of 5.4--5.7~GiB within 60~seconds. Scaled by clause count, bcspwr05, bcsstk20 and sherman1 would need about 23, 31 and 270~GiB, more than the machine's RAM, so the SAT methods skip them. These skips are not runs and not timeouts. In total, the campaign has 198 runs (12 instances for the CP and ILP methods and 9 for the SAT methods, three repetitions each), with at most 16.5 hours of budgeted solving time.
+The SAT order encoding has $n \cdot n(n-1)/2$ clauses for the all-different constraint, so its memory grows with $n^3$. In a test before the campaign, the SAT search on bcspwr04 (274 vertices, 10.3 million clauses) reached a peak of 5.4--5.7~GiB within 60~seconds. Scaled by clause count, bcspwr05, bcsstk20 and sherman1 would need about 23, 31 and 270~GiB, more than the machine's RAM, so the SAT methods skip them. These skips are not runs and not timeouts. In total, the campaign has 198 runs (12 instances for the CP and ILP methods and 9 for the SAT methods, three repetitions each), with at most 16.5 hours of budgeted solving time.
 
 \subsection{Result Status and Checking}\label{sec:setup-status}
 
@@ -75,8 +75,12 @@ Every labeling that a method returns or saves during its search is checked by on
 \item \texttt{UNKNOWN}: no checked labeling and no proof, for example after an interruption before initialization.
 \item \texttt{ERROR}: invalid output, a failed check, an exception, a crash, or a solver result that contradicts itself.
 \end{itemize}
-Timeouts and interruptions are never treated as UNSAT. Before the performance runs, the CP and ILP methods returned the optimum on paths, cycles, complete graphs, disconnected graphs and edgeless graphs of at most 8 vertices, compared with an exhaustive search over all labelings. \textbf{[SAT: the same check is not yet automated; state its result once Member 1 adds it.]}
+Timeouts and interruptions are never treated as UNSAT. Before the performance runs, the CP and ILP methods returned the optimum on paths, cycles, complete graphs, disconnected graphs and edgeless graphs of at most 8 vertices, compared with an exhaustive search over all labelings. The SAT methods did not pass this check before the campaign, because it was not automated for them; their campaign labelings pass the shared checker, and their one proved optimum, on bcspwr01, equals the optimum proved by the other methods.
 
 \subsection{Reproducibility}\label{sec:setup-reproducibility}
 
-The campaign ran at commit \textbf{[campaign commit]} of the project repository on \textbf{[campaign dates]}. For every run, the repository stores the configuration, the environment record, the exact dataset manifest, one JSON record per run, the checked labeling, and the solver log, under \texttt{results/\textbf{[experiment id]}/}. The whole campaign can be repeated with the command in the repository's \texttt{AGENTS.md}; the time limits make absolute times depend on the machine.
+The campaign ran as three experiments on the same machine between 14 and 23 November 2026, one per method family: \texttt{ilp-2026-11-14}, \texttt{cp-2026-11-22} and \texttt{sat-2026-11-23}. All three use the same instances, dataset manifest, seeds, time limit and run order. Each run record names the commit it ran at: fb0a8eb for the ILP runs, 29565ed and b8d8677 for the CP runs, and b8d8677 for the SAT runs. Between these commits only the experiment runner, its tests, the documentation, the report and records of the development tools changed; the solver code and the pinned dependencies are the same. The CP experiment's environment record notes uncommitted changes to tracked files at its start; the next commit, b8d8677, changed only development-tool records.
+
+The laptop slept during repetition 3 of ash85 for both ILP backends: the CPLEX time limit ran on while the machine was suspended, and Gurobi lost the network connection that its license needs. Both attempts were run again as new attempts at commit 29565ed. Their original records stay in the results with the reason, and the tables use the new attempts.
+
+For every run, the repository stores the configuration, the environment record, the exact dataset manifest, one JSON record per run, the checked labeling, and the solver log, under \texttt{results/<experiment-id>/}. The result tables are generated from these records by \texttt{tools/report/buildComparison.py}, which checks every labeling again. The whole campaign can be repeated with the commands in the repository's \texttt{AGENTS.md}; the time limits make absolute times depend on the machine.
