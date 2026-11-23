@@ -36,9 +36,9 @@ def optimalCount(runs: list[dict]) -> int:
     return sum(record["status"] == "OPTIMAL" for record in runs)
 
 
-def wrapTable(caption: str, label: str, columns: str, header: list[str], rows: list[str]) -> str:
+def wrapTable(caption: str, label: str, columns: str, header: list[str], rows: list[str], fontSize: str = "\\small") -> str:
     lines: list[str] = [
-        GENERATED_NOTE, "\\begin{table}[h]", f"\\caption{{{caption}}}", f"\\label{{{label}}}", "\\centering", "\\small",
+        GENERATED_NOTE, "\\begin{table}[h]", f"\\caption{{{caption}}}", f"\\label{{{label}}}", "\\centering", fontSize,
         f"\\begin{{tabular}}{{{columns}}}", "\\toprule", *header, "\\midrule", *rows, "\\bottomrule", "\\end{tabular}", "\\end{table}", "",
     ]
     return "\n".join(lines)
@@ -134,7 +134,8 @@ def proofTimeTable(campaign: Campaign) -> str:
     if neverProved:
         caption += f" {' and '.join(neverProved)} proved no optimum on any instance."
     header: list[str] = [f" & {FAMILY_HEADER} \\\\", familyRules(2), f"\\textbf{{Instance}} & {BACKEND_HEADER} \\\\"]
-    return wrapTable(caption, "tab:proof-times", "l" + "c" * len(METHODS), header, rows)
+    # Six median-and-range columns do not fit the text width at \small.
+    return wrapTable(caption, "tab:proof-times", "l" + "c" * len(METHODS), header, rows, "\\footnotesize")
 
 
 def main() -> None:
