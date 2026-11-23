@@ -1,0 +1,16 @@
+  -> Testing UB =  25 | Result:   SAT | Time: 0.0003s
+  -> Testing UB =  24 | Result:   SAT | Time: 0.0003s
+  -> Testing UB =  23 | Result:   SAT | Time: 0.0001s
+  -> Testing UB =  22 | Result:   SAT | Time: 0.0057s
+  -> Testing UB =  21 | Result:   SAT | Time: 0.0001s
+  -> Testing UB =  20 | Result:   SAT | Time: 0.0002s
+  -> Testing UB =  19 | Result:   SAT | Time: 0.0005s
+  -> Testing UB =  18 | Result:   SAT | Time: 0.0009s
+  -> Testing UB =  17 | Result:   SAT | Time: 0.0020s
+  -> Testing UB =  16 | Result:   SAT | Time: 0.0031s
+  -> Testing UB =  15 | Result:   SAT | Time: 0.0011s
+  -> Testing UB =  14 | Result:   SAT | Time: 0.0076s
+  -> Testing UB =  13 | Result:   SAT | Time: 0.0083s
+  -> Testing UB =  12 | Result:   SAT | Time: 0.0061s
+  -> Testing UB =  11 | Result:   SAT | Time: 0.0271s
+  -> Testing UB =  10 | Result: UNSAT | Time: 0.1357s

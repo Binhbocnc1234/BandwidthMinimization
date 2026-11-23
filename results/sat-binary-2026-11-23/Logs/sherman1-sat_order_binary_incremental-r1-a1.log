@@ -1,0 +1,5 @@
+  -> Testing UB =  99 | Result:   SAT | Time: 6.2145s
+  -> Testing UB =  98 | Result:   SAT | Time: 2.2968s
+  -> Testing UB =  97 | Result:   SAT | Time: 8.4961s
+  -> Testing UB =  96 | Result:   SAT | Time: 70.8353s
+  [Timeout] Stopped at UB = 95 after the 300.0s limit
