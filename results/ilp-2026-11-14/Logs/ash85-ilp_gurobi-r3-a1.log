@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "/home/binhbocnc/Documents/CacVanDeHienDaiCuaKHMT/BandwidthMinimization-fb0a8eb/tools/experiment/worker.py", line 102, in main
+    runAttempt(spec)
+  File "/home/binhbocnc/Documents/CacVanDeHienDaiCuaKHMT/BandwidthMinimization-fb0a8eb/tools/experiment/worker.py", line 92, in runAttempt
+    result: dict = METHODS[spec["method"]](request)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/binhbocnc/Documents/CacVanDeHienDaiCuaKHMT/BandwidthMinimization-fb0a8eb/tools/experiment/methods.py", line 132, in <lambda>
+    "ilp_gurobi": lambda request: _runIlp(request, "gurobi"),
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/binhbocnc/Documents/CacVanDeHienDaiCuaKHMT/BandwidthMinimization-fb0a8eb/tools/experiment/methods.py", line 120, in _runIlp
+    result: dict = ILPSolver(request.numVertices, request.edges, backend).solve(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/binhbocnc/Documents/CacVanDeHienDaiCuaKHMT/BandwidthMinimization-fb0a8eb/scripts/ilp/ilpSolver.py", line 98, in solve
+    return self._solveGurobi(initUB, timeLimit, seed, onIncumbent, logFile)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/binhbocnc/Documents/CacVanDeHienDaiCuaKHMT/BandwidthMinimization-fb0a8eb/scripts/ilp/ilpSolver.py", line 106, in _solveGurobi
+    environment = gurobipy.Env(params={"OutputFlag": 0})
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/gurobipy/env.pxi", line 112, in gurobipy._core.Env.__init__
+gurobipy._exception.GurobiError: Could not resolve host: token.gurobi.com (code 6, command POST https://token.gurobi.com/api/v1/tokens)
+

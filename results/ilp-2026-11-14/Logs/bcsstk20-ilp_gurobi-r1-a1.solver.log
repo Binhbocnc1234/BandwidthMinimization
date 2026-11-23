@@ -1,0 +1,78 @@
+
+Gurobi 14.0.0 (linux64) logging started Sat Nov 21 22:23:16 2026
+
+Set parameter OutputFlag to value 1
+Gurobi Optimizer version 14.0.0 build v14.0.0rc1 (linux64 - "Ubuntu 24.04.5 LTS")
+
+CPU model: 13th Gen Intel(R) Core(TM) i5-13450HX, instruction set [SSE2|AVX|AVX2]
+Thread count: 16 physical cores, 16 logical processors, using up to 1 threads
+
+Non-default parameters:
+TimeLimit  298.672242820001
+MIPGap  0
+MIPGapAbs  0
+LogToConsole  0
+Threads  1
+
+Academic license 2873897 - for non-commercial use only - registered to 24___@vnu.edu.vn
+Optimize a model with 4105 rows, 235711 columns and 714110 nonzeros (Min)
+Model fingerprint: 0x5da30788
+Model has 1 linear objective coefficients
+Variable types: 485 continuous, 235226 integer (235225 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 5e+02]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 5e+02]
+  RHS range        [1e+00, 1e+00]
+
+Loaded user MIP start with objective 20
+
+Presolve time: 1.18s
+Presolved: 4105 rows, 235711 columns, 713625 nonzeros
+Variable types: 0 continuous, 235711 integer (235225 binary)
+
+Use crossover to convert LP symmetric solution to basic solution...
+
+Root crossover log...
+
+       0 PPushes remaining with PInf 0.0000000e+00                 6s
+
+  Push phase complete: Pinf 0.0000000e+00, Dinf 0.0000000e+00      6s
+
+
+Root simplex log...
+
+Iteration    Objective       Primal Inf.    Dual Inf.      Time
+  235000    1.0000000e+00   0.000000e+00   0.000000e+00      6s
+Crossover time: 4.46 seconds (4.58 work units)
+
+Root relaxation: objective 1.000000e+00, 235000 iterations, 4.88 seconds (4.88 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    1.00000    0 1935   20.00000    1.00000  95.0%     -   39s
+     0     0    1.00000    0 1978   20.00000    1.00000  95.0%     -   52s
+     0     0    1.00000    0 1983   20.00000    1.00000  95.0%     -  126s
+     0     0    1.00000    0 2003   20.00000    1.00000  95.0%     -  144s
+     0     0    1.00000    0 2003   20.00000    1.00000  95.0%     -  183s
+     0     0    1.00000    0 2023   20.00000    1.00000  95.0%     -  201s
+     0     0    1.00000    0 2040   20.00000    1.00000  95.0%     -  211s
+     0     0    1.00000    0 2072   20.00000    1.00000  95.0%     -  231s
+     0     0    1.00000    0 2089   20.00000    1.00000  95.0%     -  242s
+     0     0    1.00000    0 2089   20.00000    1.00000  95.0%     -  251s
+
+Cutting planes:
+  Cover: 98
+  Clique: 2
+  GUB cover: 144
+
+Explored 1 nodes (306417 simplex iterations) in 298.69 seconds (300.05 work units)
+Thread count was 1 (of 16 available processors)
+
+Solution count 1: 20 
+
+Time limit reached
+Best objective 2.000000000000e+01, best bound 1.000000000000e+00, gap 95.0000%
+
+User-callback calls 24763, time in user-callback 0.33 sec

@@ -1,0 +1,107 @@
+Version identifier: 22.2.0.0 | 2026-05-04 | 5dff98e58
+CPXPARAM_Read_DataCheck                          1
+CPXPARAM_Threads                                 1
+CPXPARAM_RandomSeed                              1
+CPXPARAM_TimeLimit                               299.98866601999907
+CPXPARAM_MIP_Tolerances_AbsMIPGap                0
+CPXPARAM_MIP_Tolerances_MIPGap                   0
+Legacy callback                                  i
+1 of 1 MIP starts provided solutions.
+MIP start 'm1' defined initial solution with objective 38.0000.
+Tried aggregator 1 time.
+MIP Presolve modified 1521 coefficients.
+Reduced MIP has 209 rows, 1561 columns, and 4839 nonzeros.
+Reduced MIP has 1521 binaries, 1 generals, 0 SOSs, and 0 indicators.
+Presolve time = 0.00 sec. (4.17 ticks)
+Probing time = 0.00 sec. (2.43 ticks)
+Tried aggregator 1 time.
+Detecting symmetries...
+Reduced MIP has 209 rows, 1561 columns, and 4839 nonzeros.
+Reduced MIP has 1521 binaries, 40 generals, 0 SOSs, and 0 indicators.
+Presolve time = 0.00 sec. (3.91 ticks)
+Probing time = 0.00 sec. (2.65 ticks)
+Clique table members: 78.
+MIP emphasis: balance optimality and feasibility.
+MIP search method: dynamic search.
+Parallel mode: none, using 1 thread.
+Root relaxation solution time = 0.01 sec. (8.72 ticks)
+
+        Nodes                                         Cuts/
+   Node  Left     Objective  IInf  Best Integer    Best Bound    ItCnt     Gap
+
+*     0+    0                           38.0000        1.0000            97.37%
+      0     0        1.0000   149       38.0000        1.0000      268   97.37%
+      0     0        1.0000   155       38.0000      Cuts: 25      328   97.37%
+      0     0        1.0000   157       38.0000      Cuts: 10      368   97.37%
+*     0+    0                           28.0000        1.0000            96.43%
+*     0+    0                           27.0000        1.0000            96.30%
+*     0+    0                           25.0000        1.0000            96.00%
+*     0+    0                           24.0000        1.0000            95.83%
+*     0+    0                           22.0000        1.0000            95.45%
+*     0+    0                           19.0000        1.0000            94.74%
+      0     0  -1.00000e+75     0       19.0000        1.0000      368   94.74%
+      0     2        1.0000   109       19.0000        1.0000      368   94.74%
+Elapsed time = 0.38 sec. (574.81 ticks, tree = 0.01 MB, solutions = 7)
+*    80+   73                           18.0000        1.0000            94.44%
+    116   100        3.0000   102       18.0000        1.0000     6019   94.44%
+*   213   193      integral     0       17.0000        1.0000     8129   94.12%
+*   220+  193                           16.0000        1.0000            93.75%
+    290   254        6.0000   108       16.0000        1.0000    10272   93.75%
+*   320+  266                           15.0000        1.0000            93.33%
+    454   380       10.0000    78       15.0000        1.0000    15527   93.33%
+    629   516        1.2934   145       15.0000        1.0000    20589   93.33%
+    787   657        1.0000   112       15.0000        1.0000    25221   93.33%
+    956   799        2.0000   108       15.0000        1.0000    30159   93.33%
+*   959+  774                           14.0000        1.0000            92.86%
+*   959+  733                           13.0000        1.0000            92.31%
+*   959+  710                           12.0000        1.0000            91.67%
+*   959+  652                           11.0000        1.0000            90.91%
+*   959+  572                           10.0000        1.0000            90.00%
+*   959+  525                            9.0000        1.0000            88.89%
+*   959+  468                            8.0000        1.0000            87.50%
+    959   470        1.0000   118        8.0000        1.0000    30441   87.50%
+   1032   517        2.3539   138        8.0000        1.0000    36357   87.50%
+
+Performing restart 1
+
+Repeating presolve.
+Tried aggregator 1 time.
+Reduced MIP has 209 rows, 1561 columns, and 4839 nonzeros.
+Reduced MIP has 1521 binaries, 40 generals, 0 SOSs, and 0 indicators.
+Presolve time = 0.00 sec. (2.98 ticks)
+Tried aggregator 1 time.
+MIP Presolve eliminated 0 rows and 2 columns.
+MIP Presolve modified 76 coefficients.
+Reduced MIP has 209 rows, 1559 columns, and 4833 nonzeros.
+Reduced MIP has 1519 binaries, 40 generals, 0 SOSs, and 0 indicators.
+Presolve time = 0.00 sec. (4.25 ticks)
+Represolve time = 0.02 sec. (25.54 ticks)
+   1069     0        1.0000   171        8.0000      Cuts: 28    37422   87.50%
+   1069     0        1.0000   171        8.0000      Cuts: 43    37586   87.50%
+   1069     0        1.0000   190        8.0000      Cuts: 60    37877   87.50%
+   1069     0        1.0000   163        8.0000      Cuts: 12    38004   87.50%
+   1069     0        1.0000   182        8.0000      Cuts: 68    38245   87.50%
+*  1069+    0                            7.0000        1.0000            85.71%
+   1069     0  -1.00000e+75     0        7.0000        1.0000    38245   85.71%
+   1069     2        1.0000   146        7.0000        1.0000    38245   85.71%
+   1135    48        3.2675   131        7.0000        1.0000    44071   85.71%
+Elapsed time = 3.59 sec. (6511.40 ticks, tree = 0.08 MB, solutions = 19)
+*  1269+  118                            6.0000        1.0000            83.33%
+   1269   117        6.0000     0        6.0000        1.0000    55310   83.33%
+   1339   147        2.0289   152        6.0000        1.0000    66364   83.33%
+*  1429+  137                            5.0000        1.0000            80.00%
+   1459   122        cutoff              5.0000        2.0000    82007   60.00%
+   1571    90    infeasible              5.0000        3.0000    98469   40.00%
+   1833    27        4.0000   100        5.0000        4.0000   110227   20.00%
+
+GUB cover cuts applied:  5
+Mixed integer rounding cuts applied:  3
+Lift and project cuts applied:  3
+Gomory fractional cuts applied:  9
+
+Root node processing (before b&c):
+  Real time             =    0.38 sec. (574.91 ticks)
+Sequential b&c:
+  Real time             =    8.13 sec. (12697.21 ticks)
+                          ------------
+Total (root+branch&cut) =    8.51 sec. (13272.12 ticks)

@@ -1,0 +1,47 @@
+Version identifier: 22.2.0.0 | 2026-05-04 | 5dff98e58
+CPXPARAM_Read_DataCheck                          1
+CPXPARAM_Threads                                 1
+CPXPARAM_RandomSeed                              0
+CPXPARAM_TimeLimit                               299.08765428699917
+CPXPARAM_MIP_Tolerances_AbsMIPGap                0
+CPXPARAM_MIP_Tolerances_MIPGap                   0
+Legacy callback                                  i
+1 of 1 MIP starts provided solutions.
+MIP start 'm1' defined initial solution with objective 20.0000.
+Tried aggregator 1 time.
+MIP Presolve modified 235225 coefficients.
+Reduced MIP has 4105 rows, 235711 columns, and 713625 nonzeros.
+Reduced MIP has 235225 binaries, 1 generals, 0 SOSs, and 0 indicators.
+Presolve time = 0.31 sec. (457.87 ticks)
+Tried aggregator 1 time.
+Detecting symmetries...
+Reduced MIP has 4105 rows, 235711 columns, and 713625 nonzeros.
+Reduced MIP has 235225 binaries, 486 generals, 0 SOSs, and 0 indicators.
+Presolve time = 1.54 sec. (1938.06 ticks)
+Probing time = 0.08 sec. (98.49 ticks)
+Clique table members: 75976.
+MIP emphasis: balance optimality and feasibility.
+MIP search method: dynamic search.
+Parallel mode: none, using 1 thread.
+Root relaxation solution time = 23.67 sec. (44884.44 ticks)
+
+        Nodes                                         Cuts/
+   Node  Left     Objective  IInf  Best Integer    Best Bound    ItCnt     Gap
+
+*     0+    0                           20.0000        1.0000            95.00%
+      0     0        1.0000  1935       20.0000        1.0000    21109   95.00%
+Heuristic still looking.
+Heuristic still looking.
+      0     2        1.0000  1495       20.0000        1.0000    21109   95.00%
+Elapsed time = 226.82 sec. (456224.35 ticks, tree = 0.01 MB, solutions = 1)
+      1     3        1.0000  1923       20.0000        1.0000    35115   95.00%
+      2     4        1.0000  1927       20.0000        1.0000    39534   95.00%
+      3     5        1.0000  1491       20.0000        1.0000    47952   95.00%
+Advanced basis not built.
+
+Root node processing (before b&c):
+  Real time             =  224.69 sec. (453964.95 ticks)
+Sequential b&c:
+  Real time             =   74.46 sec. (90943.54 ticks)
+                          ------------
+Total (root+branch&cut) =  299.15 sec. (544908.48 ticks)

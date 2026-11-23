@@ -1,0 +1,88 @@
+
+Gurobi 14.0.0 (linux64) logging started Sun Nov 15 00:10:41 2026
+
+Set parameter OutputFlag to value 1
+Gurobi Optimizer version 14.0.0 build v14.0.0rc1 (linux64 - "Ubuntu 24.04.5 LTS")
+
+CPU model: 13th Gen Intel(R) Core(TM) i5-13450HX, instruction set [SSE2|AVX|AVX2]
+Thread count: 16 physical cores, 16 logical processors, using up to 1 threads
+
+Non-default parameters:
+TimeLimit  2.9999075899699528e+02
+MIPGap  0
+MIPGapAbs  0
+LogToConsole  0
+Seed  1
+Threads  1
+
+Academic license 2873897 - for non-commercial use only - registered to 24___@vnu.edu.vn
+Optimize a model with 276 rows, 1057 columns and 3644 nonzeros (Min)
+Model fingerprint: 0x3cd5ad0e
+Model has 1 linear objective coefficients
+Variable types: 32 continuous, 1025 integer (1024 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 3e+01]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 3e+01]
+  RHS range        [1e+00, 1e+00]
+
+Loaded user MIP start with objective 26
+
+Presolve time: 0.01s
+Presolved: 276 rows, 1057 columns, 3612 nonzeros
+Variable types: 0 continuous, 1057 integer (1024 binary)
+
+Root relaxation: objective 1.000000e+00, 396 iterations, 0.01 seconds (0.01 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    1.00000    0  115   26.00000    1.00000  96.2%     -    0s
+H    0     0                      25.0000000    1.00000  96.0%     -    0s
+H    0     0                      23.0000000    1.00000  95.7%     -    0s
+H    0     0                      21.0000000    1.00000  95.2%     -    0s
+     0     0    1.00000    0  140   21.00000    1.00000  95.2%     -    0s
+     0     0    1.00000    0  140   21.00000    1.00000  95.2%     -    0s
+     0     0    1.00000    0  141   21.00000    1.00000  95.2%     -    0s
+     0     0    1.00000    0  117   21.00000    1.00000  95.2%     -    0s
+H    0     0                      20.0000000    1.00000  95.0%     -    0s
+     0     0    1.00000    0  121   20.00000    1.00000  95.0%     -    0s
+     0     0    1.00000    0  132   20.00000    1.00000  95.0%     -    0s
+     0     0    1.00000    0   97   20.00000    1.00000  95.0%     -    0s
+     0     0    1.00000    0  117   20.00000    1.00000  95.0%     -    0s
+     0     0    1.00000    0  137   20.00000    1.00000  95.0%     -    0s
+     0     0    1.00000    0  110   20.00000    1.00000  95.0%     -    0s
+     0     0    1.00000    0  116   20.00000    1.00000  95.0%     -    0s
+     0     0    1.00000    0  139   20.00000    1.00000  95.0%     -    0s
+     0     0    1.00000    0  114   20.00000    1.00000  95.0%     -    0s
+     0     0    1.00000    0  128   20.00000    1.00000  95.0%     -    0s
+     0     0    1.00000    0  139   20.00000    1.00000  95.0%     -    0s
+     0     0    1.00000    0  112   20.00000    1.00000  95.0%     -    0s
+     0     0    1.00000    0  112   20.00000    1.00000  95.0%     -    0s
+     0     0    1.00000    0   98   20.00000    1.00000  95.0%     -    0s
+H    0     0                      19.0000000    1.00000  94.7%     -    0s
+H    0     0                      18.0000000    1.00000  94.4%     -    0s
+H    0     0                      17.0000000    1.00000  94.1%     -    0s
+     0     2    1.00000    0   98   17.00000    1.00000  94.1%     -    0s
+H    7     4                      16.0000000    1.00000  93.8%   211    0s
+H   11     6                      15.0000000    1.00000  93.3%   234    0s
+H   72    43                      14.0000000    1.00000  92.9%   150    1s
+H  685   418                      13.0000000    1.00000  92.3%  76.7    3s
+H  688   399                      12.0000000    1.00000  91.7%  77.6    3s
+   756   420    6.00000   49  119   12.00000    1.00000  91.7%  93.1    5s
+H  796   401                      11.0000000    1.00000  90.9%  97.5    5s
+  1231   316    9.38915   48   85   11.00000    7.00000  36.4%   142   10s
+
+Cutting planes:
+  Cover: 1
+  GUB cover: 2
+
+Explored 1956 nodes (292633 simplex iterations) in 15.01 seconds (13.08 work units)
+Thread count was 1 (of 16 available processors)
+
+Solution count 10: 11 12 13 ... 20
+
+Optimal solution found (tolerance 0.00e+00)
+Best objective 1.100000000000e+01, best bound 1.100000000000e+01, gap 0.0000%
+
+User-callback calls 12453, time in user-callback 0.08 sec

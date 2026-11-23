@@ -1,0 +1,45 @@
+Version identifier: 22.2.0.0 | 2026-05-04 | 5dff98e58
+CPXPARAM_Read_DataCheck                          1
+CPXPARAM_Threads                                 1
+CPXPARAM_RandomSeed                              1
+CPXPARAM_TimeLimit                               299.26322785999946
+CPXPARAM_MIP_Tolerances_AbsMIPGap                0
+CPXPARAM_MIP_Tolerances_MIPGap                   0
+Legacy callback                                  i
+1 of 1 MIP starts provided solutions.
+MIP start 'm1' defined initial solution with objective 435.0000.
+Tried aggregator 1 time.
+MIP Presolve modified 196249 coefficients.
+Reduced MIP has 2509 rows, 196693 columns, and 592287 nonzeros.
+Reduced MIP has 196249 binaries, 1 generals, 0 SOSs, and 0 indicators.
+Presolve time = 0.25 sec. (380.99 ticks)
+Tried aggregator 1 time.
+Detecting symmetries...
+Reduced MIP has 2509 rows, 196693 columns, and 592287 nonzeros.
+Reduced MIP has 196249 binaries, 444 generals, 0 SOSs, and 0 indicators.
+Presolve time = 0.31 sec. (402.97 ticks)
+Probing time = 0.05 sec. (38.59 ticks)
+Clique table members: 5952.
+MIP emphasis: balance optimality and feasibility.
+MIP search method: dynamic search.
+Parallel mode: none, using 1 thread.
+Root relaxation solution time = 10.30 sec. (21357.62 ticks)
+
+        Nodes                                         Cuts/
+   Node  Left     Objective  IInf  Best Integer    Best Bound    ItCnt     Gap
+
+*     0+    0                          435.0000        1.0000            99.77%
+      0     0        1.0000  1770      435.0000        1.0000    15678   99.77%
+      0     0        1.0000  1806      435.0000      Cuts: 54    20284   99.77%
+Advanced basis not built.
+Advanced basis not built.
+
+Lift and project cuts applied:  4
+Gomory fractional cuts applied:  32
+
+Root node processing (before b&c):
+  Real time             =  299.30 sec. (429682.12 ticks)
+Sequential b&c:
+  Real time             =    0.00 sec. (0.00 ticks)
+                          ------------
+Total (root+branch&cut) =  299.30 sec. (429682.12 ticks)

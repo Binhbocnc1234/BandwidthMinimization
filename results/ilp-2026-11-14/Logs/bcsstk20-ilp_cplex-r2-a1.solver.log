@@ -1,0 +1,46 @@
+Version identifier: 22.2.0.0 | 2026-05-04 | 5dff98e58
+CPXPARAM_Read_DataCheck                          1
+CPXPARAM_Threads                                 1
+CPXPARAM_RandomSeed                              1
+CPXPARAM_TimeLimit                               299.07178827299867
+CPXPARAM_MIP_Tolerances_AbsMIPGap                0
+CPXPARAM_MIP_Tolerances_MIPGap                   0
+Legacy callback                                  i
+1 of 1 MIP starts provided solutions.
+MIP start 'm1' defined initial solution with objective 20.0000.
+Tried aggregator 1 time.
+MIP Presolve modified 235225 coefficients.
+Reduced MIP has 4105 rows, 235711 columns, and 713625 nonzeros.
+Reduced MIP has 235225 binaries, 1 generals, 0 SOSs, and 0 indicators.
+Presolve time = 0.31 sec. (457.87 ticks)
+Tried aggregator 1 time.
+Detecting symmetries...
+Reduced MIP has 4105 rows, 235711 columns, and 713625 nonzeros.
+Reduced MIP has 235225 binaries, 486 generals, 0 SOSs, and 0 indicators.
+Presolve time = 1.57 sec. (1938.06 ticks)
+Probing time = 0.09 sec. (98.41 ticks)
+Clique table members: 76682.
+MIP emphasis: balance optimality and feasibility.
+MIP search method: dynamic search.
+Parallel mode: none, using 1 thread.
+Root relaxation solution time = 17.49 sec. (34150.85 ticks)
+
+        Nodes                                         Cuts/
+   Node  Left     Objective  IInf  Best Integer    Best Bound    ItCnt     Gap
+
+*     0+    0                           20.0000        1.0000            95.00%
+      0     0        1.0000  1935       20.0000        1.0000    16027   95.00%
+      0     0        1.0000  1912       20.0000      Fract: 5    16251   95.00%
+      0     0        1.0000  1911       20.0000       Cuts: 4    16320   95.00%
+Advanced basis not built.
+Advanced basis not built.
+
+Implied bound cuts applied:  2
+Gomory fractional cuts applied:  2
+
+Root node processing (before b&c):
+  Real time             =  299.13 sec. (462902.31 ticks)
+Sequential b&c:
+  Real time             =    0.00 sec. (0.00 ticks)
+                          ------------
+Total (root+branch&cut) =  299.13 sec. (462902.31 ticks)

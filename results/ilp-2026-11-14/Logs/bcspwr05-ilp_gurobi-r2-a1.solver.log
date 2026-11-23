@@ -1,0 +1,109 @@
+
+Gurobi 14.0.0 (linux64) logging started Sat Nov 21 21:58:11 2026
+
+Set parameter OutputFlag to value 1
+Gurobi Optimizer version 14.0.0 build v14.0.0rc1 (linux64 - "Ubuntu 24.04.5 LTS")
+
+CPU model: 13th Gen Intel(R) Core(TM) i5-13450HX, instruction set [SSE2|AVX|AVX2]
+Thread count: 16 physical cores, 16 logical processors, using up to 1 threads
+
+Non-default parameters:
+TimeLimit  2.9926368905900017e+02
+MIPGap  0
+MIPGapAbs  0
+LogToConsole  0
+Seed  1
+Threads  1
+
+Academic license 2873897 - for non-commercial use only - registered to 24___@vnu.edu.vn
+Optimize a model with 2509 rows, 196693 columns and 592730 nonzeros (Min)
+Model fingerprint: 0x5a190b0e
+Model has 1 linear objective coefficients
+Variable types: 443 continuous, 196250 integer (196249 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 4e+02]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 4e+02]
+  RHS range        [1e+00, 1e+00]
+
+Loaded user MIP start with objective 435
+
+Presolve time: 0.59s
+Presolved: 2509 rows, 196693 columns, 592287 nonzeros
+Variable types: 0 continuous, 196693 integer (196249 binary)
+
+Use crossover to convert LP symmetric solution to basic solution...
+Crossover time: 3.42 seconds (3.28 work units)
+
+Root relaxation: objective 1.000000e+00, 196066 iterations, 3.62 seconds (3.52 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    1.00000    0 1770  435.00000    1.00000   100%     -   19s
+H    0     0                     311.0000000    1.00000   100%     -   19s
+H    0     0                     309.0000000    1.00000   100%     -   19s
+H    0     0                     308.0000000    1.00000   100%     -   20s
+H    0     0                     307.0000000    1.00000   100%     -   20s
+     0     0    1.00000    0 1815  307.00000    1.00000   100%     -   26s
+H    0     0                     306.0000000    1.00000   100%     -   26s
+H    0     0                     297.0000000    1.00000   100%     -   27s
+H    0     0                     296.0000000    1.00000   100%     -   32s
+H    0     0                     295.0000000    1.00000   100%     -   32s
+H    0     0                     291.0000000    1.00000   100%     -   34s
+H    0     0                     290.0000000    1.00000   100%     -   34s
+H    0     0                     262.0000000    1.00000   100%     -   45s
+H    0     0                     261.0000000    1.00000   100%     -   65s
+     0     0    1.00000    0 1814  261.00000    1.00000   100%     -   71s
+     0     0    1.00000    0 1848  261.00000    1.00000   100%     -   75s
+     0     0    1.00000    0 1848  261.00000    1.00000   100%     -   90s
+H    0     0                     260.0000000    1.00000   100%     -   91s
+H    0     0                     254.0000000    1.00000   100%     -   91s
+     0     0    1.00000    0 1848  254.00000    1.00000   100%     -   94s
+     0     0    1.00000    0 1864  254.00000    1.00000   100%     -   98s
+     0     0    1.00000    0 1864  254.00000    1.00000   100%     -   98s
+H    0     0                     253.0000000    1.00000   100%     -  112s
+     0     2    1.00000    0 1864  253.00000    1.00000   100%     -  114s
+     1     3    1.00000    1 1772  253.00000    1.00000   100%  5315  126s
+     2     3   27.42918    1 1770  253.00000    1.00000   100% 24263  177s
+     3     4    1.00000    2 1736  253.00000    1.00000   100% 17372  184s
+H    4     3                     252.0000000    1.00000   100% 13029  203s
+H    4     3                     251.0000000    1.00000   100% 13029  203s
+H    4     3                     250.0000000    1.00000   100% 13029  203s
+H    4     3                     249.0000000    1.00000   100% 13029  203s
+H    4     3                     248.0000000    1.00000   100% 13029  203s
+H    4     3                     247.0000000    1.00000   100% 13029  203s
+H    4     3                     246.0000000    1.00000   100% 13029  204s
+H    4     3                     242.0000000    1.00000   100% 13029  206s
+H    4     3                     237.0000000    1.00000   100% 13029  208s
+H    4     3                     236.0000000    1.00000   100% 13029  215s
+H    4     3                     235.0000000    1.00000   100% 13029  215s
+     5     5   15.09912    4 1769  235.00000    1.00000   100% 16304  246s
+H    6     4                     234.0000000    1.00000   100% 13587  252s
+H    6     4                     233.0000000    1.00000   100% 13587  252s
+H    6     4                     232.0000000    1.00000   100% 13587  252s
+H    6     4                     231.0000000    1.00000   100% 13587  252s
+H    6     4                     228.0000000    1.00000   100% 13587  252s
+H    6     4                     221.0000000    1.00000   100% 13587  253s
+     7     7    1.00000    5 1666  221.00000    1.00000   100% 12286  258s
+H    8     6                     220.0000000    1.00000   100% 10750  265s
+     9     9   21.09055    6 1768  220.00000    1.00000   100% 12868  299s
+
+Cutting planes:
+  Cover: 28
+  Clique: 1
+  MIR: 68
+  StrongCG: 53
+  GUB cover: 11
+  Zero half: 2
+  Relax-and-lift: 9
+
+Explored 10 nodes (373380 simplex iterations) in 299.28 seconds (502.83 work units)
+Thread count was 1 (of 16 available processors)
+
+Solution count 10: 220 221 228 ... 237
+
+Time limit reached
+Best objective 2.200000000000e+02, best bound 1.000000000000e+00, gap 99.5455%
+
+User-callback calls 39091, time in user-callback 0.47 sec
