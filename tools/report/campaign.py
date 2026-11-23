@@ -8,6 +8,7 @@ from pathlib import Path
 
 from scripts.shared.graphInput import ManifestInstance, loadManifestInstance, readManifest
 from scripts.shared.labeling import checkLabeling
+from tools.experiment.methods import PAIRWISE_AMO_SAT_METHOD_IDS
 
 REPOSITORY_ROOT: Path = Path(__file__).resolve().parents[2]
 RESULTS_DIR: Path = REPOSITORY_ROOT / "results"
@@ -23,20 +24,20 @@ class Family:
 
 
 FAMILIES: list[Family] = [
-    Family("sat", "SAT", ["sat_order_repeated", "sat_order_incremental"]),
+    Family("sat", "SAT", ["sat_order_repeated", "sat_order_incremental", "sat_order_binary_incremental"]),
     Family("cp", "CP", ["cp_ortools", "cp_cpo"]),
     Family("ilp", "ILP", ["ilp_cplex", "ilp_gurobi"]),
 ]
 METHODS: list[str] = [method for family in FAMILIES for method in family.methods]
 METHOD_LABELS: dict[str, str] = {
-    "sat_order_repeated": "SAT repeated", "sat_order_incremental": "SAT incremental",
+    "sat_order_repeated": "SAT repeated", "sat_order_incremental": "SAT incremental", "sat_order_binary_incremental": "SAT binary AMO",
     "cp_ortools": "CP OR-Tools", "cp_cpo": "CP Optimizer",
     "ilp_cplex": "ILP CPLEX", "ilp_gurobi": "ILP Gurobi",
 }
 # Statuses the tables can show. ERROR and UNKNOWN have no column, so a record with either stops the build instead of disappearing from the counts.
 SHOWN_STATUSES: frozenset[str] = frozenset({"OPTIMAL", "FEASIBLE"})
-# The tables put records of separate experiments side by side, so the experiments must share the conditions the comparison holds fixed.
-SHARED_CONFIG_KEYS: list[str] = ["instances", "repetitions", "seeds", "time_limit_seconds", "threads", "dataset_manifest_sha256", "sat_skipped_instances"]
+# The tables put records of separate experiments side by side, so the experiments must share the conditions the comparison holds fixed. Only the names of sat_skipped_instances are compared, because its reason text was reworded on 2026-11-23.
+SHARED_CONFIG_KEYS: list[str] = ["instances", "repetitions", "seeds", "time_limit_seconds", "threads", "dataset_manifest_sha256"]
 
 
 @dataclass(frozen=True)
@@ -51,7 +52,7 @@ class Campaign:
 
     @property
     def commonInstances(self) -> list[str]:
-        """The instances that every method runs."""
+        """The instances that every method runs: all but those the pairwise at-most-one SAT methods skip."""
         return [instance for instance in self.config["instances"] if instance not in self.config["sat_skipped_instances"]]
 
     @property
@@ -80,7 +81,7 @@ def loadExperimentRecords(experimentId: str, graphs: dict[str, tuple[int, list]]
 
     expectedCells: set[tuple[str, str]] = {
         (instance, method) for instance in config["instances"] for method in config["method_order"]
-        if not (method.startswith("sat_") and instance in config["sat_skipped_instances"])
+        if not (method in PAIRWISE_AMO_SAT_METHOD_IDS and instance in config["sat_skipped_instances"])
     }
     repetitions: dict[tuple[str, str], list[int]] = defaultdict(list)
     for record in records:
@@ -112,6 +113,9 @@ def loadCampaign(experimentIds: list[str]) -> Campaign:
         values: list[str] = [json.dumps(config[key], sort_keys=True) for config, _ in loaded]
         if len(set(values)) > 1:
             sys.exit(f"the experiments differ in {key}: {values}")
+    skippedNames: list[list[str]] = [sorted(config["sat_skipped_instances"]) for config, _ in loaded]
+    if any(names != skippedNames[0] for names in skippedNames):
+        sys.exit(f"the experiments differ in sat_skipped_instances: {skippedNames}")
 
     records: list[dict] = [record for _, experimentRecords in loaded for record in experimentRecords]
     cells: dict[tuple[str, str], list[dict]] = defaultdict(list)

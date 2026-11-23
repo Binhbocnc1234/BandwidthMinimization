@@ -108,7 +108,7 @@ def main() -> None:
         "\\end{subfigure}\\hfill",
         "\\begin{subfigure}[t]{0.48\\linewidth}\\centering",
         f"\\includegraphics{{generated/figures/{memory}.pdf}}",
-        "\\caption{Median peak resident memory per instance against the number of vertices (log scales); the SAT methods skip the three largest instances.}\\label{fig:memory}",
+        "\\caption{Median peak resident memory per instance against the number of vertices (log scales); the repeated and incremental SAT methods with pairwise at-most-one clauses skip the three largest instances.}\\label{fig:memory}",
         "\\end{subfigure}",
         "\\caption{Proofs and memory per method.}",
         "\\label{fig:proofs-memory}",

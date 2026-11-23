@@ -3,25 +3,25 @@
 \caption{Median checked bandwidth over three repetitions on the 9 instances that every method runs. Bold: all three runs proved the value optimal; a superscript $k$: only $k$ runs proved it. Best is the smallest checked bandwidth of any run, marked $^{+}$ when no run proved it optimal. The last two rows count the runs that proved an optimum and the runs whose bandwidth equals Best.}
 \label{tab:comparison}
 \centering
-\small
-\begin{tabular}{lrrrrrrrr}
+\footnotesize
+\begin{tabular}{lrrrrrrrrr}
 \toprule
- & & \multicolumn{2}{c}{\textbf{SAT}} & \multicolumn{2}{c}{\textbf{CP}} & \multicolumn{2}{c}{\textbf{ILP}} & \\
-\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
-\textbf{Instance} & $\boldsymbol{n}$ & \textbf{Repeated} & \textbf{Incremental} & \textbf{OR-Tools} & \textbf{CP Optimizer} & \textbf{CPLEX} & \textbf{Gurobi} & \textbf{Best} \\
+ & & \multicolumn{3}{c}{\textbf{SAT}} & \multicolumn{2}{c}{\textbf{CP}} & \multicolumn{2}{c}{\textbf{ILP}} & \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+\textbf{Instance} & $\boldsymbol{n}$ & \textbf{Repeated} & \textbf{Incremental} & \textbf{Binary AMO} & \textbf{OR-Tools} & \textbf{CP Optimizer} & \textbf{CPLEX} & \textbf{Gurobi} & \textbf{Best} \\
 \midrule
-ibm32 & 32 & 12 & 12 & \textbf{11} & 11 & \textbf{11} & \textbf{11} & 11 \\
-bcspwr01 & 39 & \textbf{5} & \textbf{5} & \textbf{5} & 5 & \textbf{5} & \textbf{5} & 5 \\
-bcsstk01 & 48 & 17 & 17 & \textbf{16} & 16 & 17 & \textbf{16} & 16 \\
-bcspwr02 & 49 & 7 & 7 & \textbf{7} & 7 & \textbf{7} & \textbf{7} & 7 \\
-curtis54 & 54 & 10 & 11 & \textbf{10} & 10 & 10 & \textbf{10} & 10 \\
-ash85 & 85 & 10 & 13 & 13$^{1}$ & 9 & 14 & 10 & 9 \\
-bcspwr03 & 118 & 17 & 12 & 30 & 11 & 22 & 13 & 10$^{+}$ \\
-bcsstk04 & 132 & 41 & 44 & 40 & 40 & 47 & 38 & 38$^{+}$ \\
-bcspwr04 & 274 & 237 & 86 & 91 & 32 & 263 & 79 & 30$^{+}$ \\
+ibm32 & 32 & 12 & 12 & \textbf{11} & \textbf{11} & 11 & \textbf{11} & \textbf{11} & 11 \\
+bcspwr01 & 39 & \textbf{5} & \textbf{5} & \textbf{5} & \textbf{5} & 5 & \textbf{5} & \textbf{5} & 5 \\
+bcsstk01 & 48 & 17 & 17 & \textbf{16} & \textbf{16} & 16 & 17 & \textbf{16} & 16 \\
+bcspwr02 & 49 & 7 & 7 & \textbf{7} & \textbf{7} & 7 & \textbf{7} & \textbf{7} & 7 \\
+curtis54 & 54 & 10 & 11 & \textbf{10} & \textbf{10} & 10 & 10 & \textbf{10} & 10 \\
+ash85 & 85 & 10 & 13 & \textbf{9} & 13$^{1}$ & 9 & 14 & 10 & 9 \\
+bcspwr03 & 118 & 17 & 12 & 11 & 30 & 11 & 22 & 13 & 10$^{+}$ \\
+bcsstk04 & 132 & 41 & 44 & 39 & 40 & 40 & 47 & 38 & 38$^{+}$ \\
+bcspwr04 & 274 & 237 & 86 & 153 & 91 & 32 & 263 & 79 & 30$^{+}$ \\
 \midrule
-\multicolumn{2}{l}{Runs proved optimal} & 3/27 & 3/27 & 16/27 & 0/27 & 9/27 & 15/27 & \\
-\multicolumn{2}{l}{Runs at best $B$} & 9/27 & 6/27 & 16/27 & 18/27 & 12/27 & 18/27 & \\
+\multicolumn{2}{l}{Runs proved optimal} & 3/27 & 3/27 & 18/27 & 16/27 & 0/27 & 9/27 & 15/27 & \\
+\multicolumn{2}{l}{Runs at best $B$} & 9/27 & 6/27 & 18/27 & 16/27 & 18/27 & 12/27 & 18/27 & \\
 \bottomrule
 \end{tabular}
 \end{table}
