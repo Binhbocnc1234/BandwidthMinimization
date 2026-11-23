@@ -10,6 +10,20 @@ Implement exact BMP methods and compare their returned bandwidths, optimality ce
 
 Repeated and incremental SAT are solving schemes for SAT encodings, not requirements to duplicate the CP or ILP models. The required method variants are order/repeated, order/incremental, CP optimization, and ILP optimization. Running a model with another backend is a backend comparison, not another SAT scheme. An optional pairwise encoding may use incremental SAT alone; implementing both schemes for pairwise is optional.
 
+### Assignment Handout Requirements
+
+The course handout for major assignment 2 states these requirements. Required items bind the submission; suggested and encouraged items are optional.
+
+| Requirement | Kind | Project owner |
+|---|---|---|
+| Compare SAT solving with exact ILP and CP methods, using CPLEX CP Optimizer, CPLEX MIP, Gurobi and CP-SAT | Required | [Required Comparison Matrix](docs/ExperimentContract.md#required-comparison-matrix) |
+| Call the SAT solver through PySAT and its encoding libraries, or directly; suggested solvers are CaDiCaL, Glucose, Kissat and CryptoMiniSat | Suggested | Member 1, `scripts/sat/` |
+| Run the experiments on large matrices | Required | Member 3, instance set in [Experiment Conditions](docs/ExperimentContract.md#experiment-conditions) |
+| Implement AMO and ALO encodings such as binary, commander, product and sequential counter, through PySAT | Encouraged | Member 1 |
+| Write the report as a scientific paper in the Elsevier `cas-sc` LaTeX class, following the course's model paper `Mau xay dung bao cao BTL so 1 và BTL so 2.pdf` (course materials, not in this repository); the report's structure and content may be the group's own design | Required | [Report Ownership](#report-ownership) |
+| Name the GitHub repository with the source code and the experiment results in the report's Data Availability section | Required | Member 2, Data Availability |
+| Draw the result charts with the Python library cnsplots | Required | Member 2, comparison charts |
+
 The reference paper supplies the BMP definition and benchmark background. Reimplementing its simulated annealing algorithm is not required. The mathematical target is defined in [Problem.md](docs/Problem.md).
 
 ## Allocation Criteria
