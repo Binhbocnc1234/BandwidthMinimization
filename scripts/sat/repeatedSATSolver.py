@@ -3,6 +3,7 @@ from pysat.solvers import Solver
 
 from deadlineRunner import SearchReporter, runSearchWithDeadline
 from orderEncoding import OrderEncoder
+from orderBinaryEncoding import OrderBinaryEncoder
 from pairwiseEncoding import PairwiseEncoder
 
 from decoder import decodeOrderEncoding, decodePairwiseEncoding
@@ -19,7 +20,7 @@ class RepeatedSATSolver:
 
         numVertices: Số lượng đỉnh n
         edges: Danh sách cạnh (u, v)
-        encodingType: "order" hoặc "pairwise"(default: "order")
+        encodingType: "order", "order_binary" hoặc "pairwise"(default: "order")
         verbose: Hiện thị log quá trình giải (default: False)
         """
 
@@ -54,6 +55,8 @@ class RepeatedSATSolver:
 
             if self.encodingType == "order":
                 encoder = OrderEncoder(self.numVertices, self.edges)
+            elif self.encodingType == "order_binary":
+                encoder = OrderBinaryEncoder(self.numVertices, self.edges)
             else:
                 encoder = PairwiseEncoder(self.numVertices, self.edges)
 
@@ -84,7 +87,7 @@ class RepeatedSATSolver:
             }
 
             if isSat and model is not None:
-                if self.encodingType == "order":
+                if self.encodingType in ("order", "order_binary"):
                     labeling = decodeOrderEncoding(model, self.numVertices)
                 else:
                     labeling = decodePairwiseEncoding(model, self.numVertices)

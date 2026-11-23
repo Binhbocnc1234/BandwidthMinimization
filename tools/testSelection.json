@@ -20,6 +20,7 @@
   "checks": [
     {"id": "shared", "tests": ["tests/test_shared.py"], "paths": ["data/HarwellBoeing/**"]},
     {"id": "ilp", "tests": ["tests/test_ilp_workflow.py"], "paths": ["scripts/ilp/**"]},
+    {"id": "sat", "tests": ["tests/test_sat_workflow.py"], "paths": ["scripts/sat/**", "tools/experiment/methods.py"]},
     {"id": "cp", "tests": ["scripts/cp/test_cp_workflow.py"], "paths": ["scripts/cp/**", "data/HarwellBoeing/graphs/ibm32.col"]},
     {"id": "runner", "tests": ["tests/test_experiment_runner.py"], "paths": ["tools/experiment/**", "scripts/ilp/**", "scripts/cp/**", "scripts/sat/**"]}
   ]

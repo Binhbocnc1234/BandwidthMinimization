@@ -20,13 +20,13 @@ from pathlib import Path
 from scripts.shared.graphInput import ManifestInstance, loadManifestInstance, readManifest
 from scripts.shared.labeling import checkLabeling, commonLowerBound
 from tools.experiment.environment import backendInventory, describeEnvironment, gitRevision
-from tools.experiment.methods import METHOD_IDS, REPOSITORY_ROOT, SAT_METHOD_IDS
+from tools.experiment.methods import METHOD_IDS, PAIRWISE_AMO_SAT_METHOD_IDS, REPOSITORY_ROOT, REQUIRED_METHOD_IDS
 from tools.experiment.worker import attemptPaths, findPeakRssKiB, writeJsonAtomically
 
 SCHEMA_VERSION: int = 1
 DEFAULT_MANIFEST: Path = REPOSITORY_ROOT / "data" / "HarwellBoeing" / "Manifest.json"
 SAT_SKIPPED_INSTANCES: dict[str, str] = {
-    name: "SAT order encoding needs more memory than the 15 GiB laptop has; see the Experiment Conditions section of docs/ExperimentContract.md"
+    name: "the pairwise at-most-one clauses of the SAT order encoding need more memory than the 15 GiB laptop has; see the Experiment Conditions section of docs/ExperimentContract.md"
     for name in ["bcspwr05", "bcsstk20", "sherman1"]
 }
 POLL_INTERVAL_SECONDS: float = 0.05
@@ -158,7 +158,7 @@ def parseArguments() -> argparse.Namespace:
     parser.add_argument("--experiment-id", required=True, help="results/<experiment-id>/ receives the artifacts")
     parser.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
     parser.add_argument("--instances", nargs="+", help="instance names; default: every manifest instance, in manifest order")
-    parser.add_argument("--methods", nargs="+", choices=METHOD_IDS, default=METHOD_IDS, help="method order of repetition 1")
+    parser.add_argument("--methods", nargs="+", choices=METHOD_IDS, default=REQUIRED_METHOD_IDS, help="method order of repetition 1; the default is the required methods")
     parser.add_argument("--repetitions", type=int, default=3)
     parser.add_argument("--time-limit", type=float, default=300.0, help="seconds of model construction plus search per attempt")
     parser.add_argument("--grace", type=float, default=60.0, help="seconds after the time limit before the runner kills a worker; covers process startup, imports and license checks, which the budget excludes")
@@ -239,7 +239,7 @@ def main() -> None:
             for method in arguments.methods[shift:] + arguments.methods[:shift]:
                 if inventory[method]["availability"] != "AVAILABLE":
                     continue
-                if method in SAT_METHOD_IDS and instance.name in SAT_SKIPPED_INSTANCES:
+                if method in PAIRWISE_AMO_SAT_METHOD_IDS and instance.name in SAT_SKIPPED_INSTANCES:
                     continue
                 sameRun: list[dict] = [r for r in earlier if (r["instance"], r["method"], r["repetition"]) == (instance.name, method, repetition)]
                 rerunOf: str | None = rerunDue.get((instance.name, method, repetition))

@@ -80,7 +80,7 @@ def solveBMPSAT(
     Wrapper cho việc giải bài toán theo PP SAT.
     
     filePath: Đường dẫn đến file .col.
-    encodingType: "order" hoặc "pairwise" (default: "order").
+    encodingType: "order", "order_binary" hoặc "pairwise" (default: "order").
     solverType: "incremental" hoặc "repeated" (default: "incremental").
     timeLimit: (default: 300.0s). Covers model construction and every bound; a child process is killed at the deadline.
     verbose: In thông tin log ra console (default: False).
@@ -132,8 +132,8 @@ def solveBMPSAT(
     ecTypeNormalized = encodingType.lower()
     slTypeNormalized = solverType.lower()
 
-    if ecTypeNormalized not in ("order, pairwise"):
-        raise ValueError(f" ->[ERROR]: PP encoding {ecTypeNormalized} không hợp lệ (order, pairwise)")
+    if ecTypeNormalized not in ("order", "order_binary", "pairwise"):
+        raise ValueError(f" ->[ERROR]: PP encoding {ecTypeNormalized} không hợp lệ (order, order_binary, pairwise)")
 
     if slTypeNormalized == "repeated":
         solver = RepeatedSATSolver(n, edges, encodingType=ecTypeNormalized, verbose=verbose)

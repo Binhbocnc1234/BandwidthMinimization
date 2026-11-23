@@ -3,6 +3,7 @@ from pysat.solvers import Solver
 
 from deadlineRunner import SearchReporter, runSearchWithDeadline
 from orderEncoding import OrderEncoder
+from orderBinaryEncoding import OrderBinaryEncoder
 from pairwiseEncoding import PairwiseEncoder
 
 from decoder import decodeOrderEncoding, decodePairwiseEncoding
@@ -19,7 +20,7 @@ class IncrementalSATSolver:
 
         numVertices: Số lượng đỉnh n
         edges: Danh sách cạnh (u, v)
-        encodingType: "order" hoặc "pairwise"(default: "order")
+        encodingType: "order", "order_binary" hoặc "pairwise"(default: "order")
         verbose: Hiện thị log quá trình giải (default: False)
         """
 
@@ -27,14 +28,16 @@ class IncrementalSATSolver:
         self.edges = edges
         self.encodingType = encodingType
         self.verbose = verbose
+        # The largest variable ID of the base model; set when the model is built.
+        self.baseNumVars = 0
 
     def getActivationVar(self, ub: int) -> int:
         """
         Khởi tạo ID của biến phụ activation A_ub
-        Trả về ID = n * n + UB.
+        Trả về ID = baseNumVars + UB, after every variable of the base model (n * n for the order encoding).
         """
 
-        return self.numVertices * self.numVertices + ub
+        return self.baseNumVars + ub
 
     def solve(self, initUB: int, timeLimit: float = 300.0) -> dict:
         """
@@ -58,12 +61,15 @@ class IncrementalSATSolver:
         # An interruption while the base model is built is recorded against the first bound.
         reporter.boundStarted(initUB - 1)
 
+        usesOrderVariables = self.encodingType in ("order", "order_binary")
         if self.encodingType == "order":
             encoder = OrderEncoder(self.numVertices, self.edges)
-            baseClausesOnly, metadata = encoder.encode(ub=self.numVertices, includeEdgeConstraints=False)
+        elif self.encodingType == "order_binary":
+            encoder = OrderBinaryEncoder(self.numVertices, self.edges)
         else:
             encoder = PairwiseEncoder(self.numVertices, self.edges)
-            baseClausesOnly, metadata = encoder.encode(ub=self.numVertices, includeEdgeConstraints=False)
+        baseClausesOnly, metadata = encoder.encode(ub=self.numVertices, includeEdgeConstraints=False)
+        self.baseNumVars = metadata["numVars"]
 
         reporter.modelSize(metadata["numVars"], len(baseClausesOnly))
 
@@ -76,7 +82,7 @@ class IncrementalSATSolver:
                 activationLiteral = self.getActivationVar(currUB)
                 reporter.modelSize(activationLiteral, 0)
 
-                if self.encodingType == "order":
+                if usesOrderVariables:
                     for u, v in self.edges:
                         for k in range(1, self.numVertices + 1):
                             pos = k + currUB
@@ -113,7 +119,7 @@ class IncrementalSATSolver:
 
                 if isSat:
                     model = solver.get_model()
-                    if self.encodingType == "order":
+                    if usesOrderVariables:
                         labeling = decodeOrderEncoding(model, self.numVertices)
                     else:
                         labeling = decodePairwiseEncoding(model, self.numVertices)

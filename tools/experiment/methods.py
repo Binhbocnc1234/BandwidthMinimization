@@ -1,4 +1,4 @@
-"""The six required method IDs of docs/ExperimentContract.md, each run with the same inputs and returning the same result keys.
+"""The method IDs of docs/ExperimentContract.md, each run with the same inputs and returning the same result keys.
 
 Every function runs inside a fresh worker process (tools/experiment/worker.py), so backend imports and solver state never carry over between runs.
 """
@@ -18,8 +18,11 @@ REPOSITORY_ROOT: Path = Path(__file__).resolve().parents[2]
 # The SAT modules import each other by bare module name, so their folder must be on sys.path. The SAT search child inherits sys.path under the "spawn" start method.
 SAT_FOLDER: Path = REPOSITORY_ROOT / "scripts" / "sat"
 
-METHOD_IDS: list[str] = ["sat_order_repeated", "sat_order_incremental", "cp_ortools", "cp_cpo", "ilp_cplex", "ilp_gurobi"]
-SAT_METHOD_IDS: frozenset[str] = frozenset({"sat_order_repeated", "sat_order_incremental"})
+REQUIRED_METHOD_IDS: list[str] = ["sat_order_repeated", "sat_order_incremental", "cp_ortools", "cp_cpo", "ilp_cplex", "ilp_gurobi"]
+# Optional extensions run only when --methods names them.
+METHOD_IDS: list[str] = REQUIRED_METHOD_IDS + ["sat_order_binary_incremental"]
+# The methods whose pairwise at-most-one clauses do not fit in memory on the largest instances, so they skip SAT_SKIPPED_INSTANCES of runExperiment.py.
+PAIRWISE_AMO_SAT_METHOD_IDS: frozenset[str] = frozenset({"sat_order_repeated", "sat_order_incremental"})
 
 
 @dataclass(frozen=True)
@@ -34,7 +37,7 @@ class RunRequest:
     cpoExecutable: str | None
 
 
-def _runSat(request: RunRequest, solverType: str) -> dict:
+def _runSat(request: RunRequest, solverType: str, encodingType: str) -> dict:
     """Run the order-encoded SAT search; it enforces its own deadline by killing its search child.
 
     The SAT solvers return their incumbents only at the end, so a kill of the whole worker loses every improvement except the identity. The SAT deadline runs inside the budget, so that kill happens only when the SAT code misses its own deadline by the runner's grace period.
@@ -46,7 +49,7 @@ def _runSat(request: RunRequest, solverType: str) -> dict:
 
     request.onIncumbent(identityLabeling(request.numVertices), request.initUB, "identity")
     solverClass: type = RepeatedSATSolver if solverType == "repeated" else IncrementalSATSolver
-    result: dict = solverClass(request.numVertices, request.edges, encodingType="order", verbose=True).solve(request.initUB, request.timeLimitSeconds)
+    result: dict = solverClass(request.numVertices, request.edges, encodingType=encodingType, verbose=True).solve(request.initUB, request.timeLimitSeconds)
     origin: str = "identity" if result["bestUB"] == request.initUB else "solver"
     if origin == "solver":
         request.onIncumbent(list(result["labeling"]), result["bestUB"], "solver")
@@ -124,8 +127,9 @@ def _runIlp(request: RunRequest, backend: str) -> dict:
 
 
 METHODS: dict[str, Callable[[RunRequest], dict]] = {
-    "sat_order_repeated": lambda request: _runSat(request, "repeated"),
-    "sat_order_incremental": lambda request: _runSat(request, "incremental"),
+    "sat_order_repeated": lambda request: _runSat(request, "repeated", "order"),
+    "sat_order_incremental": lambda request: _runSat(request, "incremental", "order"),
+    "sat_order_binary_incremental": lambda request: _runSat(request, "incremental", "order_binary"),
     "cp_ortools": lambda request: _runCp(request, "ortools"),
     "cp_cpo": lambda request: _runCp(request, "cpo"),
     "ilp_cplex": lambda request: _runIlp(request, "cplex"),
