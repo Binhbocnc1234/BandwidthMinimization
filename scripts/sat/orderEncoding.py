@@ -60,13 +60,7 @@ class OrderEncoder:
         # L(v, k) -> L(u, k + ub)  <=>  ~L(v, k) v L(u, k + ub)
 
         if includeEdgeConstraints:
-            for u, v in self.edges:
-                for k in range(1, n + 1):
-                    pos = k + ub
-
-                    if pos < n:
-                        clauses.append([-self.varL(u, k), self.varL(v, pos)])
-                        clauses.append([-self.varL(v, k), self.varL(u, pos)])
+            clauses.extend(self.edgeClauses(ub))
 
         metadata = {
             "numVars":      n * n,
@@ -76,3 +70,17 @@ class OrderEncoder:
         }
 
         return clauses, metadata
+
+    def edgeClauses(self, ub: int) -> list[list[int]]:
+        """Clauses that keep both ends of every edge at most ub positions apart."""
+
+        n = self.numVertices
+        clauses = []
+        for u, v in self.edges:
+            for k in range(1, n + 1):
+                pos = k + ub
+
+                if pos < n:
+                    clauses.append([-self.varL(u, k), self.varL(v, pos)])
+                    clauses.append([-self.varL(v, k), self.varL(u, pos)])
+        return clauses
