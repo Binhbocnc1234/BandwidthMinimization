@@ -2,23 +2,23 @@
 % Tables come from tools/report/buildComparison.py and charts from tools/report/buildCharts.py.
 \section{Cross-Method Comparison}\label{sec:comparison}
 
-Table~\ref{tab:comparison} compares the six configurations on the nine instances that every method runs, and Table~\ref{tab:comparison-large} compares the CP and ILP configurations on the three instances that the SAT methods skip, so that no total mixes different instance sets. Every optimum proved by any run agrees with the optima proved by the other methods on the same instance.
+Table~\ref{tab:comparison} compares the six required configurations and the binary AMO extension of SAT on the nine instances that every method runs, and Table~\ref{tab:comparison-large} compares the CP and ILP configurations and binary AMO on the three instances that the two pairwise SAT schemes skip, so that no total mixes different instance sets. Every optimum proved by any run agrees with the optima proved by the other methods on the same instance.
 
 \input{generated/comparison_table}
 \input{generated/comparison_large_instances}
 
 \subsection{Proofs of Optimality}\label{sec:comparison-proofs}
 
-On the nine common instances, CP-SAT proved the most runs optimal (16 of 27), followed by Gurobi (15), CPLEX (9) and the two SAT schemes (3 each), while CP Optimizer proved none (Figure~\ref{fig:proved-runs}). All proofs fall on the six smallest graphs, with at most 85 vertices; no method proved an optimum on bcspwr03 or any larger instance. Table~\ref{tab:proof-times} compares the time to prove an optimum only between methods that proved the same optimum in all three runs. CP-SAT was the fastest on every such instance, Gurobi was second wherever both proved the optimum, and on bcspwr01, the only instance that SAT proved, both SAT schemes needed about 20~s against 1.0~s for CP-SAT and about 10~s for the two ILP backends.
+On the nine common instances, binary AMO proved the most runs optimal (18 of 27), followed by CP-SAT (16), Gurobi (15), CPLEX (9) and the two pairwise SAT schemes (3 each), while CP Optimizer proved none (Figure~\ref{fig:proved-runs}). All proofs fall on the six smallest graphs, with at most 85 vertices, and only binary AMO proved ash85 in every run; no method proved an optimum on bcspwr03 or any larger instance. Table~\ref{tab:proof-times} compares the time to prove an optimum only between methods that proved the same optimum in all three runs. Binary AMO was the fastest on every such instance. Among the required configurations, CP-SAT was the fastest on every such instance and Gurobi second wherever both proved the optimum. On bcspwr01, the only instance that the pairwise SAT schemes proved, they needed about 20~s against 0.2~s for binary AMO, 1.0~s for CP-SAT and about 10~s for the two ILP backends.
 
 \input{generated/comparison_summary}
 
 \subsection{Solution Quality}\label{sec:comparison-quality}
 
-Figure~\ref{fig:quality} shows how far each run's bandwidth lies from the best bandwidth that any run found. Up to curtis54, every run reached the best value or one above it. From ash85 onwards the methods spread apart: CP Optimizer and Gurobi stay closest to the best value and reach it in 18 of 27 runs each, while repeated SAT and CPLEX on bcspwr04 end near the identity labeling's bandwidth. On the three largest instances, CP Optimizer found the best labeling in every case, while CP-SAT and both ILP backends kept the identity labeling of sherman1 in all runs.
+Figure~\ref{fig:quality} shows how far each run's bandwidth lies from the best bandwidth that any run found. Up to curtis54, every run reached the best value or one above it. From ash85 onwards the methods spread apart: CP Optimizer and Gurobi stay closest to the best value. Binary AMO also reaches the best value in 18 of 27 runs, like CP Optimizer and Gurobi, but through its proofs on the six smallest graphs; on bcspwr04 it ends at 153 against the best 30. Repeated SAT and CPLEX on bcspwr04 end near the identity labeling's bandwidth. On the three largest instances, CP Optimizer found the best labeling in every case, while CP-SAT and both ILP backends kept the identity labeling of sherman1 in all runs and binary AMO lowered it only from 100 to 96.
 
 \input{generated/comparison_figures}
 
 \subsection{Memory}\label{sec:comparison-memory}
 
-Memory separates the approaches by model size (Figure~\ref{fig:memory}). The SAT order encoding grows with $n^3$ and needs 5.6 to 7.3~GiB at 274 vertices, which is why it cannot run the larger instances on this machine. The ILP model grows with $n^2$ and needs 1.9 to 2.7~GiB at 1{,}000 vertices. Both CP backends keep their median peak below 300~MiB on every instance.
+Memory separates the approaches by model size (Figure~\ref{fig:memory}). The pairwise clauses of the SAT order encoding grow with $n^3$ and need 5.6 to 7.3~GiB at 274 vertices, which is why the two required SAT schemes cannot run the larger instances on this machine. Binary AMO grows with $n^2 \log n$ and needs 1.1~GiB at 274 vertices and 6.8~GiB at 1{,}000 vertices. The ILP model grows with $n^2$ and needs 1.9 to 2.7~GiB at 1{,}000 vertices. Both CP backends keep their median peak below 300~MiB on every instance.
