@@ -19,6 +19,12 @@ METHOD_ORDER: list[str] = [METHOD_LABELS[method] for method in METHODS]
 # Widths and heights in points; the report's text block is about 470 pt wide.
 PANEL_WIDTH: float = 210
 PANEL_HEIGHT: float = 150
+LEGEND_MARKER_SCALE: float = 1.8
+
+
+def addLegend(axes, columns: int) -> None:
+    # cnsplots draws legend markers smaller than the plotted points, so they are scaled up to stay readable at print size.
+    axes.legend(loc="upper left", frameon=False, ncol=columns, markerscale=LEGEND_MARKER_SCALE)
 
 
 def saveFigure(figure, name: str) -> str:
@@ -56,7 +62,7 @@ def qualityChart(campaign: Campaign) -> str:
     axes.yaxis.set_minor_formatter(NullFormatter())
     axes.set_xlabel("")
     axes.set_ylabel("Checked bandwidth / best known")
-    axes.legend(loc="upper left", frameon=False, ncol=2)
+    addLegend(axes, columns=2)
     return saveFigure(figure, "quality")
 
 
@@ -71,7 +77,7 @@ def memoryChart(campaign: Campaign) -> str:
     axes.set_yscale("log")
     axes.set_xlabel("Vertices $n$")
     axes.set_ylabel("Median peak memory (MiB)")
-    axes.legend(loc="upper left", frameon=False)
+    addLegend(axes, columns=1)
     return saveFigure(figure, "memory")
 
 
