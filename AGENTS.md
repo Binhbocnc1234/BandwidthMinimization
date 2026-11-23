@@ -76,4 +76,6 @@ Run `git fetch --all --prune` before reading or merging these branches. Why: a b
 
 A program that calls `solveBMPSAT` MUST run it under an `if __name__ == "__main__":` guard. Why: [deadlineRunner.py](scripts/sat/deadlineRunner.py) runs the SAT search in a child process so it can kill it at the deadline, and starting that child imports the main script again.
 
+The report's reader is the course teacher. Its printed text MUST NOT carry work-process details, such as commit hashes, development-tool records, script names, or who drafted a section; those go in LaTeX `%` comments or in the repository. Why: on 2026-11-23 the agent put commit hashes and tool records into the setup section, and the developer asked that the report hold no information the teacher does not need.
+
 `README.md` is a copy of this file. MUST NOT edit `README.md` directly. After changing this file, run `cp AGENTS.md README.md` and commit both files together. Why: developer decision on 2026-11-09, so that teammates reading the repository page and agents reading this file see the same content.
