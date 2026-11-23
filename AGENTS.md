@@ -23,7 +23,7 @@ Modern Issues in Computer Science, major assignment 2 (BTL 2). The project compa
 | Run experiments: one fresh worker process per attempt, deadline kill, peak memory, and the `results/<experiment-id>/` files of the contract | [tools/experiment/](tools/experiment/), entry point [runExperiment.py](tools/experiment/runExperiment.py); the six method IDs map to solver calls in [methods.py](tools/experiment/methods.py) |
 | Write a report section | Each owner's LaTeX files in [report/sections/](report/sections/) and their own `.bib` file in [report/](report/); who writes what is in [Task.md](Task.md#report-ownership). [report/main.tex](report/main.tex), owned by Member 3, includes them; build it from `report/` with `latexmk -pdf -outdir=<scratch folder> main.tex`, which needs the `texlive-science` system package |
 | Campaign records that the report uses | [results/](results/): `ilp-2026-11-14`, `cp-2026-11-22` and `sat-2026-11-23`, one experiment per method family on the same machine and conditions. `.folder-child-limit.json` lists `results` as third-party only because the folder-child checker has no setting for generated output |
-| Regenerate the report's result tables in `report/generated/` | [tools/report/buildComparison.py](tools/report/buildComparison.py); it checks every saved labeling again and stops on a missing run or a contradiction |
+| Regenerate the report's result tables and charts in `report/generated/` | [tools/report/buildComparison.py](tools/report/buildComparison.py) for the tables and [tools/report/buildCharts.py](tools/report/buildCharts.py) for the cnsplots charts; both load the records through [campaign.py](tools/report/campaign.py), which checks every saved labeling again and stops on a missing run or a contradiction |
 
 Session scratch files belong in ignored `tmp/`.
 
@@ -40,6 +40,8 @@ Python 3.10 or newer is required. Run every command from the repository root. [r
 | Run the main campaign (198 attempts, up to 16.5 hours plus overhead); after an interruption, run the same command again to continue it | `.venv/bin/python -m tools.experiment.runExperiment --experiment-id <id>` |
 | Rerun an attempt that sleep, competing load or a lost network made invalid, as the next attempt in the same experiment; its old record stays | the experiment's own command plus `--rerun <run_id> ... --rerun-reason "<why>"` |
 | Regenerate the report's result tables after a change to `results/` or the generator | `.venv/bin/python -m tools.report.buildComparison --experiments cp-2026-11-22 ilp-2026-11-14 sat-2026-11-23` |
+| Create the report environment for the charts; cnsplots stays out of the frozen solver environment | `uv venv .venv-report && uv pip install --python .venv-report/bin/python -r tools/report/requirements.txt` |
+| Redraw the report's charts after a change to `results/` or the chart code | `.venv-report/bin/python -m tools.report.buildCharts --experiments cp-2026-11-22 ilp-2026-11-14 sat-2026-11-23` |
 | Download the dataset again, without third-party packages | `python tools/prepare_dataset.py` |
 | Solve one graph with CP | `python scripts/cp/runCP.py data/HarwellBoeing/graphs/ibm32.col --time-limit 10 --output tmp/cp-ibm32` |
 | Check which CP backends are available | `python -m scripts.cp.checkSolvers --output tmp/cp-backends.json` |
