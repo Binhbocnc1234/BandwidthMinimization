@@ -20,9 +20,9 @@ SAT_FOLDER: Path = REPOSITORY_ROOT / "scripts" / "sat"
 
 REQUIRED_METHOD_IDS: list[str] = ["sat_order_repeated", "sat_order_incremental", "cp_ortools", "cp_cpo", "ilp_cplex", "ilp_gurobi"]
 # Optional extensions run only when --methods names them.
-METHOD_IDS: list[str] = REQUIRED_METHOD_IDS + ["sat_order_binary_incremental"]
+METHOD_IDS: list[str] = REQUIRED_METHOD_IDS + ["sat_pairwise_repeated", "sat_pairwise_incremental", "sat_order_binary_repeated", "sat_order_binary_incremental"]
 # The methods whose pairwise at-most-one clauses do not fit in memory on the largest instances, so they skip SAT_SKIPPED_INSTANCES of runExperiment.py.
-PAIRWISE_AMO_SAT_METHOD_IDS: frozenset[str] = frozenset({"sat_order_repeated", "sat_order_incremental"})
+PAIRWISE_AMO_SAT_METHOD_IDS: frozenset[str] = frozenset({"sat_pairwise_repeated", "sat_pairwise_incremental", "sat_order_repeated", "sat_order_incremental"})
 
 
 @dataclass(frozen=True)
@@ -38,7 +38,7 @@ class RunRequest:
 
 
 def _runSat(request: RunRequest, solverType: str, encodingType: str) -> dict:
-    """Run the order-encoded SAT search; it enforces its own deadline by killing its search child.
+    """Run a SAT search (pairwise, order, or order-binary AMO encoding); it enforces its own deadline by killing its search child.
 
     The SAT solvers return their incumbents only at the end, so a kill of the whole worker loses every improvement except the identity. The SAT deadline runs inside the budget, so that kill happens only when the SAT code misses its own deadline by the runner's grace period.
     """
@@ -127,8 +127,11 @@ def _runIlp(request: RunRequest, backend: str) -> dict:
 
 
 METHODS: dict[str, Callable[[RunRequest], dict]] = {
+    "sat_pairwise_repeated": lambda request: _runSat(request, "repeated", "pairwise"),
+    "sat_pairwise_incremental": lambda request: _runSat(request, "incremental", "pairwise"),
     "sat_order_repeated": lambda request: _runSat(request, "repeated", "order"),
     "sat_order_incremental": lambda request: _runSat(request, "incremental", "order"),
+    "sat_order_binary_repeated": lambda request: _runSat(request, "repeated", "order_binary"),
     "sat_order_binary_incremental": lambda request: _runSat(request, "incremental", "order_binary"),
     "cp_ortools": lambda request: _runCp(request, "ortools"),
     "cp_cpo": lambda request: _runCp(request, "cpo"),
