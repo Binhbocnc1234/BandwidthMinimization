@@ -19,14 +19,14 @@ Pairwise Encoding defines boolean variables $X(u, i) = \text{True} \iff f(u) = i
     \item \textbf{Edge Distance Constraints:} $\neg X(u, k) \lor \bigvee_{j = \max(1, k-UB)}^{\min(n, k+UB)} X(v, j), \quad \forall (u,v) \in E$
 \end{itemize}
 
-\subsection{Order Encoding with a Binary Exactly-One Constraint}\label{sec:sat-binary-encoding}
-The at-most-one clauses of the order encoding above compare every pair of vertices at every position, so they number $n \cdot n(n-1)/2$ and grow with $n^3$. This extension keeps the variables $L(u, i)$, the boundary, monotonicity and edge distance constraints, and replaces those clauses with an exactly-one constraint per position over channeling variables $X(u, i)$:
+\subsection{Order-Binary AMO Encoding}\label{sec:sat-binary-encoding}
+The at-most-one clauses of the Order encoding above compare every pair of vertices at every position, so they number $n \cdot n(n-1)/2$ and grow with $n^3$. The \emph{Order-Binary AMO} encoding is an improvement of the Order encoding that keeps the variables $L(u, i)$ and the boundary, monotonicity, and edge distance constraints, and replaces those pairwise clauses with an exactly-one constraint per position over channeling variables $X(u, i)$:
 \begin{itemize}
     \item \textbf{Channeling:} $X(u, i) \leftrightarrow L(u, i) \land \neg L(u, i-1)$, with $L(u, 0)$ false, so $X(u, i)$ holds exactly when $f(u) = i$. At most three clauses per pair $(u, i)$.
     \item \textbf{At-Least-One per Position:} $\bigvee_{u \in V} X(u, i), \quad \forall i \in \{1, \dots, n\}$
     \item \textbf{At-Most-One per Position:} the binary (bitwise) encoding of PySAT~\cite{pysat}, which gives each vertex a distinct code of $\lceil \log_2 n \rceil$ bits over shared auxiliary variables; $X(u, i)$ forces the bits to the code of $u$, so two vertices at the same position would force two different codes. It needs $n \lceil \log_2 n \rceil$ clauses per position.
 \end{itemize}
-The base model has $n^2$ channeling variables and $O(n^2 \log n)$ clauses: 14 million on sherman1 ($n = 1{,}000$), against about 500 million pairwise clauses. The at-least-one clauses are implied by the other constraints, but they let unit propagation detect a position that no vertex can still take. Among the at-most-one encodings of PySAT with fewer clauses than the pairwise one (sequential counter, ladder, totalizer and binary), only the binary one proved ash85 optimal in preliminary 60-second runs, and it reached the smallest bandwidth on bcspwr04, so it is the one compared. The extension uses incremental solving, described below, and is reported as \emph{binary AMO}.
+The base model has $n^2$ channeling variables and $O(n^2 \log n)$ clauses: 14 million on sherman1 ($n = 1{,}000$), against about 500 million pairwise clauses. The at-least-one clauses are implied by the other constraints, but they let unit propagation detect a position that no vertex can still take. Among the at-most-one encodings of PySAT with fewer clauses than the pairwise one (sequential counter, ladder, totalizer and binary), only the binary one proved ash85 optimal in preliminary 60-second runs, and it reached the smallest bandwidth on bcspwr04, so it is the one compared. Because Order-Binary AMO is an encoding rather than a solving strategy, we evaluate it with both repeated and incremental solving, described next.
 
 \section{Solving Strategies}
 

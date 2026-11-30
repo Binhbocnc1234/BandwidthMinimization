@@ -8,7 +8,7 @@ Table~\ref{tab:cp-results} summarizes the 72 CP runs: 12 instances, two backends
 
 \subsection{OR-Tools CP-SAT}\label{sec:cp-results-ortools}
 
-CP-SAT proved the optimum in all three runs on ibm32, bcspwr01, bcsstk01, bcspwr02 and curtis54, and in one run on ash85, where it proved the bandwidth 9 in 236.9~s; no other method proved an optimum on ash85. On the five instances it proved in every run, its median proof time ranges from 1.0~s (bcspwr01) to 24.1~s (curtis54). On larger graphs, its lower bound stays at 1 and its incumbents vary strongly with the seed, for example from 18 to 41 on bcspwr03. On bcspwr05 its bandwidth is 173 to 190 against 39 for CP Optimizer, and on sherman1 it kept the identity labeling with bandwidth 100 in all three runs.
+CP-SAT proved the optimum in all three runs on ibm32, bcspwr01, bcsstk01, bcspwr02 and curtis54, and in one run on ash85, where it proved the bandwidth 9 in 236.9~s; within CP and ILP, no other backend proved an optimum on ash85. On the five instances it proved in every run, its median proof time ranges from 1.0~s (bcspwr01) to 24.1~s (curtis54). On larger graphs, its lower bound stays at 1 and its incumbents vary strongly with the seed, for example from 18 to 41 on bcspwr03. On bcspwr05 its bandwidth is 173 to 190 against 39 for CP Optimizer, and on sherman1 it kept the identity labeling with bandwidth 100 in all three runs.
 
 \subsection{IBM CP Optimizer}\label{sec:cp-results-cpo}
 
