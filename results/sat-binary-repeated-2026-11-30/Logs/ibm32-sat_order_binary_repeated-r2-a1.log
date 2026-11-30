@@ -1,0 +1,16 @@
+  -> Testing UB =  25 | Result:   SAT | Time: 0.0001s | Clauses: 10296
+  -> Testing UB =  24 | Result:   SAT | Time: 0.0001s | Clauses: 10476
+  -> Testing UB =  23 | Result:   SAT | Time: 0.0001s | Clauses: 10656
+  -> Testing UB =  22 | Result:   SAT | Time: 0.0005s | Clauses: 10836
+  -> Testing UB =  21 | Result:   SAT | Time: 0.0005s | Clauses: 11016
+  -> Testing UB =  20 | Result:   SAT | Time: 0.0006s | Clauses: 11196
+  -> Testing UB =  19 | Result:   SAT | Time: 0.0005s | Clauses: 11376
+  -> Testing UB =  18 | Result:   SAT | Time: 0.0046s | Clauses: 11556
+  -> Testing UB =  17 | Result:   SAT | Time: 0.0031s | Clauses: 11736
+  -> Testing UB =  16 | Result:   SAT | Time: 0.0047s | Clauses: 11916
+  -> Testing UB =  15 | Result:   SAT | Time: 0.0094s | Clauses: 12096
+  -> Testing UB =  14 | Result:   SAT | Time: 0.0120s | Clauses: 12276
+  -> Testing UB =  13 | Result:   SAT | Time: 0.0094s | Clauses: 12456
+  -> Testing UB =  12 | Result:   SAT | Time: 0.0074s | Clauses: 12636
+  -> Testing UB =  11 | Result:   SAT | Time: 0.2090s | Clauses: 12816
+  -> Testing UB =  10 | Result: UNSAT | Time: 0.1006s | Clauses: 12996
