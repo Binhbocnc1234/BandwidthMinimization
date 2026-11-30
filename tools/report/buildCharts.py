@@ -1,7 +1,7 @@
 """Draw the report's comparison charts with cnsplots into report/generated/figures/, and write report/generated/comparison_figures.tex that includes them.
 
 cnsplots is not in the frozen solver environment; run with the report environment from the repository root:
-.venv-report/bin/python -m tools.report.buildCharts --experiments cp-2026-11-22 ilp-2026-11-14 sat-2026-11-23
+.venv-report/bin/python -m tools.report.buildCharts --experiments cp-2026-11-22 ilp-2026-11-14 sat-2026-11-23 sat-binary-2026-11-23 sat-binary-repeated-2026-11-30
 """
 
 import argparse
@@ -108,7 +108,7 @@ def main() -> None:
         "\\end{subfigure}\\hfill",
         "\\begin{subfigure}[t]{0.48\\linewidth}\\centering",
         f"\\includegraphics{{generated/figures/{memory}.pdf}}",
-        "\\caption{Median peak resident memory per instance against the number of vertices (log scales); the repeated and incremental SAT methods with pairwise at-most-one clauses skip the three largest instances.}\\label{fig:memory}",
+        "\\caption{Median peak resident memory per instance against the number of vertices (log scales); the SAT Order encoding (both repeated and incremental) skips the three largest instances.}\\label{fig:memory}",
         "\\end{subfigure}",
         "\\caption{Proofs and memory per method.}",
         "\\label{fig:proofs-memory}",

@@ -3,19 +3,21 @@
 \caption{Median checked bandwidth over three repetitions on the 3 instances that the pairwise at-most-one SAT methods skip for memory. Bold: all three runs proved the value optimal; a superscript $k$: only $k$ runs proved it. Best is the smallest checked bandwidth of any run, marked $^{+}$ when no run proved it optimal. The last two rows count the runs that proved an optimum and the runs whose bandwidth equals Best.}
 \label{tab:comparison-large}
 \centering
-\footnotesize
-\begin{tabular}{lrrrrrrrrr}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrrrrr}
 \toprule
- & & \multicolumn{3}{c}{\textbf{SAT}} & \multicolumn{2}{c}{\textbf{CP}} & \multicolumn{2}{c}{\textbf{ILP}} & \\
-\cmidrule(lr){3-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
-\textbf{Instance} & $\boldsymbol{n}$ & \textbf{Repeated} & \textbf{Incremental} & \textbf{Binary AMO} & \textbf{OR-Tools} & \textbf{CP Optimizer} & \textbf{CPLEX} & \textbf{Gurobi} & \textbf{Best} \\
+ & & \multicolumn{4}{c}{\textbf{SAT}} & \multicolumn{2}{c}{\textbf{CP}} & \multicolumn{2}{c}{\textbf{ILP}} & \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+ &  & \multicolumn{2}{c}{\textbf{Order}} & \multicolumn{2}{c}{\textbf{Order-Binary AMO}} &  &  &  &  & \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+\textbf{Instance} & $\boldsymbol{n}$ & \textbf{Rep.} & \textbf{Inc.} & \textbf{Rep.} & \textbf{Inc.} & \textbf{OR-Tools} & \textbf{CP Opt.} & \textbf{CPLEX} & \textbf{Gurobi} & \textbf{Best} \\
 \midrule
-bcspwr05 & 443 & skipped & skipped & 201 & 176 & 40 & 435 & 220 & 39$^{+}$ \\
-bcsstk20 & 485 & skipped & skipped & 20 & 19 & 17 & 20 & 19 & 17$^{+}$ \\
-sherman1 & 1000 & skipped & skipped & 96 & 100 & 58 & 100 & 100 & 57$^{+}$ \\
+bcspwr05 & 443 & skipped & skipped & 390 & 201 & 176 & 40 & 435 & 220 & 39$^{+}$ \\
+bcsstk20 & 485 & skipped & skipped & 20 & 20 & 19 & 17 & 20 & 19 & 17$^{+}$ \\
+sherman1 & 1000 & skipped & skipped & 78 & 96 & 100 & 58 & 100 & 100 & 57$^{+}$ \\
 \midrule
-\multicolumn{2}{l}{Runs proved optimal} & skipped & skipped & 0/9 & 0/9 & 0/9 & 0/9 & 0/9 & \\
-\multicolumn{2}{l}{Runs at best $B$} & skipped & skipped & 0/9 & 0/9 & 5/9 & 0/9 & 0/9 & \\
+\multicolumn{2}{l}{Runs proved optimal} & skipped & skipped & 0/9 & 0/9 & 0/9 & 0/9 & 0/9 & 0/9 & \\
+\multicolumn{2}{l}{Runs at best $B$} & skipped & skipped & 0/9 & 0/9 & 0/9 & 5/9 & 0/9 & 0/9 & \\
 \bottomrule
 \end{tabular}
 \end{table}

@@ -3,58 +3,70 @@
 \caption{SAT results over three repetitions per instance. OPT is the number of runs that proved an optimum; $B$ is the checked bandwidth and Time the elapsed seconds, each as the median with the [minimum--maximum] when the runs differ; $LB$ is the largest lower bound that a run proved; Memory is the median peak resident set in MiB. A run that reached the 300-second limit shows a time of about 300~s.}
 \label{tab:sat-results}
 \centering
-\small
-\begin{tabular}{llrlrlr}
+\footnotesize
+\begin{tabular}{lllrlrlr}
 \toprule
-\textbf{Instance} & \textbf{Backend} & \textbf{OPT} & $\boldsymbol{B}$ & $\boldsymbol{LB}$ & \textbf{Time (s)} & \textbf{Memory} \\
+\textbf{Instance} & \textbf{Encoder} & \textbf{Solving} & \textbf{OPT} & $\boldsymbol{B}$ & $\boldsymbol{LB}$ & \textbf{Time (s)} & \textbf{Memory} \\
 \midrule
-ibm32 & Repeated & 0 & 12 & 1 & 300.1 & 132 \\
- & Incremental & 0 & 12 & 1 & 300.1 [300.0--300.1] & 119 \\
- & Binary AMO & 3 & 11 & 11 & 0.2 & 38 \\
+ibm32 & Order & Repeated & 0 & 12 & 1 & 300.1 & 132 \\
+ & Order & Incremental & 0 & 12 & 1 & 300.1 [300.0--300.1] & 119 \\
+ & Order-Binary AMO & Repeated & 3 & 11 & 11 & 0.5 & 35 \\
+ & Order-Binary AMO & Incremental & 3 & 11 & 11 & 0.2 & 38 \\
 \midrule
-bcspwr01 & Repeated & 3 & 5 & 5 & 20.3 [20.0--20.4] & 62 \\
- & Incremental & 3 & 5 & 5 & 23.1 [22.7--23.1] & 70 \\
- & Binary AMO & 3 & 5 & 5 & 0.2 & 43 \\
+bcspwr01 & Order & Repeated & 3 & 5 & 5 & 20.3 [20.0--20.4] & 62 \\
+ & Order & Incremental & 3 & 5 & 5 & 23.1 [22.7--23.1] & 70 \\
+ & Order-Binary AMO & Repeated & 3 & 5 & 5 & 0.5 & 37 \\
+ & Order-Binary AMO & Incremental & 3 & 5 & 5 & 0.2 & 43 \\
 \midrule
-bcsstk01 & Repeated & 0 & 17 & 1 & 300.1 & 163 \\
- & Incremental & 0 & 17 & 1 & 300.1 & 156 \\
- & Binary AMO & 3 & 16 & 16 & 5.4 [5.4--5.5] & 63 \\
+bcsstk01 & Order & Repeated & 0 & 17 & 1 & 300.1 & 163 \\
+ & Order & Incremental & 0 & 17 & 1 & 300.1 & 156 \\
+ & Order-Binary AMO & Repeated & 3 & 16 & 16 & 1.9 & 46 \\
+ & Order-Binary AMO & Incremental & 3 & 16 & 16 & 5.4 [5.4--5.5] & 63 \\
 \midrule
-bcspwr02 & Repeated & 0 & 7 & 1 & 300.1 & 165 \\
- & Incremental & 0 & 7 & 1 & 300.1 & 150 \\
- & Binary AMO & 3 & 7 & 7 & 0.3 [0.2--0.3] & 52 \\
+bcspwr02 & Order & Repeated & 0 & 7 & 1 & 300.1 & 165 \\
+ & Order & Incremental & 0 & 7 & 1 & 300.1 & 150 \\
+ & Order-Binary AMO & Repeated & 3 & 7 & 7 & 0.6 & 40 \\
+ & Order-Binary AMO & Incremental & 3 & 7 & 7 & 0.3 [0.2--0.3] & 52 \\
 \midrule
-curtis54 & Repeated & 0 & 10 & 1 & 300.0 [300.0--300.1] & 157 \\
- & Incremental & 0 & 11 & 1 & 300.1 & 185 \\
- & Binary AMO & 3 & 10 & 10 & 1.4 [1.4--1.5] & 68 \\
+curtis54 & Order & Repeated & 0 & 10 & 1 & 300.0 [300.0--300.1] & 157 \\
+ & Order & Incremental & 0 & 11 & 1 & 300.1 & 185 \\
+ & Order-Binary AMO & Repeated & 3 & 10 & 10 & 2.5 & 47 \\
+ & Order-Binary AMO & Incremental & 3 & 10 & 10 & 1.4 [1.4--1.5] & 68 \\
 \midrule
-ash85 & Repeated & 0 & 10 & 1 & 300.1 & 248 \\
- & Incremental & 0 & 13 & 1 & 300.1 & 270 \\
- & Binary AMO & 3 & 9 & 9 & 36.2 [36.1--36.4] & 170 \\
+ash85 & Order & Repeated & 0 & 10 & 1 & 300.1 & 248 \\
+ & Order & Incremental & 0 & 13 & 1 & 300.1 & 270 \\
+ & Order-Binary AMO & Repeated & 3 & 9 & 9 & 41.6 [41.3--41.7] & 86 \\
+ & Order-Binary AMO & Incremental & 3 & 9 & 9 & 36.2 [36.1--36.4] & 170 \\
 \midrule
-bcspwr03 & Repeated & 0 & 17 & 1 & 300.0 [300.0--300.1] & 535 \\
- & Incremental & 0 & 12 & 1 & 300.1 & 664 \\
- & Binary AMO & 0 & 11 & 1 & 300.1 & 340 \\
+bcspwr03 & Order & Repeated & 0 & 17 & 1 & 300.0 [300.0--300.1] & 535 \\
+ & Order & Incremental & 0 & 12 & 1 & 300.1 & 664 \\
+ & Order-Binary AMO & Repeated & 3 & 10 & 10 & 80.6 [79.3--85.3] & 125 \\
+ & Order-Binary AMO & Incremental & 0 & 11 & 1 & 300.1 & 340 \\
 \midrule
-bcsstk04 & Repeated & 0 & 41 & 1 & 300.1 & 814 \\
- & Incremental & 0 & 44 & 1 & 300.1 & 731 \\
- & Binary AMO & 0 & 39 & 1 & 300.1 [300.0--300.1] & 383 \\
+bcsstk04 & Order & Repeated & 0 & 41 & 1 & 300.1 & 814 \\
+ & Order & Incremental & 0 & 44 & 1 & 300.1 & 731 \\
+ & Order-Binary AMO & Repeated & 0 & 45 & 1 & 300.0 & 287 \\
+ & Order-Binary AMO & Incremental & 0 & 39 & 1 & 300.1 [300.0--300.1] & 383 \\
 \midrule
-bcspwr04 & Repeated & 0 & 237 & 1 & 300.2 & 5753 \\
- & Incremental & 0 & 86 & 1 & 300.3 & 7424 \\
- & Binary AMO & 0 & 153 [152--154] & 1 & 300.0 [300.0--300.1] & 1137 \\
+bcspwr04 & Order & Repeated & 0 & 237 & 1 & 300.2 & 5753 \\
+ & Order & Incremental & 0 & 86 & 1 & 300.3 & 7424 \\
+ & Order-Binary AMO & Repeated & 0 & 172 [149--176] & 1 & 300.0 & 525 \\
+ & Order-Binary AMO & Incremental & 0 & 153 [152--154] & 1 & 300.0 [300.0--300.1] & 1137 \\
 \midrule
-bcspwr05 & Repeated & \multicolumn{5}{l}{skipped: the encoding needs more memory than the machine has} \\
- & Incremental & \multicolumn{5}{l}{skipped: the encoding needs more memory than the machine has} \\
- & Binary AMO & 0 & 201 & 1 & 300.2 & 5808 \\
+bcspwr05 & Order & Repeated & \multicolumn{5}{l}{skipped: the encoding needs more memory than the machine has} \\
+ & Order & Incremental & \multicolumn{5}{l}{skipped: the encoding needs more memory than the machine has} \\
+ & Order-Binary AMO & Repeated & 0 & 390 [388--394] & 1 & 300.1 & 952 \\
+ & Order-Binary AMO & Incremental & 0 & 201 & 1 & 300.2 & 5808 \\
 \midrule
-bcsstk20 & Repeated & \multicolumn{5}{l}{skipped: the encoding needs more memory than the machine has} \\
- & Incremental & \multicolumn{5}{l}{skipped: the encoding needs more memory than the machine has} \\
- & Binary AMO & 0 & 20 & 1 & 300.2 [300.1--300.2] & 1586 \\
+bcsstk20 & Order & Repeated & \multicolumn{5}{l}{skipped: the encoding needs more memory than the machine has} \\
+ & Order & Incremental & \multicolumn{5}{l}{skipped: the encoding needs more memory than the machine has} \\
+ & Order-Binary AMO & Repeated & 0 & 20 & 1 & 300.2 [300.1--300.2] & 1270 \\
+ & Order-Binary AMO & Incremental & 0 & 20 & 1 & 300.2 [300.1--300.2] & 1586 \\
 \midrule
-sherman1 & Repeated & \multicolumn{5}{l}{skipped: the encoding needs more memory than the machine has} \\
- & Incremental & \multicolumn{5}{l}{skipped: the encoding needs more memory than the machine has} \\
- & Binary AMO & 0 & 96 & 1 & 300.5 [300.4--300.5] & 6977 \\
+sherman1 & Order & Repeated & \multicolumn{5}{l}{skipped: the encoding needs more memory than the machine has} \\
+ & Order & Incremental & \multicolumn{5}{l}{skipped: the encoding needs more memory than the machine has} \\
+ & Order-Binary AMO & Repeated & 0 & 78 [78--79] & 1 & 300.2 & 5660 \\
+ & Order-Binary AMO & Incremental & 0 & 96 & 1 & 300.5 [300.4--300.5] & 6977 \\
 \bottomrule
 \end{tabular}
 \end{table}

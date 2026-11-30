@@ -24,13 +24,14 @@ class Family:
 
 
 FAMILIES: list[Family] = [
-    Family("sat", "SAT", ["sat_order_repeated", "sat_order_incremental", "sat_order_binary_incremental"]),
+    Family("sat", "SAT", ["sat_order_repeated", "sat_order_incremental", "sat_order_binary_repeated", "sat_order_binary_incremental"]),
     Family("cp", "CP", ["cp_ortools", "cp_cpo"]),
     Family("ilp", "ILP", ["ilp_cplex", "ilp_gurobi"]),
 ]
 METHODS: list[str] = [method for family in FAMILIES for method in family.methods]
 METHOD_LABELS: dict[str, str] = {
-    "sat_order_repeated": "SAT repeated", "sat_order_incremental": "SAT incremental", "sat_order_binary_incremental": "SAT binary AMO",
+    "sat_order_repeated": "SAT Order (Rep.)", "sat_order_incremental": "SAT Order (Inc.)",
+    "sat_order_binary_repeated": "SAT Order-Binary (Rep.)", "sat_order_binary_incremental": "SAT Order-Binary (Inc.)",
     "cp_ortools": "CP OR-Tools", "cp_cpo": "CP Optimizer",
     "ilp_cplex": "ILP CPLEX", "ilp_gurobi": "ILP Gurobi",
 }
