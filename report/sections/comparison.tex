@@ -1,24 +1,24 @@
 % Owner: Member 2 (Cao The Manh). Drafted by the agent for Nguyen Thanh Binh on 2026-11-23; Member 2 reviews it, and all members check it against the raw records (Task.md, Report Ownership).
 % Tables come from tools/report/buildComparison.py and charts from tools/report/buildCharts.py.
-\section{Cross-Method Comparison}\label{sec:comparison}
+\subsection{Cross-Method Comparison}\label{sec:comparison}
 
 Table~\ref{tab:comparison} compares all eight configurations---four SAT combinations (Order and Order-Binary AMO encoders under repeated and incremental solving), two CP backends, and two ILP backends---on the nine instances that every method runs. Table~\ref{tab:comparison-large} compares the six configurations that fit in memory on the three largest instances skipped by the Order encoding, so that no total mixes different instance sets. Every optimum proved by any run agrees with the optima proved by the other methods on the same instance.
 
 \input{generated/comparison_table}
 \input{generated/comparison_large_instances}
 
-\subsection{Proofs of Optimality}\label{sec:comparison-proofs}
+\subsubsection{Proofs of Optimality}\label{sec:comparison-proofs}
 
 On the nine common instances, Order-Binary AMO with repeated solving proved the most runs optimal (21 of 27, spanning seven instances), followed by Order-Binary AMO with incremental solving (18 of 27, six instances), CP-SAT (16), Gurobi (15), CPLEX (9), and the two Order-encoding SAT schemes (3 each), while CP Optimizer proved none (Figure~\ref{fig:proved-runs}). All proofs fall on the seven smallest graphs, with at most 118 vertices: both Order-Binary AMO configurations proved ash85 in every run, and Order-Binary AMO with repeated solving was the only method to prove bcspwr03 ($n = 118$, $B = 10$). No method proved an optimum on bcsstk04 or any larger instance. Table~\ref{tab:proof-times} compares the time to prove an optimum only between methods that proved the same optimum in all three runs. Order-Binary AMO was the fastest on every proved instance: incremental solving led on ibm32, bcspwr01, bcspwr02, curtis54, and ash85, while repeated solving led on bcsstk01 (1.9~s against 5.4~s) and uniquely proved bcspwr03 (80.6~s). Outside Order-Binary AMO, CP-SAT was the fastest on every instance it proved and Gurobi second wherever both proved the optimum. On bcspwr01, the only instance that the Order-encoding SAT schemes proved, they needed about 20~s against 0.2--0.5~s for Order-Binary AMO, 1.0~s for CP-SAT, and about 10~s for the two ILP backends.
 
 \input{generated/comparison_summary}
 
-\subsection{Solution Quality}\label{sec:comparison-quality}
+\subsubsection{Solution Quality}\label{sec:comparison-quality}
 
 Figure~\ref{fig:quality} shows how far each run's bandwidth lies from the best bandwidth that any run found. Up to curtis54, every run reached the best value or one above it. From ash85 onwards the methods spread apart: Order-Binary AMO (repeated) reached the best value in 21 of 27 runs on the nine common instances through its seven proved optima, while Order-Binary AMO (incremental), CP Optimizer, and Gurobi each reached 18 of 27. On bcsstk04 and bcspwr04, CP Optimizer and Gurobi stay closest to the best value, whereas Order-Binary AMO ends at 153--172 on bcspwr04 against the best 30, and Order repeated and CPLEX end near the identity labeling's bandwidth. On the three largest instances, CP Optimizer found the best labeling in every case; on sherman1, Order-Binary AMO (repeated) lowered the bandwidth from 100 to 78 (second only to CP Optimizer's 58), while Order-Binary AMO (incremental) reached 96 and CP-SAT and both ILP backends kept the identity labeling (100) in all runs.
 
 \input{generated/comparison_figures}
 
-\subsection{Memory}\label{sec:comparison-memory}
+\subsubsection{Memory}\label{sec:comparison-memory}
 
 Memory separates the approaches by model size (Figure~\ref{fig:memory}). The pairwise clauses of the SAT Order encoding grow with $n^3$ and need 5.6 to 7.3~GiB at 274 vertices, which is why both Order-encoding schemes cannot run the three largest instances on this machine. Order-Binary AMO grows with $n^2 \log n$ and needs 0.5~GiB (repeated) to 1.1~GiB (incremental) at 274 vertices and 5.5~GiB (repeated) to 6.8~GiB (incremental) at 1{,}000 vertices. The ILP model grows with $n^2$ and needs 1.9 to 2.7~GiB at 1{,}000 vertices. Both CP backends keep their median peak below 300~MiB on every instance.
