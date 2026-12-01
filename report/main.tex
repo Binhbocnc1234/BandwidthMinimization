@@ -30,6 +30,7 @@
 \usepackage{algpseudocode}
 \usepackage{subcaption}
 \usepackage{hyperref}
+\usepackage{lastpage}
 \usepackage[authoryear,longnamesfirst]{natbib}
 
 %%%Author definitions
@@ -45,6 +46,8 @@
 \begin{document}
 
 \let\WriteBookmarks\relax
+% cas-common.sty records \lastpage at the start of \end{document}, before the deferred floats are printed, so the footer showed "Page 15 of 13"; the LastPage label is written on the real last page.
+\def\lastpage{\pageref*{LastPage}}
 \def\floatpagepagefraction{1}
 \def\textpagefraction{.001}
 
