@@ -1,41 +1,121 @@
-% Owner: Member 1 (Task.md, Report Ownership). Text from the SAT draft of 2026-11-14; the subsection on the binary at-most-one was drafted by the agent on 2026-11-23 for Member 1's review.
+% Owner: Member 1 (Tran Tuan Cuong). Restructured to align with the SAT-centric outline and presentation terminology.
 
-\section{Mathematical Formulations \& SAT Encodings}
+\section{SAT Solving Method}\label{sec:sat}
 
-\subsection{Order Encoding}
-Order Encoding utilizes boolean variables $L(u, i) = \text{True} \iff f(u) \le i$. 
-\begin{itemize}
-    \item \textbf{Boundary Condition:} $L(u, n) = \text{True}, \quad \forall u \in V$
-    \item \textbf{Monotonicity Constraints:} $\neg L(u, i) \lor L(u, i+1), \quad \forall i \in \{1, \dots, n-1\}$
-    \item \textbf{Bijection / At-Most-One (AMO):} $\neg L(u, i) \lor \neg L(v, i) \lor L(u, i-1) \lor L(v, i-1)$
-    \item \textbf{Edge Distance Constraints:} $\neg L(u, k) \lor L(v, k + UB), \quad \forall (u,v) \in E$
-\end{itemize}
+This section presents our primary exact solving framework based on Boolean Satisfiability (SAT), solved using CaDiCaL 1.5.3~\cite{cadical} via PySAT~\cite{pysat}. Following our architectural design, we decouple the problem reduction and CNF \emph{encoding methods} from the \emph{solving strategies}.
 
-\subsection{Pairwise Encoding}
-Pairwise Encoding defines boolean variables $X(u, i) = \text{True} \iff f(u) = i$.
-\begin{itemize}
-    \item \textbf{Exactly One Position per Vertex:} Each vertex is assigned exactly one label.
-    \item \textbf{Exactly One Vertex per Position:} Each label is assigned to exactly one vertex.
-    \item \textbf{Edge Distance Constraints:} $\neg X(u, k) \lor \bigvee_{j = \max(1, k-UB)}^{\min(n, k+UB)} X(v, j), \quad \forall (u,v) \in E$
-\end{itemize}
+\subsection{Problem Generalization}\label{sec:sat-generalization}
 
-\subsection{Order-Binary AMO Encoding}\label{sec:sat-binary-encoding}
-The at-most-one clauses of the Order encoding above compare every pair of vertices at every position, so they number $n \cdot n(n-1)/2$ and grow with $n^3$. The \emph{Order-Binary AMO} encoding is an improvement of the Order encoding that keeps the variables $L(u, i)$ and the boundary, monotonicity, and edge distance constraints, and replaces those pairwise clauses with an exactly-one constraint per position over channeling variables $X(u, i)$:
-\begin{itemize}
-    \item \textbf{Channeling:} $X(u, i) \leftrightarrow L(u, i) \land \neg L(u, i-1)$, with $L(u, 0)$ false, so $X(u, i)$ holds exactly when $f(u) = i$. At most three clauses per pair $(u, i)$.
-    \item \textbf{At-Least-One per Position:} $\bigvee_{u \in V} X(u, i), \quad \forall i \in \{1, \dots, n\}$
-    \item \textbf{At-Most-One per Position:} the binary (bitwise) encoding of PySAT~\cite{pysat}, which gives each vertex a distinct code of $\lceil \log_2 n \rceil$ bits over shared auxiliary variables; $X(u, i)$ forces the bits to the code of $u$, so two vertices at the same position would force two different codes. It needs $n \lceil \log_2 n \rceil$ clauses per position.
-\end{itemize}
-The base model has $n^2$ channeling variables and $O(n^2 \log n)$ clauses: 14 million on sherman1 ($n = 1{,}000$), against about 500 million pairwise clauses. The at-least-one clauses are implied by the other constraints, but they let unit propagation detect a position that no vertex can still take. Among the at-most-one encodings of PySAT with fewer clauses than the pairwise one (sequential counter, ladder, totalizer and binary), only the binary one proved ash85 optimal in preliminary 60-second runs, and it reached the smallest bandwidth on bcspwr04, so it is the one compared. Because Order-Binary AMO is an encoding rather than a solving strategy, we evaluate it with both repeated and incremental solving, described next.
-
-\section{Solving Strategies}
-
-\subsection{Repeated SAT Solver}
-At each upper bound evaluation step $UB = k$, a brand-new SAT formula is constructed and passed to the CaDiCaL solver engine from scratch.
-
-\subsection{Incremental SAT Solver}
-The solver is initialized once with base structural constraints. For each iteration testing $UB = k$, distance constraints are conditionally activated via helper literals $A_k$ (Activation Literals) in the form:
+Because SAT solvers decide boolean satisfiability rather than directly optimizing an objective function, we reformulate the Bandwidth Minimization Problem into a top-down sequence of decision queries $SAT(b)$. Given an undirected graph $G = (V, E)$ and a candidate bandwidth upper bound $b$ ($UB$), the decision problem $SAT(b)$ asks whether there exists a bijective vertex labeling $f: V \to \{1, 2, \dots, n\}$ satisfying the bandwidth constraint:
 \begin{equation}
-    (\text{Edge Clause}) \lor \neg A_k
+    |f(u) - f(v)| \le b, \quad \forall \{u, v\} \in E.
 \end{equation}
-During solving, invoking \texttt{solver.solve(assumptions=[A\_k])} enables the reuse of learned clauses across consecutive bound searches.
+Equivalently, if vertex $u$ is assigned position $f(u) = k$, any adjacent vertex $v$ is restricted to the position interval $[\max(1, k - b), \min(n, k + b)]$.
+
+Starting from the identity labeling $f_0(v) = v$ with initial upper bound $UB_0 = B(f_0)$ and common lower bound $LB = 1$ (for $E \neq \emptyset$), the framework iteratively queries $SAT(b)$ for $b = UB_0 - 1, UB_0 - 2, \dots, LB$. At each step, the solver returns one of three outcomes:
+\begin{itemize}
+    \item \texttt{SAT}: A valid labeling with bandwidth at most $b$ exists. The assignment is decoded, verified by our independent checker, and saved as the new best incumbent.
+    \item \texttt{UNSAT}: No labeling with bandwidth at most $b$ exists. Because bandwidth feasibility is monotonic in $b$, this immediately certifies $b + 1$ as the global minimum bandwidth (\texttt{OPTIMAL}) and terminates the search.
+    \item \texttt{TIMEOUT}: The wall-clock budget expires before satisfiability is decided, leaving the best verified incumbent as a valid upper bound (\texttt{FEASIBLE}).
+\end{itemize}
+
+\subsection{CNF Encoding Methods}\label{sec:sat-encodings}
+
+To translate $SAT(b)$ into Conjunctive Normal Form (CNF), we examine three encodings: a direct Pairwise encoding retained as a proof-of-concept baseline, the baseline Order encoding, and our improved Order-Binary AMO encoding.
+
+\subsubsection{Direct Pairwise Encoding (Proof-of-Concept Scope)}\label{sec:sat-pairwise}
+
+Pairwise Encoding directly models vertex-to-position assignments using $n^2$ boolean position variables:
+\begin{equation}
+    X(v, i) = \begin{cases} 1 & \text{if } f(v) = i, \\ 0 & \text{otherwise}, \end{cases} \quad \forall v \in V,\; \forall i \in \{1, \dots, n\}.
+\end{equation}
+A valid bijection and bandwidth bound $b$ require three constraint groups:
+\begin{itemize}
+    \item \textbf{Exactly One Position per Vertex (ALO + AMO):} Every vertex $u \in V$ receives exactly one label ($\sum_{i=1}^{n} X(u, i) = 1$), encoded via an At-Least-One clause $\bigvee_{i=1}^{n} X(u, i)$ and pairwise At-Most-One clauses $\neg X(u, i) \lor \neg X(u, j)$ for $1 \le i < j \le n$.
+    \item \textbf{Exactly One Vertex per Position (Bijection):} Every position $i \in \{1, \dots, n\}$ is assigned to exactly one vertex ($\sum_{v \in V} X(v, i) = 1$), requiring $n \cdot \binom{n}{2} \in \mathcal{O}(n^3)$ pairwise clauses.
+    \item \textbf{Edge Distance Constraints:} For every edge $\{u, v\} \in E$ and position $k \in \{1, \dots, n\}$:
+    \begin{equation}
+        X(u, k) \implies \bigvee_{j = \max(1, k-b)}^{\min(n, k+b)} X(v, j),
+    \end{equation}
+    which translates in CNF to $\neg X(u, k) \lor \bigvee_{j = \max(1, k-b)}^{\min(n, k+b)} X(v, j)$ (and symmetrically for $v$).
+\end{itemize}
+\emph{Proof-of-Concept Scope Note:} Because each edge constraint generates long disjunctions of up to $2b + 2$ literals, unit propagation is severely degraded and solver branching grows rapidly even on small graphs. Coupled with cubic $\mathcal{O}(n^3)$ bijection clauses, Pairwise Encoding is retained strictly as an initial proof-of-concept and omitted from the main benchmark tables in favor of Order-based encodings.
+
+\subsubsection{Baseline Order Encoding}\label{sec:sat-order}
+
+To eliminate long edge clauses and strengthen unit propagation, Order Encoding introduces monotonic threshold (step) variables $L(u, i)$ indicating whether vertex $u$ lies within the first $i$ positions:
+\begin{equation}
+    L(u, i) = \begin{cases} 1 & \text{if } f(u) \le i, \\ 0 & \text{otherwise}, \end{cases} \quad \forall u \in V,\; \forall i \in \{0, 1, \dots, n\}.
+\end{equation}
+The exact position of $u$ corresponds to the unique threshold where $L(u, i)$ transitions from $0$ (\texttt{False}) to $1$ (\texttt{True}). To bridge threshold variables with exact vertex placements, we introduce auxiliary position variables $X(u, i) \iff f(u) = i$. The baseline Order formulation comprises four constraint families:
+\begin{itemize}
+    \item \textbf{Boundary Conditions:} $L(u, 0) = 0$ and $L(u, n) = 1, \quad \forall u \in V$.
+    \item \textbf{Monotonicity Constraints:} $\neg L(u, i) \lor L(u, i+1), \quad \forall u \in V,\; \forall i \in \{1, \dots, n-1\}$.
+    \item \textbf{Position Channeling:} Each position variable $X(u, i)$ is linked to the step transition via:
+    \begin{equation}
+        X(u, i) \leftrightarrow L(u, i) \land \neg L(u, i-1), \quad \forall u \in V,\; \forall i \in \{1, \dots, n\},
+    \end{equation}
+    expanded into CNF as $(\neg X(u, i) \lor L(u, i))$, $(\neg X(u, i) \lor \neg L(u, i-1))$, and $(X(u, i) \lor \neg L(u, i) \lor L(u, i-1))$.
+    \item \textbf{Bijection / Pairwise At-Most-One (AMO):} To ensure that each position $i \in \{1, \dots, n\}$ is assigned to at most one vertex, baseline Order Encoding enforces pairwise mutual exclusion over $X(u, i)$ (equivalently expressed over step transitions):
+    \begin{equation}
+        \neg X(u, i) \lor \neg X(v, i), \quad \forall 1 \le u < v \le n,\; \forall i \in \{1, \dots, n\}.
+    \end{equation}
+    \item \textbf{Binary Edge Distance Constraints:} For every edge $\{u, v\} \in E$ and threshold $k \in \{1, \dots, n - b - 1\}$:
+    \begin{equation}
+        L(u, k) \implies L(v, k + b) \quad \text{and} \quad L(v, k) \implies L(u, k + b),
+    \end{equation}
+    encoded as compact 2-literal clauses $\neg L(u, k) \lor L(v, k + b)$ and $\neg L(v, k) \lor L(u, k + b)$.
+\end{itemize}
+While compact 2-literal edge clauses and monotonicity chains substantially accelerate unit propagation compared to Pairwise Encoding, enforcing bijection via pairwise AMO clauses over $X(u, i)$ still requires $n \cdot \binom{n}{2} \in \mathcal{O}(n^3)$ clauses across all positions, causing memory exhaustion on large graphs.
+
+\subsubsection{Improvement on Order Encoding: Order-Binary AMO}\label{sec:sat-binary-encoding}
+
+To overcome the cubic memory bottleneck while preserving Order Encoding's fast unit propagation, we propose the \emph{Order-Binary AMO} encoding. It retains the step variables $L(u, i)$, channeling variables $X(u, i)$, boundary conditions, monotonicity chains, and 2-literal edge distance clauses from the baseline model, but replaces the $\mathcal{O}(n^3)$ pairwise AMO clauses on $X(u, i)$ with a bitwise exact-one encoding per position:
+\begin{itemize}
+    \item \textbf{Redundant At-Least-One (ALO) per Position:} $\bigvee_{u \in V} X(u, i), \quad \forall i \in \{1, \dots, n\}$. Although logically implied by the bijection, explicit ALO clauses allow unit propagation to immediately detect when $n - 1$ vertices have been excluded from position $i$.
+    \item \textbf{Bitwise At-Most-One (Binary AMO) per Position:} Using PySAT's bitwise AMO encoder~\cite{pysat}, each position $i \in \{1, \dots, n\}$ is assigned $k = \lceil \log_2 n \rceil$ auxiliary bit variables $B(i, 1), \dots, B(i, k)$, and each vertex $u \in \{1, \dots, n\}$ is mapped to the unique $k$-bit binary representation $(b_{u,1}, \dots, b_{u,k})$ of $u - 1$. Assigning vertex $u$ to position $i$ forces the auxiliary bits to match $u$'s binary code:
+    \begin{equation}
+        \neg X(u, i) \lor \ell(i, j, u), \quad \text{where } \ell(i, j, u) = \begin{cases} B(i, j) & \text{if } b_{u,j} = 1, \\ \neg B(i, j) & \text{if } b_{u,j} = 0, \end{cases}
+    \end{equation}
+    for all $u \in V$, $i \in \{1, \dots, n\}$, and $j \in \{1, \dots, k\}$. If two distinct vertices occupied position $i$, they would force conflicting values on at least one bit variable $B(i, j)$.
+\end{itemize}
+This reduces the bijection complexity from $\mathcal{O}(n^2)$ per position ($\mathcal{O}(n^3)$ overall) down to $\mathcal{O}(n \log_2 n)$ per position ($\mathcal{O}(n^2 \log_2 n)$ overall)---requiring roughly 14 million clauses on \texttt{sherman1} ($n = 1{,}000$) instead of $\approx 500$ million pairwise clauses. Among sub-quadratic AMO encodings available in PySAT (sequential counter, ladder, totalizer, and binary), preliminary 60-second trials confirmed that only the bitwise Binary AMO encoding proved \texttt{ash85} optimal and achieved the tightest upper bound on \texttt{bcspwr04}, establishing it as our primary improved SAT encoding.
+
+\subsubsection{Improvement on Order Encoding: Order-Binary AMO}\label{sec:sat-binary-encoding}
+
+To overcome the cubic memory bottleneck while preserving Order Encoding's fast unit propagation on edge bounds, we propose the \emph{Order-Binary AMO} encoding. It retains the step variables $L(u, i)$ along with all boundary, monotonicity, and 2-literal edge distance constraints, but replaces the $\mathcal{O}(n^3)$ pairwise AMO clauses with an exact-one constraint over channeling position variables $X(u, i)$:
+\begin{itemize}
+    \item \textbf{Position Channeling:} For each vertex $u \in V$ and position $i \in \{1, \dots, n\}$, we link $X(u, i)$ to the step transition via:
+    \begin{equation}
+        X(u, i) \leftrightarrow L(u, i) \land \neg L(u, i-1),
+    \end{equation}
+    with $L(u, 0) = 0$, requiring at most three clauses per pair $(u, i)$.
+    \item \textbf{Redundant At-Least-One (ALO) per Position:} $\bigvee_{u \in V} X(u, i), \quad \forall i \in \{1, \dots, n\}$. Although logically implied by the bijection, explicit ALO clauses allow unit propagation to immediately detect when $n - 1$ vertices have been excluded from position $i$.
+    \item \textbf{Bitwise At-Most-One (Binary AMO) per Position:} Using PySAT's bitwise AMO encoder~\cite{pysat}, each position $i \in \{1, \dots, n\}$ is assigned $k = \lceil \log_2 n \rceil$ auxiliary bit variables $B(i, 1), \dots, B(i, k)$, and each vertex $u \in \{1, \dots, n\}$ is mapped to the unique $k$-bit binary representation $(b_{u,1}, \dots, b_{u,k})$ of $u - 1$. Assigning vertex $u$ to position $i$ forces the auxiliary bits to match $u$'s binary code:
+    \begin{equation}
+        \neg X(u, i) \lor \ell(i, j, u), \quad \text{where } \ell(i, j, u) = \begin{cases} B(i, j) & \text{if } b_{u,j} = 1, \\ \neg B(i, j) & \text{if } b_{u,j} = 0, \end{cases}
+    \end{equation}
+    for all $u \in V$, $i \in \{1, \dots, n\}$, and $j \in \{1, \dots, k\}$. If two distinct vertices occupied position $i$, they would force conflicting values on at least one bit variable $B(i, j)$.
+\end{itemize}
+This reduces the bijection complexity from $\mathcal{O}(n^2)$ per position ($\mathcal{O}(n^3)$ overall) down to $\mathcal{O}(n \log_2 n)$ per position ($\mathcal{O}(n^2 \log_2 n)$ overall)---requiring roughly 14 million clauses on \texttt{sherman1} ($n = 1{,}000$) instead of $\approx 500$ million pairwise clauses. Among sub-quadratic AMO encodings available in PySAT (sequential counter, ladder, totalizer, and binary), preliminary 60-second trials confirmed that only the bitwise Binary AMO encoding proved \texttt{ash85} optimal and achieved the tightest upper bound on \texttt{bcspwr04}, establishing it as our primary improved SAT encoding.
+
+\subsection{Solving Strategies}\label{sec:sat-strategies}
+
+Because the CNF encoder is decoupled from the search driver, both Order and Order-Binary AMO encodings can be paired with different bound-search strategies under the same top-down decision framework.
+
+\paragraph{Initial Upper Bound ($UB_0$) Determination.}
+To guarantee a deterministic, heuristic-free baseline across all evaluated solvers, every SAT run initializes its upper bound from the trivial identity labeling $f_0(v) = v$ (following the vertex index order in the \texttt{.col} file). The initial upper bound is computed directly as:
+\begin{equation}
+    UB_0 = B(f_0) = \max_{\{u, v\} \in E} |u - v|
+\end{equation}
+(with $UB_0 = 0$ if $E = \emptyset$), and $f_0$ is recorded as the initial verified incumbent. From this starting point, the solver performs a linear top-down search over candidate bounds $b = UB_0 - 1, UB_0 - 2, \dots, LB$ (where $LB = 1$ for graphs with at least one edge), decrementing $b$ by $1$ after each satisfiable query until an \texttt{UNSAT} certificate is reached or the 300-second time limit expires.
+
+\subsubsection{Repeated SAT}\label{sec:sat-repeated}
+At each candidate bandwidth $b \in \{UB_0 - 1, \dots, LB\}$, a fresh CNF formula is constructed from scratch and passed to a newly initialized CaDiCaL solver instance. No learned conflict clauses are carried over between consecutive bounds; while this incurs repeated formula-generation overhead at every step, it keeps the solver's clause database compact and prevents memory or propagation slowdowns caused by accumulated conflict clauses across long bound sequences.
+
+\subsubsection{Incremental SAT}\label{sec:sat-incremental}
+A single CaDiCaL solver instance is initialized once with all bound-independent structural clauses (boundary, monotonicity, channeling, ALO, and Binary AMO). For each candidate bound $b$ starting from $UB_0 - 1$, the corresponding edge distance clauses $C_b$ are added conditionally using a dedicated activation literal $A_b$:
+\begin{equation}
+    C_b \lor \neg A_b.
+\end{equation}
+When querying bound $b$ via \texttt{solver.solve(assumptions=[A\_b])}, asserting $A_b = \text{True}$ enforces $C_b$, whereas setting $A_b = \text{False}$ in subsequent iterations trivially satisfies and deactivates obsolete edge clauses while preserving all learned conflict clauses accumulated during earlier bound checks.

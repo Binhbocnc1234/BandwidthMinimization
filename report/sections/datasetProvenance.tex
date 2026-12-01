@@ -1,24 +1,5 @@
-% Member 2. Add only when Member 3 authorizes changes to report/main.tex.
 \section{Related Work and Dataset Provenance}\label{sec:dataset}
 
-Bandwidth minimization is a graph-labeling optimization problem. A
-representative heuristic study is the dual-representation simulated
-annealing approach by Torres-Jimenez et al.\ \cite{torres2015drsa}, which
-uses 113 Harwell--Boeing benchmark instances and reports improved or
-matched upper bounds. The heuristic values are not automatically
-certificates of optimality, and published execution times should not
-be compared directly to this project's experiments on different
-hardware. Our methods instead seek exact solutions and report native
-optimality evidence or a checked incumbent when the time limit expires.
+Bandwidth minimization is a classical graph-labeling optimization problem. A representative heuristic study is the dual-representation simulated annealing approach by Torres-Jimenez et al.~\cite{torres2015drsa}, which evaluates 113 Harwell--Boeing benchmark instances and reports improved or matched upper bounds. However, heuristic values do not provide certificates of global optimality, and published execution times cannot be compared directly across different hardware platforms. In contrast, our primary SAT-based solving framework---together with the CP and ILP reference baselines---targets exact solutions and reports either formal optimality evidence or an independently checked incumbent labeling when the time limit expires.
 
-The graphs in this project come from the Harwell--Boeing Sparse Matrix
-Collection distributed by the NIST Matrix Market~\cite{nistmatrixmarket}.
-The collection was developed by Duff, Grimes and Lewis. The project
-commits an initial 12-instance subset rather than the full 113-instance
-benchmark of the reference study. The corresponding
-\texttt{data/HarwellBoeing/Manifest.json} records source URLs, graph
-sizes and SHA-256 checksums. When converting a sparse matrix into an
-unweighted, undirected graph, an off-diagonal nonzero gives an edge;
-self-diagonal entries and repeated undirected directions do not add
-edges, and isolated vertices are retained. All SAT, CP, and ILP runs
-use the same checked \texttt{.col} graph for a given instance.
+The benchmark graphs in this project originate from the Harwell--Boeing Sparse Matrix Collection distributed by the NIST Matrix Market~\cite{nistmatrixmarket}, originally compiled by Duff, Grimes, and Lewis. Rather than evaluating all 113 instances from the reference heuristic study, this project commits a representative 12-instance subset spanning small to large sparse structures. The manifest file \texttt{data/HarwellBoeing/Manifest.json} records the source URLs, vertex and edge counts, and SHA-256 checksums for every instance. When converting each sparse matrix into an unweighted, undirected simple graph, every off-diagonal nonzero entry induces an undirected edge, diagonal entries and duplicate symmetric entries are ignored, and isolated vertices are retained. Both our primary SAT solvers and the CP/ILP baseline configurations operate on the exact same checksum-verified \texttt{.col} graph file for each instance.
