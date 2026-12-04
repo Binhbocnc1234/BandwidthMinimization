@@ -2,7 +2,7 @@
   "collection": "Harwell-Boeing Sparse Matrix Collection (NIST Matrix Market)",
   "collection_url": "https://math.nist.gov/MatrixMarket/data/Harwell-Boeing/",
   "reference_paper_doi": "10.1016/j.ins.2014.12.041",
-  "selection": "12-instance initial subset; not the complete 113-instance paper benchmark",
+  "selection": "20-instance stratified subset; not the complete 113-instance paper benchmark",
   "instances": [
     {
       "name": "ibm32",
@@ -89,6 +89,34 @@
       "connected_components": 1
     },
     {
+      "name": "nos4",
+      "source_page": "https://math.nist.gov/MatrixMarket/data/Harwell-Boeing/lanpro/nos4.html",
+      "download_url": "https://math.nist.gov/pub/MatrixMarket2/Harwell-Boeing/lanpro/nos4.mtx.gz",
+      "retrieved_at_utc": "2026-12-04T10:45:33.337333+00:00",
+      "raw_file": "raw/nos4.mtx.gz",
+      "raw_sha256": "506a9c1a928e090c8fb59cf60b640791d0b0f58c9ee5ad78356202aace9a25de",
+      "graph_file": "graphs/nos4.col",
+      "graph_sha256": "fff693b09e7ed96014a68a4b5e8f87394c80b478a76976816b9a07fb37a4427b",
+      "vertices": 100,
+      "edges": 247,
+      "stored_matrix_entries": 347,
+      "connected_components": 1
+    },
+    {
+      "name": "gre__115",
+      "source_page": "https://math.nist.gov/MatrixMarket/data/Harwell-Boeing/grenoble/gre__115.html",
+      "download_url": "https://math.nist.gov/pub/MatrixMarket2/Harwell-Boeing/grenoble/gre__115.mtx.gz",
+      "retrieved_at_utc": "2026-12-04T10:45:33.345504+00:00",
+      "raw_file": "raw/gre__115.mtx.gz",
+      "raw_sha256": "6b863e4f6f426c7d5ba39827076ec907833b3787ad8ae7c9fbcf871bd4a119d2",
+      "graph_file": "graphs/gre__115.col",
+      "graph_sha256": "47044a56c81b4534b21e488426a94c26d91cc14a135316933eb38e2dc64299fc",
+      "vertices": 115,
+      "edges": 267,
+      "stored_matrix_entries": 421,
+      "connected_components": 1
+    },
+    {
       "name": "bcspwr03",
       "source_page": "https://math.nist.gov/MatrixMarket/data/Harwell-Boeing/bcspwr/bcspwr03.html",
       "download_url": "https://math.nist.gov/pub/MatrixMarket2/Harwell-Boeing/bcspwr/bcspwr03.mtx.gz",
@@ -117,6 +145,34 @@
       "connected_components": 1
     },
     {
+      "name": "fs_183_1",
+      "source_page": "https://math.nist.gov/MatrixMarket/data/Harwell-Boeing/facsimile/fs_183_1.html",
+      "download_url": "https://math.nist.gov/pub/MatrixMarket2/Harwell-Boeing/facsimile/fs_183_1.mtx.gz",
+      "retrieved_at_utc": "2026-12-04T10:45:33.336497+00:00",
+      "raw_file": "raw/fs_183_1.mtx.gz",
+      "raw_sha256": "5a40b57ee1cfb38b1df8e78bd3f8b44bfaeeb3c74705430f1315b668482b1c04",
+      "graph_file": "graphs/fs_183_1.col",
+      "graph_sha256": "5edd3ed89542dca8cd64a8a6d4163f6880df195b69a20ab500f64dab0bcc79f7",
+      "vertices": 183,
+      "edges": 635,
+      "stored_matrix_entries": 1069,
+      "connected_components": 1
+    },
+    {
+      "name": "impcol_a",
+      "source_page": "https://math.nist.gov/MatrixMarket/data/Harwell-Boeing/chemimp/impcol_a.html",
+      "download_url": "https://math.nist.gov/pub/MatrixMarket2/Harwell-Boeing/chemimp/impcol_a.mtx.gz",
+      "retrieved_at_utc": "2026-12-04T10:45:33.350470+00:00",
+      "raw_file": "raw/impcol_a.mtx.gz",
+      "raw_sha256": "5ed181f7fba911995590f017547f86b681736f0e4843660c53d3ea76d6c76027",
+      "graph_file": "graphs/impcol_a.col",
+      "graph_sha256": "258d6ad4c109b02885b9d12f9d630137fc28fa09c13b49b2f24bd879aa1617be",
+      "vertices": 207,
+      "edges": 557,
+      "stored_matrix_entries": 572,
+      "connected_components": 2
+    },
+    {
       "name": "bcspwr04",
       "source_page": "https://math.nist.gov/MatrixMarket/data/Harwell-Boeing/bcspwr/bcspwr04.html",
       "download_url": "https://math.nist.gov/pub/MatrixMarket2/Harwell-Boeing/bcspwr/bcspwr04.mtx.gz",
@@ -128,6 +184,20 @@
       "vertices": 274,
       "edges": 669,
       "stored_matrix_entries": 943,
+      "connected_components": 1
+    },
+    {
+      "name": "dwt_310",
+      "source_page": "https://math.nist.gov/MatrixMarket/data/Harwell-Boeing/dwt/dwt_310.html",
+      "download_url": "https://math.nist.gov/pub/MatrixMarket2/Harwell-Boeing/dwt/dwt_310.mtx.gz",
+      "retrieved_at_utc": "2026-12-04T10:45:35.801231+00:00",
+      "raw_file": "raw/dwt_310.mtx.gz",
+      "raw_sha256": "f54f52a8d9b296d3f2c44ffe994c21e36075e9619f9351dfd680702f2b7bda13",
+      "graph_file": "graphs/dwt_310.col",
+      "graph_sha256": "843c591b091345dfc5fcc65218ea105ece8c29c3c4838f9564e43ce7bef0c99f",
+      "vertices": 310,
+      "edges": 1069,
+      "stored_matrix_entries": 1379,
       "connected_components": 1
     },
     {
@@ -145,6 +215,20 @@
       "connected_components": 1
     },
     {
+      "name": "west0479",
+      "source_page": "https://math.nist.gov/MatrixMarket/data/Harwell-Boeing/chemwest/west0479.html",
+      "download_url": "https://math.nist.gov/pub/MatrixMarket2/Harwell-Boeing/chemwest/west0479.mtx.gz",
+      "retrieved_at_utc": "2026-12-04T10:45:34.576104+00:00",
+      "raw_file": "raw/west0479.mtx.gz",
+      "raw_sha256": "aa32caf765f8236338e4899ca8434fad56d524020b60a329671223e6c5d68027",
+      "graph_file": "graphs/west0479.col",
+      "graph_sha256": "b3170d9fd721b1ba038f3256c99223585c61eb68254d1df545c1795ac69ecf3d",
+      "vertices": 479,
+      "edges": 1867,
+      "stored_matrix_entries": 1910,
+      "connected_components": 1
+    },
+    {
       "name": "bcsstk20",
       "source_page": "https://math.nist.gov/MatrixMarket/data/Harwell-Boeing/bcsstruc3/bcsstk20.html",
       "download_url": "https://math.nist.gov/pub/MatrixMarket2/Harwell-Boeing/bcsstruc3/bcsstk20.mtx.gz",
@@ -157,6 +241,34 @@
       "edges": 1325,
       "stored_matrix_entries": 1810,
       "connected_components": 4
+    },
+    {
+      "name": "pores_3",
+      "source_page": "https://math.nist.gov/MatrixMarket/data/Harwell-Boeing/pores/pores_3.html",
+      "download_url": "https://math.nist.gov/pub/MatrixMarket2/Harwell-Boeing/pores/pores_3.mtx.gz",
+      "retrieved_at_utc": "2026-12-04T10:45:34.576494+00:00",
+      "raw_file": "raw/pores_3.mtx.gz",
+      "raw_sha256": "254509c62d170c2cb28ed5868e899e969263bd83b2122047fb0d33836395543b",
+      "graph_file": "graphs/pores_3.col",
+      "graph_sha256": "b2e46bdf8507ae9035186fca6add983861b2978819ba777aa8b9729b41ffc780",
+      "vertices": 532,
+      "edges": 1850,
+      "stored_matrix_entries": 3474,
+      "connected_components": 2
+    },
+    {
+      "name": "can_838",
+      "source_page": "https://math.nist.gov/MatrixMarket/data/Harwell-Boeing/cannes/can_838.html",
+      "download_url": "https://math.nist.gov/pub/MatrixMarket2/Harwell-Boeing/cannes/can_838.mtx.gz",
+      "retrieved_at_utc": "2026-12-04T10:45:35.810620+00:00",
+      "raw_file": "raw/can_838.mtx.gz",
+      "raw_sha256": "77d7834f69e28ea679a203948c1e30085cec49740482006d41696a3fbc3067c7",
+      "graph_file": "graphs/can_838.col",
+      "graph_sha256": "4bb4e987cc46c893f2ab11b9c7d060a491163c9c3a2aacddf0fdebe063348417",
+      "vertices": 838,
+      "edges": 4586,
+      "stored_matrix_entries": 5424,
+      "connected_components": 1
     },
     {
       "name": "sherman1",

@@ -53,7 +53,7 @@ def test_loader_rejects_malformed_input(text: str) -> None:
 
 def test_committed_manifest_instances_load_in_manifest_order() -> None:
     instances = readManifest(COMMITTED_MANIFEST)
-    assert len(instances) == 12
+    assert len(instances) == 20
     for instance in instances:
         numVertices, edges = loadManifestInstance(instance)
         assert (numVertices, len(edges)) == (instance.numVertices, instance.numEdges)

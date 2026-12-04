@@ -1,5 +1,6 @@
 """Download the selected NIST matrices and derive unweighted BMP graphs."""
 
+import argparse
 import gzip
 import hashlib
 import json
@@ -18,11 +19,19 @@ SELECTION = {
     "bcspwr02": "bcspwr",
     "curtis54": "smtape",
     "ash85": "smtape",
+    "nos4": "lanpro",
+    "gre__115": "grenoble",
     "bcspwr03": "bcspwr",
     "bcsstk04": "bcsstruc1",
+    "fs_183_1": "facsimile",
+    "impcol_a": "chemimp",
     "bcspwr04": "bcspwr",
+    "dwt_310": "dwt",
     "bcspwr05": "bcspwr",
+    "west0479": "chemwest",
     "bcsstk20": "bcsstruc3",
+    "pores_3": "pores",
+    "can_838": "cannes",
     "sherman1": "sherman",
 }
 
@@ -112,20 +121,44 @@ def prepare_instance(item: tuple[str, str]) -> dict:
     }
 
 
+def existing_verified_entries(manifest_path: Path) -> dict[str, dict]:
+    if not manifest_path.is_file():
+        return {}
+    existing: dict[str, dict] = {}
+    for entry in json.loads(manifest_path.read_text(encoding="utf-8")).get("instances", []):
+        raw_path = ROOT / entry["raw_file"]
+        graph_path = ROOT / entry["graph_file"]
+        if (
+            raw_path.is_file()
+            and graph_path.is_file()
+            and hashlib.sha256(raw_path.read_bytes()).hexdigest() == entry["raw_sha256"]
+            and hashlib.sha256(graph_path.read_bytes()).hexdigest() == entry["graph_sha256"]
+        ):
+            existing[entry["name"]] = entry
+    return existing
+
+
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--refresh", action="store_true", help="download and regenerate every selected instance instead of keeping verified manifest entries")
+    arguments = parser.parse_args()
     for folder in ("raw", "graphs"):
         (ROOT / folder).mkdir(exist_ok=True)
+    manifest_path = ROOT / "Manifest.json"
+    kept = {} if arguments.refresh else existing_verified_entries(manifest_path)
+    to_download = [(name, group) for name, group in SELECTION.items() if name not in kept]
     with ThreadPoolExecutor(max_workers=4) as pool:
-        instances = list(pool.map(prepare_instance, SELECTION.items()))
+        downloaded = list(pool.map(prepare_instance, to_download))
+    instances = [kept[name] for name in SELECTION if name in kept] + downloaded
     manifest = {
         "collection": "Harwell-Boeing Sparse Matrix Collection (NIST Matrix Market)",
         "collection_url": "https://math.nist.gov/MatrixMarket/data/Harwell-Boeing/",
         "reference_paper_doi": "10.1016/j.ins.2014.12.041",
-        "selection": "12-instance initial subset; not the complete 113-instance paper benchmark",
+        "selection": "20-instance stratified subset; not the complete 113-instance paper benchmark",
         "instances": sorted(instances, key=lambda instance: (instance["vertices"], instance["name"])),
     }
-    (ROOT / "Manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-    print(f"Prepared {len(instances)} instances; manifest: {ROOT / 'Manifest.json'}", flush=True)
+    manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    print(f"Prepared {len(instances)} instances ({len(downloaded)} downloaded, {len(kept)} kept); manifest: {manifest_path}", flush=True)
 
 
 if __name__ == "__main__":
