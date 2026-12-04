@@ -2,12 +2,14 @@
 
 import hashlib
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
 
 from scripts.shared.labeling import checkLabeling
 from tests.oracle import bruteForceBandwidth, colText
+from tools.experiment.runExperiment import sampleGroupPeakRssKiB
 
 REPOSITORY_ROOT: Path = Path(__file__).resolve().parents[1]
 # One method per solver family; ilp_cplex fits the Community Edition on these graphs, so the test needs no license.
@@ -88,3 +90,21 @@ def test_runner_kills_a_worker_at_the_deadline_without_claiming_a_result_and_rer
     afterRerun: list[dict] = _records(experimentDir)
     assert afterRerun[:len(records)] == records
     assert [(r["run_id"], r["attempt"], r["rerun_of"], r["rerun_reason"]) for r in afterRerun[len(records):]] == [(f"cycle6-{METHODS[2]}-r1-a2", 2, disturbed, "laptop slept")]
+
+
+def test_sample_group_peak_rss_skips_exiting_process(monkeypatch) -> None:
+    """A process that exits between /proc open and read raises ProcessLookupError; sampling must skip it."""
+    realReadText = Path.read_text
+    selfPid: str = str(os.getpid())
+    raised: bool = False
+
+    def fakeReadText(path: Path, *args, **kwargs) -> str:
+        nonlocal raised
+        if not raised and path.name == "stat" and path.parent.parent == Path("/proc") and path.parent.name != selfPid:
+            raised = True
+            raise ProcessLookupError(3, "No such process")
+        return realReadText(path, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "read_text", fakeReadText)
+    assert sampleGroupPeakRssKiB(os.getpgid(0)) > 0
+    assert raised

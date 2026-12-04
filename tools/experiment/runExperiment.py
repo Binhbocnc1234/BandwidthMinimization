@@ -51,8 +51,8 @@ def sampleGroupPeakRssKiB(processGroup: int) -> int:
             processPeakKiB: int | None = findPeakRssKiB(entry.name)
             if processPeakKiB is not None:
                 peakKiB = max(peakKiB, processPeakKiB)
-        except FileNotFoundError:
-            # The process ended between the listing and the read.
+        except (FileNotFoundError, ProcessLookupError):
+            # The process ended between the listing, open, and read.
             continue
     return peakKiB
 
