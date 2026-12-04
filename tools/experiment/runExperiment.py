@@ -27,7 +27,7 @@ SCHEMA_VERSION: int = 1
 DEFAULT_MANIFEST: Path = REPOSITORY_ROOT / "data" / "HarwellBoeing" / "Manifest.json"
 SAT_SKIPPED_INSTANCES: dict[str, str] = {
     name: "the pairwise at-most-one clauses of the SAT order encoding need more memory than the 15 GiB laptop has; see the Experiment Conditions section of docs/ExperimentContract.md"
-    for name in ["bcspwr05", "bcsstk20", "sherman1"]
+    for name in ["dwt_310", "bcspwr05", "west0479", "bcsstk20", "pores_3", "can_838", "sherman1"]
 }
 POLL_INTERVAL_SECONDS: float = 0.05
 MEMORY_SAMPLE_EVERY_POLLS: int = 10

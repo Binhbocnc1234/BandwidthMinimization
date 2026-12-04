@@ -37,8 +37,8 @@ METHOD_LABELS: dict[str, str] = {
 }
 # Statuses the tables can show. ERROR and UNKNOWN have no column, so a record with either stops the build instead of disappearing from the counts.
 SHOWN_STATUSES: frozenset[str] = frozenset({"OPTIMAL", "FEASIBLE"})
-# The tables put records of separate experiments side by side, so the experiments must share the conditions the comparison holds fixed. Only the names of sat_skipped_instances are compared, because its reason text was reworded on 2026-11-23.
-SHARED_CONFIG_KEYS: list[str] = ["instances", "repetitions", "seeds", "time_limit_seconds", "threads", "dataset_manifest_sha256"]
+# The tables put records of separate experiments side by side (including dataset-expansion campaigns that run only new instances), so the experiments must share the execution conditions held fixed; each record's input_sha256 is verified individually against the manifest.
+SHARED_CONFIG_KEYS: list[str] = ["repetitions", "seeds", "time_limit_seconds", "threads"]
 
 
 @dataclass(frozen=True)
@@ -114,21 +114,49 @@ def loadCampaign(experimentIds: list[str]) -> Campaign:
         values: list[str] = [json.dumps(config[key], sort_keys=True) for config, _ in loaded]
         if len(set(values)) > 1:
             sys.exit(f"the experiments differ in {key}: {values}")
-    skippedNames: list[list[str]] = [sorted(config["sat_skipped_instances"]) for config, _ in loaded]
-    if any(names != skippedNames[0] for names in skippedNames):
-        sys.exit(f"the experiments differ in sat_skipped_instances: {skippedNames}")
+
+    mergedInstancesSet: set[str] = {instance for config, _ in loaded for instance in config["instances"]}
+    mergedInstances: list[str] = [name for name in manifest if name in mergedInstancesSet]
+    mergedSkipped: dict[str, str] = {}
+    for config, _ in loaded:
+        for name, reason in config["sat_skipped_instances"].items():
+            mergedSkipped.setdefault(name, reason)
+    for config, _ in loaded:
+        # Every experiment that includes an instance must agree on whether pairwise-AMO SAT skips it.
+        expectedHere: set[str] = set(config["instances"]) & set(mergedSkipped)
+        actualHere: set[str] = set(config["sat_skipped_instances"])
+        if actualHere != expectedHere:
+            sys.exit(f"{config['experiment_id']}: sat_skipped_instances {sorted(actualHere)} disagrees with merged {sorted(expectedHere)}")
 
     records: list[dict] = [record for _, experimentRecords in loaded for record in experimentRecords]
     cells: dict[tuple[str, str], list[dict]] = defaultdict(list)
-    for record in records:
-        cells[(record["instance"], record["method"])].append(record)
+    seenCellExperiments: dict[tuple[str, str], str] = {}
+    for config, experimentRecords in loaded:
+        for record in experimentRecords:
+            cell: tuple[str, str] = (record["instance"], record["method"])
+            previous: str | None = seenCellExperiments.get(cell)
+            if previous is not None and previous != config["experiment_id"]:
+                sys.exit(f"cell {cell} appears in both {previous} and {config['experiment_id']}")
+            seenCellExperiments[cell] = config["experiment_id"]
+            cells[cell].append(record)
     missing: list[str] = [method for method in METHODS if not any(record["method"] == method for record in records)]
     if missing:
         sys.exit(f"no experiment holds the methods {missing}")
+    expectedMergedCells: set[tuple[str, str]] = {
+        (instance, method) for instance in mergedInstances for method in METHODS
+        if not (method in PAIRWISE_AMO_SAT_METHOD_IDS and instance in mergedSkipped)
+    }
+    missingCells: list[tuple[str, str]] = sorted(expectedMergedCells - set(cells))
+    if missingCells:
+        sys.exit(f"merged campaign is missing cells: {missingCells[:10]}")
+
+    mergedConfig: dict = dict(loaded[0][0])
+    mergedConfig["instances"] = mergedInstances
+    mergedConfig["sat_skipped_instances"] = mergedSkipped
 
     bestBandwidth: dict[str, int] = {}
     provedOptimal: dict[str, bool] = {}
-    for instance in loaded[0][0]["instances"]:
+    for instance in mergedInstances:
         instanceRecords: list[dict] = [record for record in records if record["instance"] == instance]
         optima: set[int] = {record["bandwidth"] for record in instanceRecords if record["status"] == "OPTIMAL"}
         best: int = min(record["bandwidth"] for record in instanceRecords)
@@ -138,4 +166,4 @@ def loadCampaign(experimentIds: list[str]) -> Campaign:
             sys.exit(f"{instance}: proved optima {sorted(optima)}, best bandwidth {best}, best lower bound {bestBound} contradict each other")
         bestBandwidth[instance] = best
         provedOptimal[instance] = bool(optima)
-    return Campaign(experimentIds, loaded[0][0], records, dict(cells), {name: graphs[name][0] for name in graphs}, bestBandwidth, provedOptimal)
+    return Campaign(experimentIds, mergedConfig, records, dict(cells), {name: graphs[name][0] for name in graphs}, bestBandwidth, provedOptimal)
