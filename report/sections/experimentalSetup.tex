@@ -1,17 +1,13 @@
-% Owner: Member 3 (Nguyen Thanh Binh). Reviewers: Members 1 and 2 (Task.md, Report Ownership).
-% The rules described here are owned by docs/ExperimentContract.md and implemented by tools/experiment/; this section reports them for readers of the paper.
-% Formatting follows the SAT draft of 2026-11-14 (report/main.tex): Title Case headings, plain tabular tables with bold headers.
-% Campaign values come from results/<experiment-id>/Config.json, Environment.json and Runs.jsonl of the three experiments named in the Reproducibility subsection.
+% Owner: Member 3 (Nguyen Thanh Binh). Restructured as Section 5.1 under Experimental Evaluation.
 
-\section{Experimental Setup}\label{sec:setup}
+\subsection{Experimental Setup}\label{sec:setup}
 
-\subsection{Instances}\label{sec:setup-instances}
+\subsubsection{Instances}\label{sec:setup-instances}
 
-The experiments use 12 graphs from the Harwell--Boeing collection, listed in Table~\ref{tab:setup-instances}; Section~\ref{sec:dataset} describes their source and their conversion to graphs.
-They are an initial subset of the 113 instances used in the reference paper, so the results do not support conclusions about the full collection. Every vertex is kept, including isolated vertices. Before each run, the input file is compared with the SHA-256 checksum recorded in the dataset manifest, and a mismatch stops the experiment.
+The experiments evaluate 12 undirected graphs from the Harwell--Boeing Sparse Matrix Collection, listed in Table~\ref{tab:setup-instances}; Section~\ref{sec:dataset} describes their provenance and graph conversion rules. They form an initial benchmark subset of the 113 instances studied in the reference heuristic work~\cite{torres2015drsa}, so empirical findings apply specifically to this subset rather than the full collection. Every vertex is preserved, including isolated vertices. Before each run, the input graph file is validated against its SHA-256 checksum in \texttt{Manifest.json}, and any mismatch aborts execution.
 
-\begin{table}[h]
-\caption{Instances. $UB_0$ is the bandwidth of the identity labeling, which every method starts from. The Order encoding (both repeated and incremental solving) skips three instances for the memory reason given in Section~\ref{sec:setup-conditions}; the Order-Binary AMO encoding runs all 12 under both solving strategies.}
+\begin{table}[pos=h!]
+\caption{Benchmark instances. $UB_0$ is the bandwidth of the identity labeling $f_0$, which serves as the deterministic starting point for all methods. Baseline Order SAT (both repeated and incremental solving) skips the three largest instances due to cubic memory growth (Section~\ref{sec:setup-conditions}), whereas Order-Binary AMO runs all 12 instances under both solving strategies.}
 \label{tab:setup-instances}
 \centering
 \begin{tabular}{lrrrl}
@@ -34,12 +30,12 @@ sherman1 & 1000 & 1375 & 100 & skipped \\
 \end{tabular}
 \end{table}
 
-\subsection{Methods and Software}\label{sec:setup-methods}
+\subsubsection{Methods and Software}\label{sec:setup-methods}
 
-Table~\ref{tab:setup-methods} lists the eight compared configurations: four SAT combinations formed by pairing two encodings (Order and Order-Binary AMO) with two solving strategies (repeated and incremental), one CP formulation on two backends, and one ILP formulation on two backends. Every backend runs in the environment pinned in the repository's \texttt{requirements.txt}, with Python~3.12.3.
+Table~\ref{tab:setup-methods} summarizes the eight benchmarked configurations: four primary SAT configurations formed by pairing two CNF encoders (baseline Order and improved Order-Binary AMO) with two solving strategies (repeated and incremental), alongside four cross-paradigm reference baseline configurations covering one CP model on two backends and one ILP model on two backends. As noted in Section~\ref{sec:sat-pairwise}, direct Pairwise encoding is excluded from the full benchmark due to long edge clauses and cubic memory scaling. Every configuration executes in the software environment pinned in \texttt{requirements.txt} under Python~3.12.3.
 
-\begin{table}[h]
-\caption{Compared methods and the backend versions used.}
+\begin{table}[pos=h!]
+\caption{Evaluated SAT configurations, cross-paradigm reference baselines, and backend versions.}
 \label{tab:setup-methods}
 \centering
 \begin{tabular}{l>{\raggedright\arraybackslash}p{.29\linewidth}>{\raggedright\arraybackslash}p{.33\linewidth}}
@@ -50,37 +46,35 @@ Table~\ref{tab:setup-methods} lists the eight compared configurations: four SAT 
 \texttt{sat\_order\_incremental} & Order encoding, incremental solving (one solver for all bounds) & The same CaDiCaL build \\
 \texttt{sat\_order\_binary\_repeated} & Order-Binary AMO encoding (Section~\ref{sec:sat-binary-encoding}), repeated solving & The same CaDiCaL build \\
 \texttt{sat\_order\_binary\_incremental} & Order-Binary AMO encoding (Section~\ref{sec:sat-binary-encoding}), incremental solving & The same CaDiCaL build \\
-\texttt{cp\_ortools} & CP formulation & OR-Tools CP-SAT 9.15.6755~\cite{ortools} \\
+\texttt{cp\_ortools} & CP baseline formulation (Section~\ref{sec:cp}) & OR-Tools CP-SAT 9.15.6755~\cite{ortools} \\
 \texttt{cp\_cpo} & The same CP formulation & IBM CP Optimizer, CPLEX Optimization Studio 22.2~\cite{cplex} \\
-\texttt{ilp\_cplex} & ILP formulation (Section~\ref{sec:ilp}) & IBM CPLEX 22.2.0.0~\cite{cplex} \\
+\texttt{ilp\_cplex} & ILP baseline formulation (Section~\ref{sec:ilp}) & IBM CPLEX 22.2.0.0~\cite{cplex} \\
 \texttt{ilp\_gurobi} & The same ILP formulation & Gurobi 14.0.0~\cite{gurobi} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Machine and Run Conditions}\label{sec:setup-conditions}
+\subsubsection{Machine and Run Conditions}\label{sec:setup-conditions}
 
-All runs of the main campaign execute on one laptop with an Intel Core i5-13450HX processor (10 physical and 16 logical cores) and 15{,}698~MiB of RAM, under Ubuntu 24.04.5 LTS with Linux 6.8.0. Only one run executes at a time, and every backend uses one thread.
+All runs execute on a single laptop equipped with an Intel Core i5-13450HX processor (10 physical and 16 logical cores) and 15{,}698~MiB of RAM, running Ubuntu 24.04.5 LTS (Linux kernel 6.8.0). Runs execute sequentially (one process at a time), and every solver backend is restricted to a single thread.
 
-Each method runs three times on each instance, with repetition $r \in \{1, 2, 3\}$ using seed $r - 1$ on every backend that accepts a seed. CaDiCaL accepts no seed through PySAT, so its seed is recorded as unavailable. Instances run in manifest order and repetitions in ascending order, and the method order of repetition $r$ is the order of Table~\ref{tab:setup-methods} rotated left by $r - 1$, so no method always runs first.
+Each method runs three times per instance, with repetition $r \in \{1, 2, 3\}$ using random seed $r - 1$ on every backend that accepts a seed (CaDiCaL accepts no seed via PySAT, so its seed is recorded as unavailable). Instances execute in manifest order and repetitions in ascending order; in repetition $r$, the method order of Table~\ref{tab:setup-methods} is rotated left by $r - 1$ so that no method consistently runs first.
 
-Every run has a budget of 300~seconds for model construction and optimization together. The timer starts after the input is loaded and its checksum verified, and it excludes process start-up, the final independent check, and writing the results. All SAT bound tests share the one budget, and each CP and ILP backend receives the time remaining after model construction. A run that has not ended 60~seconds after its deadline is killed; its last saved incumbent is kept and the kill is recorded as its termination reason. Each run executes in a new process. Its peak memory is the largest resident set size of that process or of a solver process it started, such as the CP Optimizer program, and includes the memory of the native solver libraries.
+Each run has a wall-clock budget of 300~seconds covering both model construction and optimization. Timing starts after graph loading and checksum verification, excluding process startup, final independent validation, and result serialization. All SAT bound queries share the single 300-second budget, whereas CP and ILP backends receive the remaining time after model construction. Any process exceeding the deadline by 60~seconds is forcibly terminated, retaining its last verified incumbent. Each run executes in an isolated process, and peak memory is measured as the maximum resident set size (RSS) of that process or its spawned solver subprocess (e.g., CP Optimizer), including native library allocations.
 
-The SAT Order encoding has $n \cdot n(n-1)/2$ pairwise clauses for the all-different constraint, so its memory grows with $n^3$. In a test before the campaign, the SAT search on bcspwr04 (274 vertices, 10.3 million clauses) reached a peak of 5.4--5.7~GiB within 60~seconds. Scaled by clause count, bcspwr05, bcsstk20 and sherman1 would need about 23, 31 and 270~GiB, more than the machine's RAM, so both Order-encoding configurations skip them. These skips are not runs and not timeouts. In total, the baseline campaign has 198 runs (12 instances for the CP and ILP methods and 9 for the two Order-encoding SAT schemes, three repetitions each), with at most 16.5 hours of budgeted solving time. Evaluating Order-Binary AMO under both repeated and incremental solving adds 72 runs (36 per solving strategy, three on each of the 12 instances), for 270 runs in total.
+Because baseline Order SAT requires $n \cdot n(n-1)/2$ pairwise AMO clauses, its memory scales as $\mathcal{O}(n^3)$. In pre-campaign profiling on \texttt{bcspwr04} ($n = 274$, 10.3 million clauses), Order SAT reached 5.4--5.7~GiB within 60~seconds; scaling by clause count projects roughly 23, 31, and 270~GiB for \texttt{bcspwr05}, \texttt{bcsstk20}, and \texttt{sherman1}, exceeding physical RAM. Both Order-encoding configurations therefore skip those three graphs (recorded as skipped rather than timeouts). In total, the initial baseline campaign comprises 198 runs (12 instances for CP/ILP and 9 for Order SAT, across 3 repetitions, up to 16.5~hours), while evaluating Order-Binary AMO under repeated and incremental solving adds 72 runs (36 per strategy across all 12 instances), totaling 270 runs.
 
-\subsection{Result Status and Checking}\label{sec:setup-status}
+\subsubsection{Result Status and Checking}\label{sec:setup-status}
 
-Every labeling that a method returns or saves during its search is checked by one shared checker, independent of all solver models. The checker confirms that the labeling is a permutation of $\{1, \ldots, n\}$ and recomputes its bandwidth, which must equal the bandwidth the method claims. Every method starts from the identity labeling $f_0$, with upper bound $UB_0$ and the common lower bound $LB$ (1 for a graph with an edge). Each run ends with one of four statuses:
+Every labeling returned or checkpointed during search is validated by a single shared checker independent of all solver models, which verifies that the labeling is a permutation of $\{1, \ldots, n\}$ and recomputes its exact bandwidth. All methods start from the identity labeling $f_0$ with upper bound $UB_0$ and common lower bound $LB$ ($1$ for graphs with at least one edge). Each run terminates in one of four states:
 \begin{itemize}
-\item \texttt{OPTIMAL}: a checked labeling together with a proof that no smaller bandwidth exists. For SAT, the proof is an UNSAT answer at the bound one below the incumbent, or an incumbent equal to $LB$. For CP and ILP, it is the backend's optimality result with a certified bound equal to the incumbent.
-\item \texttt{FEASIBLE}: a checked labeling without such a proof, usually because the time limit was reached.
-\item \texttt{UNKNOWN}: no checked labeling and no proof, for example after an interruption before initialization.
-\item \texttt{ERROR}: invalid output, a failed check, an exception, a crash, or a solver result that contradicts itself.
+\item \texttt{OPTIMAL}: a verified labeling accompanied by formal optimality proof---for SAT, an \texttt{UNSAT} certificate at $b = B_{\text{best}} - 1$ (or reaching $LB$); for CP and ILP, native optimality status with a certified dual bound matching the incumbent.
+\item \texttt{FEASIBLE}: a verified labeling without an optimality proof, typically upon reaching the 300-second time limit.
+\item \texttt{UNKNOWN}: no verified labeling and no proof (e.g., interruption prior to initialization).
+\item \texttt{ERROR}: invalid output, failed permutation/bandwidth check, runtime exception, crash, or contradictory solver status.
 \end{itemize}
-Timeouts and interruptions are never treated as UNSAT. Every CP, ILP, and Order-Binary AMO configuration passed an exhaustive-search correctness check before its performance runs, returning the true optimum on paths, cycles, complete graphs, disconnected graphs, and edgeless graphs of at most 8 vertices. The two Order-encoding SAT schemes were checked against the same exhaustive oracle after their campaign runs and passed; all of their saved labelings also pass the shared checker, and their one proved optimum, on bcspwr01, equals the optimum proved by the other methods.
+Timeouts and interruptions are never interpreted as \texttt{UNSAT}. All CP, ILP, and Order-Binary AMO configurations passed an exhaustive brute-force correctness oracle on small graphs (paths, cycles, complete, disconnected, and edgeless graphs up to $n = 8$) prior to benchmarking; the two baseline Order SAT schemes were verified against the same oracle post-campaign and passed, with all saved incumbents passing the shared checker and their proved optimum on \texttt{bcspwr01} matching all other methods.
 
-\subsection{Reproducibility}\label{sec:setup-reproducibility}
+\subsubsection{Reproducibility}\label{sec:setup-reproducibility}
 
-The baseline campaign ran between 14 and 23 November 2026 as three experiments, one each for the ILP, CP, and Order-encoding SAT methods, with the same instances, seeds, time limit, run order, and solver code. Two additional experiments under the same conditions ran Order-Binary AMO with incremental solving (23 November) and with repeated solving (30 November). Five runs were disturbed by a system suspend or battery operation---both ILP runs of repetition 3 on ash85, the CP-SAT run of repetition 1 on bcsstk04, and the Order-Binary AMO repeated runs of repetition 3 on bcspwr04 and repetition 2 on bcsstk20---and were repeated under the same conditions; the tables and figures use the repeated runs.
-
-For every run, the repository listed under Data Availability stores the configuration, the environment record, the dataset manifest, the run record, the checked labeling and the solver log, and it documents the commands that repeat the campaign. Absolute times depend on the machine.
+The initial baseline runs executed between 14 and 23 November 2026 across three campaigns (ILP, CP, and Order SAT) under identical instance sets, seeds, time limits, rotation schedules, and solver code, followed by Order-Binary AMO incremental runs (23 November) and repeated runs (30 November) under identical conditions. Five runs affected by system suspend or battery state changes---both ILP runs of repetition 3 on \texttt{ash85}, the CP-SAT run of repetition 1 on \texttt{bcsstk04}, and the Order-Binary AMO repeated runs of repetition 3 on \texttt{bcspwr04} and repetition 2 on \texttt{bcsstk20}---were re-executed under the same protocol and replace the disturbed runs in all tables and figures. All configurations, environment logs, manifests, run traces, checked labelings, and reproduction commands are archived in the repository linked under Data Availability.
