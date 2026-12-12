@@ -1,0 +1,45 @@
+Version identifier: 22.2.0.0 | 2026-05-04 | 5dff98e58
+CPXPARAM_Read_DataCheck                          1
+CPXPARAM_Threads                                 1
+CPXPARAM_RandomSeed                              2
+CPXPARAM_TimeLimit                               298.84773094700358
+CPXPARAM_MIP_Tolerances_AbsMIPGap                0
+CPXPARAM_MIP_Tolerances_MIPGap                   0
+Legacy callback                                  i
+1 of 1 MIP starts provided solutions.
+MIP start 'm1' defined initial solution with objective 77.0000.
+Tried aggregator 1 time.
+MIP Presolve modified 283024 coefficients.
+Reduced MIP has 5296 rows, 283557 columns, and 860172 nonzeros.
+Reduced MIP has 283024 binaries, 1 generals, 0 SOSs, and 0 indicators.
+Presolve time = 0.39 sec. (484.09 ticks)
+Tried aggregator 1 time.
+Detecting symmetries...
+Reduced MIP has 5296 rows, 283557 columns, and 860172 nonzeros.
+Reduced MIP has 283024 binaries, 533 generals, 0 SOSs, and 0 indicators.
+Presolve time = 1.51 sec. (1932.16 ticks)
+Probing time = 0.09 sec. (83.71 ticks)
+Clique table members: 83981.
+MIP emphasis: balance optimality and feasibility.
+MIP search method: dynamic search.
+Parallel mode: none, using 1 thread.
+Root relaxation solution time = 25.93 sec. (47640.11 ticks)
+
+        Nodes                                         Cuts/
+   Node  Left     Objective  IInf  Best Integer    Best Bound    ItCnt     Gap
+
+*     0+    0                           77.0000        1.0000            98.70%
+      0     0        1.0000  2125       77.0000        1.0000    16955   98.70%
+Heuristic still looking.
+Heuristic still looking.
+Heuristic still looking.
+      0     2        1.0000  2061       77.0000        1.0000    16965   98.70%
+Elapsed time = 247.42 sec. (526552.72 ticks, tree = 0.01 MB, solutions = 1)
+      1     3        1.0000  2021       77.0000        1.0000    27711   98.70%
+
+Root node processing (before b&c):
+  Real time             =  245.23 sec. (524105.83 ticks)
+Sequential b&c:
+  Real time             =   53.63 sec. (86973.05 ticks)
+                          ------------
+Total (root+branch&cut) =  298.86 sec. (611078.88 ticks)

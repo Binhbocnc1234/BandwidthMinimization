@@ -70,22 +70,61 @@ def wrapTable(caption: str, label: str, columns: str, header: list[str], rows: l
     return "\n".join(lines)
 
 
+def wrapLongTable(caption: str, label: str, columns: str, columnCount: int, header: list[str], rows: list[str], fontSize: str = "\\footnotesize") -> str:
+    """Wrap a multi-page table in longtable so it breaks cleanly across pages with repeated headers."""
+    lines: list[str] = [
+        GENERATED_NOTE,
+        "\\begingroup",
+        "\\sffamily",
+        fontSize,
+        "\\setlength{\\LTcapwidth}{\\textwidth}",
+        "\\captionsetup{font={sf,small},labelfont=bf,labelsep=newline,singlelinecheck=false}",
+        f"\\begin{{longtable}}{{{columns}}}",
+        f"\\caption{{{caption}}}\\label{{{label}}} \\\\",
+        "\\toprule",
+        *header,
+        "\\midrule",
+        "\\endfirsthead",
+        f"\\multicolumn{{{columnCount}}}{{l}}{{\\textbf{{\\tablename~\\thetable}} (continued)}} \\\\[2pt]",
+        "\\toprule",
+        *header,
+        "\\midrule",
+        "\\endhead",
+        f"\\multicolumn{{{columnCount}}}{{r}}{{\\textit{{Continued on next page}}}} \\\\",
+        "\\endfoot",
+        "\\bottomrule",
+        "\\endlastfoot",
+        *rows,
+        "\\end{longtable}",
+        "\\endgroup",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def latexEscape(text: str) -> str:
+    """Escape LaTeX special characters in generated table cells."""
+    return text.replace("_", "\\_")
+
+
 def familyTable(campaign: Campaign, family: Family) -> str:
     isSat: bool = family.key == "sat"
     rows: list[str] = []
     for instance in campaign.config["instances"]:
         for index, method in enumerate(family.methods):
-            name: str = instance if index == 0 else ""
+            name: str = latexEscape(instance) if index == 0 else ""
             labelCols: str = f"{SAT_CONFIG_LABELS[method][0]} & {SAT_CONFIG_LABELS[method][1]}" if isSat else FAMILY_TABLE_BACKEND_LABELS[method]
+            # Keep all configurations of one instance on the same page in longtable.
+            rowEnd: str = "\\\\*" if isSat and index < len(family.methods) - 1 else "\\\\"
             runs: list[dict] = campaign.runs(instance, method)
             if not runs:
-                rows.append(f"{name} & {labelCols} & \\multicolumn{{5}}{{l}}{{skipped: the encoding needs more memory than the machine has}} \\\\")
+                rows.append(f"{name} & {labelCols} & \\multicolumn{{5}}{{l}}{{skipped: the encoding needs more memory than the machine has}} {rowEnd}")
                 continue
             bandwidth: str = medianWithRange([record["bandwidth"] for record in runs], 0)
             bound: int = max(integerBound(record["lower_bound"]) for record in runs)
             elapsed: str = medianWithRange([record["elapsed_seconds"] for record in runs], 1)
             memory: str = f"{statistics.median(record['peak_rss_mib'] for record in runs):.0f}"
-            rows.append(f"{name} & {labelCols} & {optimalCount(runs)} & {bandwidth} & {bound} & {elapsed} & {memory} \\\\")
+            rows.append(f"{name} & {labelCols} & {optimalCount(runs)} & {bandwidth} & {bound} & {elapsed} & {memory} {rowEnd}")
         rows.append("\\midrule")
     rows.pop()
     timeLimit: float = campaign.config["time_limit_seconds"]
@@ -97,7 +136,7 @@ def familyTable(campaign: Campaign, family: Family) -> str:
     )
     if isSat:
         header: list[str] = ["\\textbf{Instance} & \\textbf{Encoder} & \\textbf{Solving} & \\textbf{OPT} & $\\boldsymbol{B}$ & $\\boldsymbol{LB}$ & \\textbf{Time (s)} & \\textbf{Memory} \\\\"]
-        return wrapTable(caption, f"tab:{family.key}-results", "lllrlrlr", header, rows, "\\footnotesize")
+        return wrapLongTable(caption, f"tab:{family.key}-results", "lllrlrlr", 8, header, rows, "\\footnotesize")
     header = ["\\textbf{Instance} & \\textbf{Backend} & \\textbf{OPT} & $\\boldsymbol{B}$ & $\\boldsymbol{LB}$ & \\textbf{Time (s)} & \\textbf{Memory} \\\\"]
     return wrapTable(caption, f"tab:{family.key}-results", "llrlrlr", header, rows)
 
@@ -127,7 +166,7 @@ def comparisonTable(campaign: Campaign, instances: list[str], label: str, scope:
     for instance in instances:
         best: str = f"{campaign.bestBandwidth[instance]}{'' if campaign.provedOptimal[instance] else '$^{+}$'}"
         cells: str = " & ".join(bandwidthCell(campaign.runs(instance, method)) for method in METHODS)
-        rows.append(f"{instance} & {campaign.vertices[instance]} & {cells} & {best} \\\\")
+        rows.append(f"{latexEscape(instance)} & {campaign.vertices[instance]} & {cells} & {best} \\\\")
     rows.append("\\midrule")
     optimalRuns: str = " & ".join(countCell(campaign, instances, method, lambda record: record["status"] == "OPTIMAL") for method in METHODS)
     bestRuns: str = " & ".join(countCell(campaign, instances, method, lambda record: record["bandwidth"] == campaign.bestBandwidth[record["instance"]]) for method in METHODS)
@@ -163,7 +202,7 @@ def proofTimeTable(campaign: Campaign) -> str:
             # Seven median-and-range columns do not fit the text width on one line, so the range goes under its median. Braces keep "[" from being read as the optional argument of "\\".
             cells.append(f"\\begin{{tabular}}[t]{{@{{}}c@{{}}}}{median}\\\\ {{{spread}}}\\end{{tabular}}" if spread else median)
         if any(cell != "--" for cell in cells):
-            rows.append(f"{instance} & {' & '.join(cells)} \\\\")
+            rows.append(f"{latexEscape(instance)} & {' & '.join(cells)} \\\\")
     neverProved: list[str] = [METHOD_LABELS[method] for method in METHODS if not any(record["method"] == method and record["status"] == "OPTIMAL" for record in campaign.records)]
     caption: str = (
         "Median seconds to prove the optimum, with the [minimum--maximum] when the runs differ, on the instances where at least one method proved it in all three runs. "

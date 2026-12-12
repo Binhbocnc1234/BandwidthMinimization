@@ -4,12 +4,13 @@
 
 \subsubsection{Instances}\label{sec:setup-instances}
 
-The experiments evaluate 12 undirected graphs from the Harwell--Boeing Sparse Matrix Collection, listed in Table~\ref{tab:setup-instances}; Section~\ref{sec:dataset} describes their provenance and graph conversion rules. They form an initial benchmark subset of the 113 instances studied in the reference heuristic work~\cite{torres2015drsa}, so empirical findings apply specifically to this subset rather than the full collection. Every vertex is preserved, including isolated vertices. Before each run, the input graph file is validated against its SHA-256 checksum in \texttt{Manifest.json}, and any mismatch aborts execution.
+The experiments evaluate 20 undirected graphs from the Harwell--Boeing Sparse Matrix Collection, listed in Table~\ref{tab:setup-instances}; Section~\ref{sec:dataset} describes their provenance and graph conversion rules. They form a 20-instance benchmark subset across 12 matrix families of the 113 instances studied in the reference heuristic work~\cite{torres2015drsa}, so empirical findings apply specifically to this subset rather than the full collection. Every vertex is preserved, including isolated vertices. Before each run, the input graph file is validated against its SHA-256 checksum in \texttt{Manifest.json}, and any mismatch aborts execution.
 
 \begin{table}[pos=h!]
-\caption{Benchmark instances. $UB_0$ is the bandwidth of the identity labeling $f_0$, which serves as the deterministic starting point for all methods. Baseline Order SAT (both repeated and incremental solving) skips the three largest instances due to cubic memory growth (Section~\ref{sec:setup-conditions}), whereas Order-Binary AMO runs all 12 instances under both solving strategies.}
+\caption{Benchmark instances. $UB_0$ is the bandwidth of the identity labeling $f_0$, which serves as the deterministic starting point for all methods. Baseline Order SAT (both repeated and incremental solving) skips the seven largest instances due to cubic memory growth (Section~\ref{sec:setup-conditions}), whereas Order-Binary AMO runs all 20 instances under both solving strategies.}
 \label{tab:setup-instances}
 \centering
+\footnotesize
 \begin{tabular}{lrrrl}
 \toprule
 \textbf{Instance} & $\boldsymbol{n}$ & $\boldsymbol{m}$ & $\boldsymbol{UB_0}$ & \textbf{Order SAT Runs} \\
@@ -20,11 +21,19 @@ bcsstk01 & 48 & 176 & 35 & yes \\
 bcspwr02 & 49 & 59 & 34 & yes \\
 curtis54 & 54 & 124 & 44 & yes \\
 ash85 & 85 & 219 & 39 & yes \\
+nos4 & 100 & 247 & 13 & yes \\
+gre\_\_115 & 115 & 267 & 101 & yes \\
 bcspwr03 & 118 & 179 & 115 & yes \\
 bcsstk04 & 132 & 1758 & 47 & yes \\
+fs\_183\_1 & 183 & 635 & 181 & yes \\
+impcol\_a & 207 & 557 & 167 & yes \\
 bcspwr04 & 274 & 669 & 265 & yes \\
+dwt\_310 & 310 & 1069 & 28 & skipped \\
 bcspwr05 & 443 & 590 & 435 & skipped \\
+west0479 & 479 & 1867 & 388 & skipped \\
 bcsstk20 & 485 & 1325 & 20 & skipped \\
+pores\_3 & 532 & 1850 & 77 & skipped \\
+can\_838 & 838 & 4586 & 837 & skipped \\
 sherman1 & 1000 & 1375 & 100 & skipped \\
 \bottomrule
 \end{tabular}
@@ -62,7 +71,7 @@ Each method runs three times per instance, with repetition $r \in \{1, 2, 3\}$ u
 
 Each run has a wall-clock budget of 300~seconds covering both model construction and optimization. Timing starts after graph loading and checksum verification, excluding process startup, final independent validation, and result serialization. All SAT bound queries share the single 300-second budget, whereas CP and ILP backends receive the remaining time after model construction. Any process exceeding the deadline by 60~seconds is forcibly terminated, retaining its last verified incumbent. Each run executes in an isolated process, and peak memory is measured as the maximum resident set size (RSS) of that process or its spawned solver subprocess (e.g., CP Optimizer), including native library allocations.
 
-Because baseline Order SAT requires $n \cdot n(n-1)/2$ pairwise AMO clauses, its memory scales as $\mathcal{O}(n^3)$. In pre-campaign profiling on \texttt{bcspwr04} ($n = 274$, 10.3 million clauses), Order SAT reached 5.4--5.7~GiB within 60~seconds; scaling by clause count projects roughly 23, 31, and 270~GiB for \texttt{bcspwr05}, \texttt{bcsstk20}, and \texttt{sherman1}, exceeding physical RAM. Both Order-encoding configurations therefore skip those three graphs (recorded as skipped rather than timeouts). In total, the initial baseline campaign comprises 198 runs (12 instances for CP/ILP and 9 for Order SAT, across 3 repetitions, up to 16.5~hours), while evaluating Order-Binary AMO under repeated and incremental solving adds 72 runs (36 per strategy across all 12 instances), totaling 270 runs.
+Because baseline Order SAT requires $n \cdot n(n-1)/2$ pairwise AMO clauses, its memory scales as $\mathcal{O}(n^3)$. In pre-campaign profiling on \texttt{bcspwr04} ($n = 274$, 10.3 million clauses), Order SAT reached 5.4--5.7~GiB within 60~seconds; scaling by clause count projects roughly 23, 31, and 270~GiB for \texttt{bcspwr05}, \texttt{bcsstk20}, and \texttt{sherman1}, exceeding physical RAM. Both Order-encoding configurations therefore skip the seven largest graphs ($n \ge 310$, recorded as skipped rather than timeouts). Across all 20 instances, the 13 common instances run all 8 configurations across 3 repetitions (312 runs) and the 7 large instances run the 6 memory-feasible configurations across 3 repetitions (126 runs), totaling 438 active runs (198 SAT runs and 240 CP/ILP runs).
 
 \subsubsection{Result Status and Checking}\label{sec:setup-status}
 
@@ -77,4 +86,4 @@ Timeouts and interruptions are never interpreted as \texttt{UNSAT}. All CP, ILP,
 
 \subsubsection{Reproducibility}\label{sec:setup-reproducibility}
 
-The initial baseline runs executed between 14 and 23 November 2026 across three campaigns (ILP, CP, and Order SAT) under identical instance sets, seeds, time limits, rotation schedules, and solver code, followed by Order-Binary AMO incremental runs (23 November) and repeated runs (30 November) under identical conditions. Five runs affected by system suspend or battery state changes---both ILP runs of repetition 3 on \texttt{ash85}, the CP-SAT run of repetition 1 on \texttt{bcsstk04}, and the Order-Binary AMO repeated runs of repetition 3 on \texttt{bcspwr04} and repetition 2 on \texttt{bcsstk20}---were re-executed under the same protocol and replace the disturbed runs in all tables and figures. All configurations, environment logs, manifests, run traces, checked labelings, and reproduction commands are archived in the repository linked under Data Availability.
+The initial 12-instance baseline runs executed between 14 and 23 November 2026 across three campaigns (ILP, CP, and Order SAT) under identical instance sets, seeds, time limits, rotation schedules, and solver code, followed by Order-Binary AMO incremental runs (23 November), repeated runs (30 November), and the 8-instance expansion campaign (4--6 December 2026) under identical conditions. Seven runs affected by system suspend or battery state changes---both ILP runs of repetition 3 on \texttt{ash85}, the CP-SAT run of repetition 1 on \texttt{bcsstk04}, the Order-Binary AMO repeated runs of repetition 3 on \texttt{bcspwr04} and repetition 2 on \texttt{bcsstk20}, and both ILP runs of repetition 2 on \texttt{west0479}---were re-executed under the same protocol and replace the disturbed runs in all tables and figures. All configurations, environment logs, manifests, run traces, checked labelings, and reproduction commands are archived in the repository linked under Data Availability.

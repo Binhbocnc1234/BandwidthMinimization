@@ -1,0 +1,82 @@
+
+Gurobi 14.0.0 (linux64) logging started Sun Dec  6 12:13:33 2026
+
+Set parameter OutputFlag to value 1
+Gurobi Optimizer version 14.0.0 build v14.0.0rc1 (linux64 - "Ubuntu 24.04.5 LTS")
+
+CPU model: 13th Gen Intel(R) Core(TM) i5-13450HX, instruction set [SSE2|AVX|AVX2]
+Thread count: 16 physical cores, 16 logical processors, using up to 1 threads
+
+Non-default parameters:
+TimeLimit  297.042179656999
+MIPGap  0
+MIPGapAbs  0
+LogToConsole  0
+Seed  1
+Threads  1
+
+Academic license 2873897 - for non-commercial use only - registered to 24___@vnu.edu.vn
+Optimize a model with 11686 rows, 703083 columns and 2135086 nonzeros (Min)
+Model fingerprint: 0xae8646b9
+Model has 1 linear objective coefficients
+Variable types: 838 continuous, 702245 integer (702244 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 8e+02]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 8e+02]
+  RHS range        [1e+00, 1e+00]
+
+Loaded user MIP start with objective 837
+
+Presolve time: 2.20s
+Presolved: 11686 rows, 703083 columns, 2134248 nonzeros
+Variable types: 0 continuous, 703083 integer (702244 binary)
+
+Use crossover to convert LP symmetric solution to basic solution...
+
+Root crossover log...
+
+  450474 PPushes remaining with PInf 0.0000000e+00                10s
+  309625 PPushes remaining with PInf 0.0000000e+00                15s
+  207285 PPushes remaining with PInf 0.0000000e+00                20s
+   83412 PPushes remaining with PInf 0.0000000e+00                25s
+       0 PPushes remaining with PInf 0.0000000e+00                29s
+
+  Push phase complete: Pinf 0.0000000e+00, Dinf 0.0000000e+00     29s
+
+
+Root simplex log...
+
+Iteration    Objective       Primal Inf.    Dual Inf.      Time
+  701666    1.0000000e+00   0.000000e+00   0.000000e+00     29s
+Crossover time: 24.94 seconds (23.35 work units)
+
+Root relaxation: objective 1.000000e+00, 701666 iterations, 25.89 seconds (24.33 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    1.00000    0 3350  837.00000    1.00000   100%     -  116s
+H    0     0                     775.0000000    1.00000   100%     -  117s
+H    0     0                     774.0000000    1.00000   100%     -  118s
+H    0     0                     759.0000000    1.00000   100%     -  119s
+     0     0    1.00000    0 3409  759.00000    1.00000   100%     -  165s
+H    0     0                     729.0000000    1.00000   100%     -  168s
+H    0     0                     728.0000000    1.00000   100%     -  169s
+H    0     0                     684.0000000    1.00000   100%     -  284s
+H    0     0                     682.0000000    1.00000   100%     -  284s
+
+Cutting planes:
+  MIR: 35
+  StrongCG: 24
+  Relax-and-lift: 18
+
+Explored 1 nodes (729941 simplex iterations) in 297.06 seconds (406.84 work units)
+Thread count was 1 (of 16 available processors)
+
+Solution count 8: 682 684 728 ... 837
+
+Time limit reached
+Best objective 6.820000000000e+02, best bound 1.000000000000e+00, gap 99.8534%
+
+User-callback calls 26225, time in user-callback 0.32 sec

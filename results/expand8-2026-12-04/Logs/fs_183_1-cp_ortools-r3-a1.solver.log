@@ -1,0 +1,254 @@
+
+Starting CP-SAT solver v9.15.6755
+Parameters: random_seed: 2 max_time_in_seconds: 299.99290058200131 log_search_progress: true num_search_workers: 1 absolute_gap_limit: 0 relative_gap_limit: 0 log_to_stdout: false
+
+Initial optimization model '': (model_fingerprint: 0x3ba7fe43841c24ed)
+#Variables: 819 (#ints: 1 in objective) (183 primary variables)
+  - 1 in [0,181]
+  - 635 in [0,182]
+  - 183 in [1,183]
+#kAllDiff: 1
+#kLinMax: 636 (#expressions: 1'905)
+
+Starting presolve at 0.00s
+The solution hint is complete and is feasible. Its objective value is 181.
+  1.85e-04s  0.00e+00d  [DetectDominanceRelations] 
+  3.93e-03s  0.00e+00d  [PresolveToFixPoint] #num_loops=2 #num_dual_strengthening=1 
+  8.22e-06s  0.00e+00d  [ExtractEncodingFromLinear] 
+  4.08e-03s  0.00e+00d  [DetectDuplicateColumns] 
+  2.75e-03s  0.00e+00d  [DetectDuplicateConstraints] 
+[Symmetry] Graph for symmetry has 138'316 nodes and 207'467 arcs.
+[Symmetry] Symmetry computation done. time: 0.0421912 dtime: 0.0714099
+[Symmetry] #generators: 2, average support size: 1506
+[Symmetry] 1506 orbits on 3012 variables with sizes: 2,2,2,2,2,2,2,2,2,2,...
+[Symmetry] Num fixable by intersecting at_most_one with orbits: 8 largest_orbit: 2
+  2.16e-03s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements] 
+  4.34e-01s  1.00e+00d *[Probe] #probed=32'664 #new_bounds=8 #new_binary_clauses=1'230 
+  4.74e-04s  0.00e+00d  [MaxClique] 
+  8.36e-03s  0.00e+00d  [DetectDominanceRelations] 
+  2.03e-01s  0.00e+00d  [PresolveToFixPoint] #num_loops=2 #num_dual_strengthening=1 
+  2.74e-03s  0.00e+00d  [ProcessAtMostOneAndLinear] 
+  1.81e-03s  0.00e+00d  [DetectDuplicateConstraints] 
+  1.83e-03s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements] 
+  7.57e-04s  4.46e-06d  [DetectDominatedLinearConstraints] #relevant_constraints=635 
+  9.08e-04s  0.00e+00d  [DetectDifferentVariables] 
+  3.81e-03s  1.00e-04d  [ProcessSetPPC] #relevant_constraints=183 
+  2.86e-03s  0.00e+00d  [TransformClausesToExactlyOne] 
+  3.37e-02s  0.00e+00d  [DetectEncodedComplexDomains] 
+  1.32e-03s  0.00e+00d  [FindAlmostIdenticalLinearConstraints] 
+  7.95e-02s  1.54e-01d  [FindBigAtMostOneAndLinearOverlap] 
+  2.86e-03s  8.72e-04d  [FindBigVerticalLinearOverlap] 
+  5.05e-04s  0.00e+00d  [FindBigHorizontalLinearOverlap] 
+  4.96e-04s  0.00e+00d  [MergeClauses] 
+  7.66e-03s  0.00e+00d  [DetectDominanceRelations] 
+  1.09e-01s  0.00e+00d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1 
+  7.49e-03s  0.00e+00d  [DetectDominanceRelations] 
+  1.10e-01s  0.00e+00d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1 
+  1.85e-03s  0.00e+00d  [DetectDuplicateColumns] 
+  2.99e-03s  0.00e+00d  [DetectDuplicateConstraints] 
+[Symmetry] Graph for symmetry has 138'292 nodes and 207'419 arcs.
+[Symmetry] Symmetry computation done. time: 0.0269034 dtime: 0.0665558
+  3.24e-03s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements] 
+  4.16e-01s  1.00e+00d *[Probe] #probed=32'664 #new_binary_clauses=1'230 
+  6.28e-04s  0.00e+00d  [MaxClique] 
+  7.83e-03s  0.00e+00d  [DetectDominanceRelations] 
+  1.11e-01s  0.00e+00d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1 
+  2.56e-03s  0.00e+00d  [ProcessAtMostOneAndLinear] 
+  2.14e-03s  0.00e+00d  [DetectDuplicateConstraints] 
+  3.04e-03s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements] 
+  1.67e-03s  4.46e-06d  [DetectDominatedLinearConstraints] #relevant_constraints=635 
+  1.43e-03s  0.00e+00d  [DetectDifferentVariables] 
+  3.08e-03s  1.00e-04d  [ProcessSetPPC] #relevant_constraints=183 
+  3.45e-03s  0.00e+00d  [TransformClausesToExactlyOne] 
+  3.23e-02s  0.00e+00d  [DetectEncodedComplexDomains] 
+  8.86e-04s  0.00e+00d  [FindAlmostIdenticalLinearConstraints] 
+  7.97e-02s  1.54e-01d  [FindBigAtMostOneAndLinearOverlap] 
+  2.69e-03s  8.72e-04d  [FindBigVerticalLinearOverlap] 
+  5.67e-04s  0.00e+00d  [FindBigHorizontalLinearOverlap] 
+  5.53e-04s  0.00e+00d  [MergeClauses] 
+  8.20e-03s  0.00e+00d  [DetectDominanceRelations] 
+  1.11e-01s  0.00e+00d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1 
+  6.19e-04s  0.00e+00d  [MergeNoOverlap] 
+  3.36e-04s  0.00e+00d  [MergeNoOverlap2D] 
+  2.76e-02s  0.00e+00d  [ExpandObjective] #entries=6'092'142 #tight_variables=33'481 #tight_constraints=183 
+
+Presolve summary:
+  - 0 affine relations were detected.
+  - rule 'TODO dual: only one blocking constraint?' was applied 3'810 times.
+  - rule 'TODO dual: only one unspecified blocking constraint?' was applied 6 times.
+  - rule 'TODO lin_max: linear expression above max' was applied 7'452 times.
+  - rule 'all_diff: permutation expanded' was applied 1 time.
+  - rule 'deductions: 66962 stored' was applied 1 time.
+  - rule 'enforcement: false literal' was applied 8 times.
+  - rule 'enforcement: true literal' was applied 8 times.
+  - rule 'exactly_one: removed literals' was applied 1 time.
+  - rule 'lin_max: reduced expression domain' was applied 635 times.
+  - rule 'lin_max: rewrite with precedences' was applied 1 time.
+  - rule 'linear: always true' was applied 8 times.
+  - rule 'new_bool: integer encoding' was applied 33'489 times.
+  - rule 'presolve: 8 unused variables removed.' was applied 1 time.
+  - rule 'presolve: iteration' was applied 2 times.
+  - rule 'symmetry: fixed to false in general orbit' was applied 8 times.
+  - rule 'variables: add encoding constraint' was applied 33'489 times.
+
+Presolved optimization model '': (model_fingerprint: 0x1f25d59871825ad5)
+#Variables: 34'300 (#ints: 1 in objective) (33'481 primary variables)
+  - 33'481 Booleans in [0,1]
+  - 636 in [0,181]
+  - 175 in [1,183]
+  - 8 in [2,183]
+#kExactlyOne: 183 (#literals: 33'481)
+#kLinMax: 635 (#expressions: 1'270)
+#kLinear1: 66'962 (#enforced: 66'962)
+#kLinear2: 635
+[Symmetry] Graph for symmetry has 138'284 nodes and 207'419 arcs.
+[Symmetry] Symmetry computation done. time: 0.0238429 dtime: 0.0665553
+
+Preloading model.
+#Bound   2.06s best:inf   next:[0,181]    initial_domain
+#1       2.06s best:181   next:[0,180]    complete_hint
+
+Starting search at 2.06s with 1 workers.
+1 full problem subsolver: [main]
+
+#2       2.72s best:180   next:[0,179]    main [hint] (fixed_bools=0/66413)
+#3       3.80s best:179   next:[0,178]    main (fixed_bools=0/66413)
+#4       3.84s best:178   next:[0,177]    main (fixed_bools=0/66413)
+#5       3.89s best:177   next:[0,176]    main (fixed_bools=0/66413)
+#6       3.94s best:176   next:[0,175]    main (fixed_bools=0/66413)
+#7       4.01s best:175   next:[0,174]    main (fixed_bools=0/66413)
+#8       4.07s best:174   next:[0,173]    main (fixed_bools=0/66413)
+#9       4.13s best:173   next:[0,172]    main (fixed_bools=0/66413)
+#10      4.19s best:172   next:[0,171]    main (fixed_bools=0/66413)
+#11      4.25s best:171   next:[0,170]    main (fixed_bools=0/66413)
+#12      4.30s best:170   next:[0,169]    main (fixed_bools=0/66413)
+#13      4.35s best:169   next:[0,168]    main (fixed_bools=0/66413)
+#14      4.40s best:168   next:[0,167]    main (fixed_bools=0/66413)
+#15      4.46s best:167   next:[0,166]    main (fixed_bools=0/66413)
+#16      4.51s best:166   next:[0,165]    main (fixed_bools=0/66413)
+#17      4.59s best:165   next:[0,164]    main (fixed_bools=0/66413)
+#18      4.65s best:164   next:[0,163]    main (fixed_bools=0/66413)
+#19      4.78s best:163   next:[0,162]    main (fixed_bools=0/66413)
+#20      4.83s best:162   next:[0,161]    main (fixed_bools=0/66413)
+#21      4.88s best:157   next:[0,156]    main (fixed_bools=0/66414)
+#22      4.99s best:156   next:[0,155]    main (fixed_bools=1/66414)
+#23      5.05s best:155   next:[0,154]    main (fixed_bools=1/66414)
+#24      5.11s best:154   next:[0,153]    main (fixed_bools=1/66414)
+#25      5.16s best:153   next:[0,152]    main (fixed_bools=1/66414)
+#26      5.21s best:152   next:[0,151]    main (fixed_bools=1/66414)
+#27      5.27s best:151   next:[0,150]    main (fixed_bools=1/66414)
+#28      5.32s best:150   next:[0,149]    main (fixed_bools=1/66414)
+#29      5.38s best:149   next:[0,148]    main (fixed_bools=1/66414)
+#30     15.88s best:148   next:[0,147]    main (fixed_bools=1/66414)
+#31     16.15s best:147   next:[0,146]    main (fixed_bools=1/66414)
+#32     16.43s best:146   next:[0,145]    main (fixed_bools=1/66414)
+#33     17.29s best:145   next:[0,144]    main (fixed_bools=1/66414)
+#34     17.61s best:144   next:[0,143]    main (fixed_bools=1/66414)
+#35     17.97s best:143   next:[0,142]    main (fixed_bools=1/66414)
+#36     18.33s best:142   next:[0,141]    main (fixed_bools=1/66414)
+#37     18.66s best:141   next:[0,140]    main (fixed_bools=1/66414)
+#38     20.12s best:140   next:[0,139]    main (fixed_bools=1/66414)
+#39     20.50s best:139   next:[0,138]    main (fixed_bools=1/66414)
+#40     20.80s best:138   next:[0,137]    main (fixed_bools=1/66414)
+#41     21.23s best:137   next:[0,136]    main (fixed_bools=1/66414)
+#42     22.19s best:136   next:[0,135]    main (fixed_bools=1/66414)
+#43     22.65s best:135   next:[0,134]    main (fixed_bools=1/66414)
+#44     23.08s best:134   next:[0,133]    main (fixed_bools=1/66414)
+#45     23.50s best:133   next:[0,132]    main (fixed_bools=1/66414)
+#46     23.92s best:132   next:[0,131]    main (fixed_bools=1/66414)
+#47     24.40s best:131   next:[0,130]    main (fixed_bools=1/66414)
+#48     24.84s best:130   next:[0,129]    main (fixed_bools=1/66414)
+#49     25.25s best:129   next:[0,128]    main (fixed_bools=1/66414)
+#50     25.68s best:128   next:[0,127]    main (fixed_bools=1/66414)
+#51     26.11s best:127   next:[0,126]    main (fixed_bools=1/66414)
+#52     26.51s best:126   next:[0,125]    main (fixed_bools=1/66414)
+#53     26.91s best:125   next:[0,124]    main (fixed_bools=1/66414)
+#54     27.35s best:124   next:[0,123]    main (fixed_bools=1/66414)
+#55     27.76s best:123   next:[0,122]    main (fixed_bools=1/66414)
+#56     28.18s best:122   next:[0,121]    main (fixed_bools=1/66414)
+#57     28.53s best:121   next:[0,120]    main (fixed_bools=1/66414)
+#58     28.90s best:120   next:[0,119]    main (fixed_bools=1/66414)
+#59     29.22s best:119   next:[0,118]    main (fixed_bools=1/66414)
+#60     29.54s best:118   next:[0,117]    main (fixed_bools=1/66414)
+#61     29.93s best:117   next:[0,116]    main (fixed_bools=1/66414)
+#62     30.30s best:116   next:[0,115]    main (fixed_bools=1/66414)
+#63     30.72s best:115   next:[0,114]    main (fixed_bools=1/66414)
+#64     31.04s best:114   next:[0,113]    main (fixed_bools=1/66414)
+#65     31.45s best:113   next:[0,112]    main (fixed_bools=1/66414)
+#66     31.75s best:112   next:[0,111]    main (fixed_bools=1/66414)
+#67     32.68s best:111   next:[0,110]    main (fixed_bools=1/66414)
+#68     32.99s best:110   next:[0,109]    main (fixed_bools=1/66414)
+#69     33.35s best:109   next:[0,108]    main (fixed_bools=1/66414)
+#70     33.69s best:108   next:[0,107]    main (fixed_bools=1/66414)
+#71     34.03s best:107   next:[0,106]    main (fixed_bools=1/66414)
+#72     34.33s best:106   next:[0,105]    main (fixed_bools=1/66414)
+#73     34.64s best:105   next:[0,104]    main (fixed_bools=1/66414)
+#74     34.96s best:104   next:[0,103]    main (fixed_bools=1/66414)
+#75     35.28s best:103   next:[0,102]    main (fixed_bools=1/66414)
+#76     35.60s best:102   next:[0,101]    main (fixed_bools=1/66414)
+#77     35.88s best:101   next:[0,100]    main (fixed_bools=1/66414)
+#78     36.21s best:100   next:[0,99]     main (fixed_bools=1/66414)
+#79     36.49s best:99    next:[0,98]     main (fixed_bools=1/66414)
+#80     36.83s best:98    next:[0,97]     main (fixed_bools=1/66414)
+
+Task timing           n [     min,      max]      avg      dev     time         n [     min,      max]      avg      dev    dtime
+      'main':         1 [   4.97m,    4.97m]    4.97m   0.00ns    4.97m         1 [  15.84m,   15.84m]   15.84m   0.00ns   15.84m
+
+Search stats     Bools  Conflicts   Branches  Restarts  BacktrackToRoot  Backtrack   BoolPropag  IntegerPropag
+       'main':  66'414    289'996  1'342'261        22           95'701    566'370  301'218'216     20'305'140
+
+SAT formula    Fixed  Equiv   Total  VarLeft  BinaryClauses  PermanentClauses  TemporaryClauses
+      'main':      1      0  66'414   66'413        333'688            38'152            10'979
+
+SAT stats    ClassicMinim  LitRemoved  LitRemovedBinary     LitLearned  LitForgotten  Subsumed
+    'main':       224'538   5'307'717         1'113'514  1'291'796'358   843'090'218    66'636
+
+Vivification    Clauses  Decisions  LitTrue  Subsumed  LitRemoved  DecisionReused  Conflicts
+       'main':   63'808    189'514        0       993       8'748           2'524         21
+
+Clause deletion    at_true  l_and_not(l)  to_binary  sub_conflict  sub_extra  sub_decisions  sub_eager  sub_vivify  sub_probing  sub_inpro  blocked  eliminated  forgotten  promoted  conflicts
+          'main':        0             0          0        63'857      1'543              0      2'779         993            0         64        0           0    204'927   823'564    289'996
+
+Lp stats    Component  Iterations  AddedCuts  OPTIMAL  DUAL_F.  DUAL_U.
+   'main':          1     969'864          0  360'241        0        0
+
+Lp dimension     Final dimension of first component
+       'main':  700 rows, 819 columns, 1993 entries
+
+Lp debug    CutPropag  CutEqPropag  Adjust  Overflow  Bad  BadScaling
+   'main':          0            0       0         0    0           0
+
+Lp pool    Constraints  Updates  Simplif  Merged  Shortened  Split  Strengthened  Cuts/Call
+  'main':        1'905        0        0       0          0      0             0        0/0
+
+Solutions (80)      Num    Rank
+  'complete_hint':    2   [0,1]
+           'main':  158  [1,80]
+
+Objective bounds     Num
+  'initial_domain':    1
+
+Solution repositories    Added  Queried  Synchro
+    'alternative_path':      1        0        1
+      'best_solutions':     81        0       80
+   'fj solution hints':      0        0        0
+
+LRAT_status: NA
+CpSolverResponse summary:
+status: FEASIBLE
+objective: 98
+best_bound: 0
+integers: 819
+booleans: 66414
+conflicts: 289996
+branches: 1342261
+propagations: 301218216
+integer_propagations: 20305140
+restarts: 22
+lp_iterations: 969864
+walltime: 300.015
+usertime: 300.015
+deterministic_time: 952.887
+gap_integral: 0
+solution_fingerprint: 0x5a584958f19187c
+

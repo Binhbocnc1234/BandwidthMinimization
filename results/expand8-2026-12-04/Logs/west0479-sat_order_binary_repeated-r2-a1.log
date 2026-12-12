@@ -1,0 +1,8 @@
+  -> Testing UB = 387 | Result:   SAT | Time: 3.2307s | Clauses: 3322527
+  -> Testing UB = 386 | Result:   SAT | Time: 3.0403s | Clauses: 3326261
+  -> Testing UB = 385 | Result:   SAT | Time: 3.0715s | Clauses: 3329995
+  -> Testing UB = 384 | Result:   SAT | Time: 3.0664s | Clauses: 3333729
+  -> Testing UB = 383 | Result:   SAT | Time: 3.0216s | Clauses: 3337463
+  -> Testing UB = 382 | Result:   SAT | Time: 3.5545s | Clauses: 3341197
+  -> Testing UB = 381 | Result:   SAT | Time: 3.0564s | Clauses: 3344931
+  [Timeout] Stopped at UB = 380 after the 300.0s limit

@@ -1,0 +1,4 @@
+  -> Testing UB =  12 | Result:   SAT | Time: 0.0453s | Clauses: 547978
+  -> Testing UB =  11 | Result:   SAT | Time: 1.4902s | Clauses: 548472
+  -> Testing UB =  10 | Result:   SAT | Time: 0.1332s | Clauses: 548966
+  [Timeout] Stopped at UB = 9 after the 300.0s limit

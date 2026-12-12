@@ -1,0 +1,32 @@
+% Owner: Member 3 (Nguyen Thanh Binh).
+
+\subsection{Validation}\label{sec:validation}
+
+To ensure that every solver formulation, backend integration, and experiment record is mathematically sound and free of implementation defects, validation is enforced at four levels independent of the solver models themselves.
+
+\subsubsection{Exhaustive Brute-Force Oracle}\label{sec:validation-oracle}
+
+Every solver configuration---covering all SAT encodings and solving strategies, both CP backends, and both ILP backends---is verified against an independent brute-force oracle on a suite of small graphs ($n \le 8$). The oracle enumerates all $n!$ vertex permutations and computes the bandwidth directly from the edge list, sharing no code with any solver model or with the shared labeling checker.
+
+The test suite covers structural and boundary cases designed to expose indexing, symmetry, or off-by-one errors: a single-vertex graph, an edgeless graph, a path, a vertex-shuffled path (where the identity labeling is suboptimal), a cycle, a complete graph, a star, a disconnected graph, a graph combining isolated vertices with a triangle, and seeded random graphs. On every case, each solver must terminate with \texttt{OPTIMAL} status, matching lower and upper bounds equal to the brute-force optimum, and a verified labeling.
+
+\subsubsection{Independent Labeling and Incumbent Verification}\label{sec:validation-labeling}
+
+Every labeling produced at termination or reported as an intermediate incumbent during search is checked by a single model-independent verifier. Given only the input edge list and the returned position vector, the verifier checks two conditions:
+\begin{enumerate}
+\item The labeling is a valid bijection $f: V \to \{1, \ldots, n\}$ of integer positions with no missing, duplicate, or out-of-range values.
+\item The exact bandwidth $\max_{\{u,v\} \in E} |f(u) - f(v)|$ (or $0$ when $E = \emptyset$) equals the bandwidth reported by the solver.
+\end{enumerate}
+If any incumbent or final labeling fails either check, or if a solver's reported status contradicts its dual bound or incumbent, the run is immediately classified as \texttt{ERROR} rather than \texttt{FEASIBLE} or \texttt{OPTIMAL}.
+
+\subsubsection{Contract and End-to-End Pipeline Checks}\label{sec:validation-pipeline}
+
+Additional behavioral checks validate the shared solver contract and execution pipeline:
+\begin{itemize}
+\item \emph{Boundary and input contracts:} Zero-time-budget runs must return the valid identity labeling as \texttt{FEASIBLE} without starting optimization, mismatched initial upper bounds must be rejected, and invalid graphs (such as those with duplicate edges) must be rejected before model construction.
+\item \emph{End-to-end execution:} Representative configurations from all three paradigms (SAT, CP, and ILP) are executed through the full isolated-process experiment runner on small manifests, verifying SHA-256 dataset checksum enforcement, result serialization, and agreement with the brute-force oracle.
+\end{itemize}
+
+\subsubsection{Post-Campaign Record Auditing}\label{sec:validation-audit}
+
+Before any result table or chart is generated, the report aggregation pipeline reloads every campaign record, re-verifies every saved labeling against its corresponding graph file, and aborts if any required run is missing or exhibits a status or bound contradiction.

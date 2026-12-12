@@ -1,0 +1,4 @@
+  -> Testing UB =  12 | Result:   SAT | Time: 0.1430s
+  -> Testing UB =  11 | Result:   SAT | Time: 4.2254s
+  -> Testing UB =  10 | Result:   SAT | Time: 0.3618s
+  -> Testing UB =   9 | Result: UNSAT | Time: 8.2609s

@@ -1,0 +1,1 @@
+[{"ub": 12, "isSat": true, "numClauses": 152978, "solveTime": 0.07348299026489258}, {"ub": 11, "isSat": true, "numClauses": 153472, "solveTime": 0.8209772109985352}, {"ub": 10, "isSat": true, "numClauses": 153966, "solveTime": 0.13869380950927734}, {"ub": 9, "isSat": false, "numClauses": 154460, "solveTime": 7.742488861083984}]

@@ -1,0 +1,65 @@
+Version identifier: 22.2.0.0 | 2026-05-04 | 5dff98e58
+CPXPARAM_Read_DataCheck                          1
+CPXPARAM_Threads                                 1
+CPXPARAM_RandomSeed                              2
+CPXPARAM_TimeLimit                               299.61841367499801
+CPXPARAM_MIP_Tolerances_AbsMIPGap                0
+CPXPARAM_MIP_Tolerances_MIPGap                   0
+Legacy callback                                  i
+1 of 1 MIP starts provided solutions.
+MIP start 'm1' defined initial solution with objective 28.0000.
+Tried aggregator 1 time.
+MIP Presolve modified 96100 coefficients.
+Reduced MIP has 3068 rows, 96411 columns, and 294714 nonzeros.
+Reduced MIP has 96100 binaries, 1 generals, 0 SOSs, and 0 indicators.
+Presolve time = 0.12 sec. (189.46 ticks)
+Tried aggregator 1 time.
+Detecting symmetries...
+Reduced MIP has 3068 rows, 96411 columns, and 294714 nonzeros.
+Reduced MIP has 96100 binaries, 311 generals, 0 SOSs, and 0 indicators.
+Presolve time = 0.15 sec. (186.74 ticks)
+Probing time = 0.05 sec. (64.29 ticks)
+Clique table members: 51743.
+MIP emphasis: balance optimality and feasibility.
+MIP search method: dynamic search.
+Parallel mode: none, using 1 thread.
+Root relaxation solution time = 1.46 sec. (4449.73 ticks)
+
+        Nodes                                         Cuts/
+   Node  Left     Objective  IInf  Best Integer    Best Bound    ItCnt     Gap
+
+*     0+    0                           28.0000        1.0000            96.43%
+      0     0        1.0000  1238       28.0000        1.0000     3742   96.43%
+      0     0        1.0000  1268       28.0000      Cuts: 50     5364   96.43%
+      0     0        1.0000  1281       28.0000      Cuts: 30     7696   96.43%
+Heuristic still looking.
+Detecting symmetries...
+      0     2        1.0000   966       28.0000        1.0000     7696   96.43%
+Elapsed time = 236.83 sec. (609026.32 ticks, tree = 0.01 MB, solutions = 1)
+      1     3        1.0000  1069       28.0000        1.0000     8531   96.43%
+      2     4        1.0000  1075       28.0000        1.0000    10525   96.43%
+      3     5        1.0000  1054       28.0000        1.0000    11998   96.43%
+      4     6        1.0000  1009       28.0000        1.0000    13248   96.43%
+      5     7        1.0000   996       28.0000        1.0000    14667   96.43%
+      6     8        1.0000   955       28.0000        1.0000    15929   96.43%
+      7     9        1.0000  1015       28.0000        1.0000    16542   96.43%
+      8    10        1.0000  1099       28.0000        1.0000    17856   96.43%
+      9    11        2.2733  1229       28.0000        1.0000    47100   96.43%
+     10    12        1.0000  1167       28.0000        1.0000    49229   96.43%
+Elapsed time = 256.24 sec. (667091.28 ticks, tree = 0.59 MB, solutions = 1)
+     11    13        1.0000  1242       28.0000        1.0000    50816   96.43%
+     12    14        1.0000  1034       28.0000        1.0000    55455   96.43%
+     13    15        1.0000  1219       28.0000        1.0000    58706   96.43%
+     14    16        1.2799  1231       28.0000        1.0000    75271   96.43%
+     15    17       14.0058  1206       28.0000        1.0000   112273   96.43%
+     16    18        7.1667  1204       28.0000        1.0000   122978   96.43%
+Advanced basis not built.
+
+Gomory fractional cuts applied:  8
+
+Root node processing (before b&c):
+  Real time             =  236.35 sec. (608413.05 ticks)
+Sequential b&c:
+  Real time             =   63.28 sec. (164762.75 ticks)
+                          ------------
+Total (root+branch&cut) =  299.63 sec. (773175.81 ticks)

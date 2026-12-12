@@ -1,0 +1,4 @@
+  -> Testing UB =  12 | Result:   SAT | Time: 0.0714s | Clauses: 152978
+  -> Testing UB =  11 | Result:   SAT | Time: 0.8121s | Clauses: 153472
+  -> Testing UB =  10 | Result:   SAT | Time: 0.1391s | Clauses: 153966
+  -> Testing UB =   9 | Result: UNSAT | Time: 7.8482s | Clauses: 154460
