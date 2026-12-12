@@ -60,6 +60,26 @@ The exact position of $u$ corresponds to the unique threshold where $L(u, i)$ tr
     \begin{equation}
         \neg X(u, i) \lor \neg X(v, i), \quad \forall 1 \le u < v \le n,\; \forall i \in \{1, \dots, n\}.
     \end{equation}
+    By Position Channeling, the exact position variables of two distinct vertices $u$ and $v$ satisfy:
+    \[
+        X(u, i) \leftrightarrow L(u, i) \land \neg L(u, i-1),
+    \]
+    \[
+        X(v, i) \leftrightarrow L(v, i) \land \neg L(v, i-1).
+    \]
+    Substituting these equivalences into the pairwise AMO clause and applying De Morgan's law gives:
+    \[
+        \begin{aligned}
+            &\neg X(u, i) \lor \neg X(v, i) \\
+            &\equiv \neg\big(L(u, i) \land \neg L(u, i-1)\big)
+            \lor \neg\big(L(v, i) \land \neg L(v, i-1)\big) \\
+            &\equiv \big(\neg L(u, i) \lor L(u, i-1)\big)
+            \lor \big(\neg L(v, i) \lor L(v, i-1)\big) \\
+            &\equiv \neg L(u, i) \lor L(u, i-1)
+            \lor \neg L(v, i) \lor L(v, i-1).
+        \end{aligned}
+    \]
+    Thus, the pairwise AMO constraint can be expressed directly as a four-literal CNF clause over the order variables $L$, for every pair $1 \le u < v \le n$ and position $i \in \{1, \dots, n\}$. Boundary conditions and monotonicity ensure exactly one step transition per vertex, but do not prevent distinct vertices from having the same transition position. The pairwise AMO clause rules out such collisions. Since there are $n$ vertices and $n$ positions, these constraints together guarantee a bijective labeling.
     \item \textbf{Binary Edge Distance Constraints:} For every edge $\{u, v\} \in E$ and threshold $k \in \{1, \dots, n - b - 1\}$:
     \begin{equation}
         L(u, k) \implies L(v, k + b) \quad \text{and} \quad L(v, k) \implies L(u, k + b),
@@ -118,4 +138,20 @@ A single CaDiCaL solver instance is initialized once with all bound-independent 
 \begin{equation}
     C_b \lor \neg A_b.
 \end{equation}
+Here, $C_b$ denotes the set of binary edge distance clauses enforcing $|f(u)-f(v)| \le b$ for all edges $\{u,v\} \in E$. Specifically, using the Order Encoding edge distance constraints, we define:
+\[
+    C_b = \bigcup_{\{u,v\} \in E}\;\bigcup_{k=1}^{n-b-1}
+    \left\{
+    \begin{aligned}
+        &\neg L(u,k) \lor L(v,k+b),\\
+        &\neg L(v,k) \lor L(u,k+b)
+    \end{aligned}
+    \right\}.
+\]
+The variable $A_b$ is a fresh Boolean activation variable associated with candidate bound $b$. Its positive literal activates the corresponding edge distance clauses, while its negative literal serves as a guard. The expression above is shorthand for adding one guarded clause for every clause $c \in C_b$:
+\[
+    c \lor \neg A_b, \qquad \forall c \in C_b.
+\]
+If $A_b = \text{True}$, each guarded clause reduces to $c$ and all clauses in $C_b$ must be satisfied. If $A_b = \text{False}$, each guarded clause is trivially satisfied, so the constraints for bound $b$ impose no restriction on the order variables.
 When querying bound $b$ via \texttt{solver.solve(assumptions=[A\_b])}, asserting $A_b = \text{True}$ enforces $C_b$, whereas setting $A_b = \text{False}$ in subsequent iterations trivially satisfies and deactivates obsolete edge clauses while preserving all learned conflict clauses accumulated during earlier bound checks.
+In an assumptions-based solve, an obsolete activation variable that is omitted from the assumptions is not explicitly assigned False; it is free to take False, which suffices to disable its guarded clauses. Alternatively, its negative literal can be included explicitly in the assumptions. The same solver instance can reuse valid learned clauses across bound checks, subject to its internal clause database management.
